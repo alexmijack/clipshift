@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://utkualsir.github.io/sharkyclips-site/sitemap.xml
+Sitemap: https://138.249.18.83.sslip.io/sitemap.xml

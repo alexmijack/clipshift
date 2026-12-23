@@ -51,7 +51,7 @@ def test_readme_links_every_language(name):
 def test_readme_points_at_current_version(name):
     text = _read(name)
     assert f"-{VERSION}-0E1A33" in text, f"{name}: the version badge is not {VERSION}"
-    url = f"https://github.com/utkualsir/sharkyclips/releases/download/v{VERSION}/ClipShift-Setup-{VERSION}.exe"
+    url = f"https://github.com/alexmijack/clipshift/releases/download/v{VERSION}/ClipShift-Setup-{VERSION}.exe"
     assert url in text, f"{name}: the download button does not point at the {VERSION} installer"
     old = set(re.findall(r"ClipShift-Setup-(\d+\.\d+\.\d+)\.exe", text)) - {VERSION}
     assert not old, f"{name} still names an old installer: {old}"

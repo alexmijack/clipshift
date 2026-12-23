@@ -25,16 +25,16 @@
 <p align="center"><b>Suelta un video y recibe Shorts listos para publicar. Gratis, en tu PC, sin suscripciones.</b></p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-1.2.124-0E1A33" alt="Versión 1.2.124"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-1.2.124-0E1A33" alt="Versión 1.2.124"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-0E1A33" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0E1A33" alt="Windows 10 y 11">
   <img src="https://img.shields.io/badge/idiomas-12-D9B56A" alt="12 idiomas">
 </p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-gratis-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar para Windows" height="44"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-gratis-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar para Windows" height="44"></a>
 </p>
-<p align="center"><sub>Windows 10 / 11, 64 bits · unos 390 MB · <a href="#instalación">macOS y otras formas de instalar</a> · <a href="https://github.com/utkualsir/sharkyclips/releases/latest">todas las descargas</a></sub></p>
+<p align="center"><sub>Windows 10 / 11, 64 bits · unos 390 MB · <a href="#instalación">macOS y otras formas de instalar</a> · <a href="https://github.com/alexmijack/clipshift/releases/latest">todas las descargas</a></sub></p>
 
 <p align="center">
   <img src="docs/readme/demo.gif" width="860" alt="Se suelta un video en ClipShift, aparecen los clips con los mejores marcados y Compartir los envía">
@@ -147,13 +147,13 @@ versión anterior. Tus proyectos y ajustes se conservan.
 código de pago, así que Microsoft SmartScreen puede avisar de una descarga nueva. Haz clic en **Más
 información** y luego en **Ejecutar de todas formas**. Para comprobar el archivo, ejecuta
 `Get-FileHash ClipShift-Setup-1.2.124.exe` en PowerShell y compáralo con el archivo `.sha256` de la
-[página de la versión](https://github.com/utkualsir/sharkyclips/releases/latest).
+[página de la versión](https://github.com/alexmijack/clipshift/releases/latest).
 
 <p align="center"><img src="docs/screenshots/smartscreen.png" width="560" alt="SmartScreen: haz clic en Más información y luego en Ejecutar de todas formas"></p>
 
 ### macOS
 
-1. Descarga **`install.sh`** de la [última versión](https://github.com/utkualsir/sharkyclips/releases/latest).
+1. Descarga **`install.sh`** de la [última versión](https://github.com/alexmijack/clipshift/releases/latest).
 2. Abre **Terminal** y ejecuta `bash ~/Downloads/install.sh`. Te muestra lo que va a instalar (como
    Homebrew, Python, FFmpeg, Ollama y los modelos de IA) y pregunta antes de empezar.
 3. Abre **ClipShift** desde Aplicaciones.
@@ -216,11 +216,11 @@ Ajustes. Tus proyectos y ajustes se conservan.
 Tus videos, transcripciones y clips se quedan en tu PC. No hay cuenta de ClipShift, ni rastreo, ni
 anuncios. ClipShift solo se conecta a internet para lo que tú pides: descargar un video, los modelos
 de IA (una vez), las actualizaciones y compartir en las cuentas que conectaste. Tus inicios de sesión
-se guardan cifrados en tu PC. Lee la [política de privacidad](https://utkualsir.github.io/sharkyclips-site/es/privacy.html).
+se guardan cifrados en tu PC. Lee la [política de privacidad](https://138.249.18.83.sslip.io/es/privacy.html).
 
 ## Comentarios
 
-Los informes de errores y las ideas son muy bienvenidos: [informa de un error o comparte una idea](https://github.com/utkualsir/sharkyclips/issues/new/choose).
+Los informes de errores y las ideas son muy bienvenidos: [informa de un error o comparte una idea](https://github.com/alexmijack/clipshift/issues/new/choose).
 No se aceptan contribuciones de código (pull requests); consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 Problemas de seguridad: [SECURITY.md](SECURITY.md).
 
@@ -229,5 +229,5 @@ Problemas de seguridad: [SECURITY.md](SECURITY.md).
 ClipShift tiene [licencia MIT](LICENSE). Se basa en herramientas y modelos de IA de código abierto
 como Whisper, Qwen, Ollama, FFmpeg y yt-dlp: consulta [sus licencias](docs/licenses.md).
 
-<sub>Sitio web: [utkualsir.github.io/sharkyclips-site](https://utkualsir.github.io/sharkyclips-site/es/) ·
+<sub>Sitio web: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/es/) ·
 Guía técnica: [docs/how-it-works.md](docs/how-it-works.md) (en inglés) · Antes se llamaba ClipForge.</sub>

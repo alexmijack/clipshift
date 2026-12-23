@@ -25,16 +25,16 @@
 <p align="center"><b>Перетащи видео и получи готовые к публикации Shorts. Бесплатно, на твоём ПК, без подписок.</b></p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/latest"><img src="https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-1.2.124-0E1A33" alt="Версия 1.2.124"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-1.2.124-0E1A33" alt="Версия 1.2.124"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-0E1A33" alt="Лицензия MIT"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0E1A33" alt="Windows 10 и 11">
   <img src="https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA%D0%B8-12-D9B56A" alt="12 языков">
 </p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Windows-%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Скачать для Windows" height="44"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Windows-%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Скачать для Windows" height="44"></a>
 </p>
-<p align="center"><sub>Windows 10 / 11, 64 бит · около 390 МБ · <a href="#установка">macOS и другие способы установки</a> · <a href="https://github.com/utkualsir/sharkyclips/releases/latest">все загрузки</a></sub></p>
+<p align="center"><sub>Windows 10 / 11, 64 бит · около 390 МБ · <a href="#установка">macOS и другие способы установки</a> · <a href="https://github.com/alexmijack/clipshift/releases/latest">все загрузки</a></sub></p>
 
 <p align="center">
   <img src="docs/readme/demo.gif" width="860" alt="Видео перетаскивают в ClipShift, появляются клипы с отмеченными лучшими, и кнопка «Поделиться» отправляет их">
@@ -145,13 +145,13 @@ Legends также считываются с экрана, а ещё 13 игр (
 подписи кода, поэтому Microsoft SmartScreen может предупредить о новом файле. Нажми **Подробнее**, затем
 **Выполнить в любом случае**. Чтобы проверить файл, выполни `Get-FileHash ClipShift-Setup-1.2.124.exe`
 в PowerShell и сравни результат с файлом `.sha256` на
-[странице релиза](https://github.com/utkualsir/sharkyclips/releases/latest).
+[странице релиза](https://github.com/alexmijack/clipshift/releases/latest).
 
 <p align="center"><img src="docs/screenshots/smartscreen.png" width="560" alt="SmartScreen: нажми «Подробнее», затем «Выполнить в любом случае»"></p>
 
 ### macOS
 
-1. Скачай **`install.sh`** из [последнего релиза](https://github.com/utkualsir/sharkyclips/releases/latest).
+1. Скачай **`install.sh`** из [последнего релиза](https://github.com/alexmijack/clipshift/releases/latest).
 2. Открой **Терминал** и выполни `bash ~/Downloads/install.sh`. Он покажет, что будет установлено
    (например, Homebrew, Python, FFmpeg, Ollama и модели ИИ), и спросит перед началом.
 3. Открой **ClipShift** из папки «Программы».
@@ -212,11 +212,11 @@ Apex Legends, Overwatch, PUBG, Warzone, Marvel Rivals, Dota 2, Minecraft, EA FC,
 Твои видео, расшифровки и клипы остаются на твоём ПК. Нет аккаунта ClipShift, нет слежки и нет
 рекламы. ClipShift выходит в интернет только для того, о чём ты просишь: скачать видео, модели ИИ
 (один раз), обновления и публикация в подключённые аккаунты. Твои входы хранятся в зашифрованном виде
-на твоём ПК. Прочитай [политику конфиденциальности](https://utkualsir.github.io/sharkyclips-site/ru/privacy.html).
+на твоём ПК. Прочитай [политику конфиденциальности](https://138.249.18.83.sslip.io/ru/privacy.html).
 
 ## Обратная связь
 
-Сообщения об ошибках и идеи очень приветствуются: [сообщить об ошибке или предложить идею](https://github.com/utkualsir/sharkyclips/issues/new/choose).
+Сообщения об ошибках и идеи очень приветствуются: [сообщить об ошибке или предложить идею](https://github.com/alexmijack/clipshift/issues/new/choose).
 Изменения кода (pull requests) не принимаются; см. [CONTRIBUTING.md](CONTRIBUTING.md).
 Проблемы безопасности: [SECURITY.md](SECURITY.md).
 
@@ -225,5 +225,5 @@ Apex Legends, Overwatch, PUBG, Warzone, Marvel Rivals, Dota 2, Minecraft, EA FC,
 ClipShift распространяется по [лицензии MIT](LICENSE). Он построен на открытых инструментах и моделях
 ИИ, таких как Whisper, Qwen, Ollama, FFmpeg и yt-dlp: см. [их лицензии](docs/licenses.md).
 
-<sub>Сайт: [utkualsir.github.io/sharkyclips-site](https://utkualsir.github.io/sharkyclips-site/ru/) ·
+<sub>Сайт: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/ru/) ·
 Техническое руководство: [docs/how-it-works.md](docs/how-it-works.md) (на английском) · Раньше назывался ClipForge.</sub>

@@ -25,16 +25,16 @@
 <p align="center"><b>動画をドロップするだけで、すぐ投稿できるショート動画に。無料、自分のPCで動作、サブスクなし。</b></p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/latest"><img src="https://img.shields.io/badge/%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3-1.2.124-0E1A33" alt="バージョン 1.2.124"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3-1.2.124-0E1A33" alt="バージョン 1.2.124"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9-MIT-0E1A33" alt="MIT ライセンス"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0E1A33" alt="Windows 10 と 11">
   <img src="https://img.shields.io/badge/%E8%A8%80%E8%AA%9E-12-D9B56A" alt="12 言語">
 </p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/Windows%20%E7%89%88%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-%E7%84%A1%E6%96%99-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 版をダウンロード" height="44"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/Windows%20%E7%89%88%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-%E7%84%A1%E6%96%99-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 版をダウンロード" height="44"></a>
 </p>
-<p align="center"><sub>Windows 10 / 11、64 ビット · 約 390 MB · <a href="#インストール">macOS とほかのインストール方法</a> · <a href="https://github.com/utkualsir/sharkyclips/releases/latest">すべてのダウンロード</a></sub></p>
+<p align="center"><sub>Windows 10 / 11、64 ビット · 約 390 MB · <a href="#インストール">macOS とほかのインストール方法</a> · <a href="https://github.com/alexmijack/clipshift/releases/latest">すべてのダウンロード</a></sub></p>
 
 <p align="center">
   <img src="docs/readme/demo.gif" width="860" alt="ClipShift に動画をドロップすると、ベストにチェックが入ったクリップが現れ、「共有」で送信される">
@@ -114,13 +114,13 @@ YouTube：ワンクリック。TikTok、Instagram、Facebook：動画・カバ�
 2. ファイルを開き、**次へ**、続いて **インストール** をクリックします。管理者権限は不要です。
 3. ClipShift が専用ウィンドウで開きます。言語を聞き、PC をチェックし、その PC に合った AI パーツを一度だけダウンロードします。その後はオフラインで動きます。
 
-**「Windows によって PC が保護されました」と出たら？** ClipShift はまだ有料のコード署名証明書で署名されていないため、Microsoft SmartScreen が新しいダウンロードに警告を出すことがあります。**詳細情報** をクリックし、**実行** をクリックしてください。ファイルを確認したいときは、PowerShell で `Get-FileHash ClipShift-Setup-1.2.124.exe` を実行し、[リリースページ](https://github.com/utkualsir/sharkyclips/releases/latest)の `.sha256` ファイルと比べてください。
+**「Windows によって PC が保護されました」と出たら？** ClipShift はまだ有料のコード署名証明書で署名されていないため、Microsoft SmartScreen が新しいダウンロードに警告を出すことがあります。**詳細情報** をクリックし、**実行** をクリックしてください。ファイルを確認したいときは、PowerShell で `Get-FileHash ClipShift-Setup-1.2.124.exe` を実行し、[リリースページ](https://github.com/alexmijack/clipshift/releases/latest)の `.sha256` ファイルと比べてください。
 
 <p align="center"><img src="docs/screenshots/smartscreen.png" width="560" alt="SmartScreen：「詳細情報」、続いて「実行」をクリック"></p>
 
 ### macOS
 
-1. [最新リリース](https://github.com/utkualsir/sharkyclips/releases/latest)から **`install.sh`** をダウンロードします。
+1. [最新リリース](https://github.com/alexmijack/clipshift/releases/latest)から **`install.sh`** をダウンロードします。
 2. **ターミナル** を開き、`bash ~/Downloads/install.sh` を実行します。インストールするもの（Homebrew、Python、FFmpeg、Ollama、AI モデルなど）を表示し、始める前に確認します。
 3. アプリケーションフォルダーから **ClipShift** を開きます。
 
@@ -163,14 +163,14 @@ League of Legends（試合データ付き）と Delta Force は、ゲーム画�
 
 ## プライバシー
 
-動画、文字起こし、クリップは自分の PC に残ります。ClipShift のアカウント、トラッキング、広告はありません。ClipShift がネットにつなぐのは、あなたが頼んだときだけです：動画のダウンロード、AI モデル（1 回だけ）、アップデート、つないだアカウントへの共有。ログイン情報は PC 上に暗号化して保存されます。[プライバシーポリシー](https://utkualsir.github.io/sharkyclips-site/ja/privacy.html)をお読みください。
+動画、文字起こし、クリップは自分の PC に残ります。ClipShift のアカウント、トラッキング、広告はありません。ClipShift がネットにつなぐのは、あなたが頼んだときだけです：動画のダウンロード、AI モデル（1 回だけ）、アップデート、つないだアカウントへの共有。ログイン情報は PC 上に暗号化して保存されます。[プライバシーポリシー](https://138.249.18.83.sslip.io/ja/privacy.html)をお読みください。
 
 ## フィードバック
 
-バグ報告やアイデアは大歓迎です：[バグを報告する・アイデアを送る](https://github.com/utkualsir/sharkyclips/issues/new/choose)。コードの貢献（プルリクエスト）は受け付けていません。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。セキュリティの問題：[SECURITY.md](SECURITY.md)。
+バグ報告やアイデアは大歓迎です：[バグを報告する・アイデアを送る](https://github.com/alexmijack/clipshift/issues/new/choose)。コードの貢献（プルリクエスト）は受け付けていません。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。セキュリティの問題：[SECURITY.md](SECURITY.md)。
 
 ## ライセンス
 
 ClipShift は [MIT ライセンス](LICENSE)です。Whisper、Qwen、Ollama、FFmpeg、yt-dlp などのオープンソースのツールと AI モデルの上に作られています：[それぞれのライセンス](docs/licenses.md)をご覧ください。
 
-<sub>ウェブサイト：[utkualsir.github.io/sharkyclips-site](https://utkualsir.github.io/sharkyclips-site/ja/) · 技術ガイド：[docs/how-it-works.md](docs/how-it-works.md)（英語）· 旧名 ClipForge。</sub>
+<sub>ウェブサイト：[138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/ja/) · 技術ガイド：[docs/how-it-works.md](docs/how-it-works.md)（英語）· 旧名 ClipForge。</sub>

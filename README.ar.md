@@ -27,16 +27,16 @@
 <p align="center"><b>أفلِت فيديو واحصل على مقاطع Shorts جاهزة للنشر. مجاني، على جهازك، بلا اشتراكات.</b></p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/latest"><img src="https://img.shields.io/badge/version-1.2.124-0E1A33" alt="الإصدار 1.2.124"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/version-1.2.124-0E1A33" alt="الإصدار 1.2.124"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0E1A33" alt="رخصة MIT"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0E1A33" alt="Windows 10 و 11">
   <img src="https://img.shields.io/badge/languages-12-D9B56A" alt="12 لغة">
 </p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/%D9%86%D8%B2%D9%91%D9%84%20%D9%84%D9%80%20Windows-%D9%85%D8%AC%D8%A7%D9%86%D9%8A-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="نزّل لـ Windows" height="44"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/%D9%86%D8%B2%D9%91%D9%84%20%D9%84%D9%80%20Windows-%D9%85%D8%AC%D8%A7%D9%86%D9%8A-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="نزّل لـ Windows" height="44"></a>
 </p>
-<p align="center"><sub>Windows 10 / 11 بنظام 64 بت · نحو 390 ميغابايت · <a href="#التثبيت">macOS وطرق تثبيت أخرى</a> · <a href="https://github.com/utkualsir/sharkyclips/releases/latest">كل التنزيلات</a></sub></p>
+<p align="center"><sub>Windows 10 / 11 بنظام 64 بت · نحو 390 ميغابايت · <a href="#التثبيت">macOS وطرق تثبيت أخرى</a> · <a href="https://github.com/alexmijack/clipshift/releases/latest">كل التنزيلات</a></sub></p>
 
 <p align="center">
   <img src="docs/readme/demo.gif" width="860" alt="يُفلَت فيديو في ClipShift، فتظهر المقاطع وأفضلها محدد، ثم يرسلها زر المشاركة">
@@ -142,13 +142,13 @@ Português (Brasil) و Deutsch و Français و Magyar و Polski و Русски�
 **"قام Windows بحماية جهاز الكمبيوتر"؟** ClipShift غير موقّع بعد بشهادة توقيع شيفرة مدفوعة، لذا قد
 يحذّر Microsoft SmartScreen من تنزيل جديد. اضغط **مزيد من المعلومات** ثم **تشغيل على أي حال**. وللتحقق
 من الملف، شغّل `Get-FileHash ClipShift-Setup-1.2.124.exe` في PowerShell وقارن النتيجة بملف `.sha256`
-في [صفحة الإصدار](https://github.com/utkualsir/sharkyclips/releases/latest).
+في [صفحة الإصدار](https://github.com/alexmijack/clipshift/releases/latest).
 
 <p align="center"><img src="docs/screenshots/smartscreen.png" width="560" alt="SmartScreen: اضغط مزيد من المعلومات ثم تشغيل على أي حال"></p>
 
 ### macOS
 
-1. نزّل **`install.sh`** من [أحدث إصدار](https://github.com/utkualsir/sharkyclips/releases/latest).
+1. نزّل **`install.sh`** من [أحدث إصدار](https://github.com/alexmijack/clipshift/releases/latest).
 2. افتح **Terminal** وشغّل `bash ~/Downloads/install.sh`. يعرض لك ما سيثبّته (مثل Homebrew و Python و
    FFmpeg و Ollama ونماذج الذكاء الاصطناعي) ويسأل قبل أن يبدأ.
 3. افتح **ClipShift** من التطبيقات.
@@ -207,11 +207,11 @@ GTA V و ARC Raiders ففي مرحلة تجريبية. وأي لعبة أخرى�
 فيديوهاتك ونصوصك المفرّغة ومقاطعك تبقى على جهازك. لا يوجد حساب ClipShift، ولا تتبّع، ولا إعلانات.
 لا يتصل ClipShift بالإنترنت إلا لما تطلبه: تنزيل فيديو، ونماذج الذكاء الاصطناعي (مرة واحدة)،
 والتحديثات، والمشاركة على الحسابات التي ربطتها. وتُحفظ بيانات دخولك مشفّرة على جهازك. اقرأ
-[سياسة الخصوصية](https://utkualsir.github.io/sharkyclips-site/ar/privacy.html).
+[سياسة الخصوصية](https://138.249.18.83.sslip.io/ar/privacy.html).
 
 ## الملاحظات
 
-بلاغات الأخطاء والأفكار مرحّب بها جدًا: [أبلغ عن خطأ أو شارك فكرة](https://github.com/utkualsir/sharkyclips/issues/new/choose).
+بلاغات الأخطاء والأفكار مرحّب بها جدًا: [أبلغ عن خطأ أو شارك فكرة](https://github.com/alexmijack/clipshift/issues/new/choose).
 لا تُقبل مساهمات الشيفرة (pull requests)؛ راجع [CONTRIBUTING.md](CONTRIBUTING.md).
 المشكلات الأمنية: [SECURITY.md](SECURITY.md).
 
@@ -220,7 +220,7 @@ GTA V و ARC Raiders ففي مرحلة تجريبية. وأي لعبة أخرى�
 ClipShift مرخّص بـ [رخصة MIT](LICENSE). وهو مبني على أدوات ونماذج ذكاء اصطناعي مفتوحة المصدر مثل
 Whisper و Qwen و Ollama و FFmpeg و yt-dlp: راجع [رخصها](docs/licenses.md).
 
-<sub>الموقع: [utkualsir.github.io/sharkyclips-site](https://utkualsir.github.io/sharkyclips-site/ar/) ·
+<sub>الموقع: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/ar/) ·
 الدليل التقني: [docs/how-it-works.md](docs/how-it-works.md) (بالإنجليزية) · كان اسمه سابقًا ClipForge.</sub>
 
 </div>

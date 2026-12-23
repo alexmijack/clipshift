@@ -25,16 +25,16 @@
 <p align="center"><b>Videoyu bırakın, paylaşmaya hazır Shorts'ları alın. Ücretsiz, bilgisayarınızda, abonelik yok.</b></p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/latest"><img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.2.124-0E1A33" alt="Sürüm 1.2.124"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.2.124-0E1A33" alt="Sürüm 1.2.124"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-MIT-0E1A33" alt="MIT lisansı"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0E1A33" alt="Windows 10 ve 11">
   <img src="https://img.shields.io/badge/dil-12-D9B56A" alt="12 dil">
 </p>
 
 <p align="center">
-  <a href="https://github.com/utkualsir/sharkyclips/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/Windows%20i%C3%A7in%20indir-%C3%BCcretsiz-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Windows için indir" height="44"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/Windows%20i%C3%A7in%20indir-%C3%BCcretsiz-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Windows için indir" height="44"></a>
 </p>
-<p align="center"><sub>Windows 10 / 11, 64 bit · yaklaşık 390 MB · <a href="#kurulum">macOS ve diğer kurulum yolları</a> · <a href="https://github.com/utkualsir/sharkyclips/releases/latest">tüm indirmeler</a></sub></p>
+<p align="center"><sub>Windows 10 / 11, 64 bit · yaklaşık 390 MB · <a href="#kurulum">macOS ve diğer kurulum yolları</a> · <a href="https://github.com/alexmijack/clipshift/releases/latest">tüm indirmeler</a></sub></p>
 
 <p align="center">
   <img src="docs/readme/demo.gif" width="860" alt="ClipShift'e bir video bırakılıyor, en iyileri işaretli klipler çıkıyor ve Paylaş onları gönderiyor">
@@ -145,13 +145,13 @@ Projeleriniz ve ayarlarınız korunur.
 sertifikasıyla imzalı değil, bu yüzden Microsoft SmartScreen yeni bir indirme için uyarabilir.
 **Ek bilgi**'ye, ardından **Yine de çalıştır**'a tıklayın. Dosyayı kontrol etmek için PowerShell'de
 `Get-FileHash ClipShift-Setup-1.2.124.exe` komutunu çalıştırın ve sonucu
-[sürüm sayfasındaki](https://github.com/utkualsir/sharkyclips/releases/latest) `.sha256` dosyasıyla karşılaştırın.
+[sürüm sayfasındaki](https://github.com/alexmijack/clipshift/releases/latest) `.sha256` dosyasıyla karşılaştırın.
 
 <p align="center"><img src="docs/screenshots/smartscreen.png" width="560" alt="SmartScreen: Ek bilgi'ye, sonra Yine de çalıştır'a tıkla"></p>
 
 ### macOS
 
-1. [Son sürümden](https://github.com/utkualsir/sharkyclips/releases/latest) **`install.sh`** dosyasını indirin.
+1. [Son sürümden](https://github.com/alexmijack/clipshift/releases/latest) **`install.sh`** dosyasını indirin.
 2. **Terminal**'i açın ve `bash ~/Downloads/install.sh` komutunu çalıştırın. Neleri kuracağını gösterir
    (Homebrew, Python, FFmpeg, Ollama ve yapay zekâ modelleri gibi) ve başlamadan önce sorar.
 3. Uygulamalar'dan **ClipShift**'i açın.
@@ -209,11 +209,11 @@ edebilirsiniz. Projeleriniz ve ayarlarınız korunur.
 
 Videolarınız, dökümleriniz ve klipleriniz bilgisayarınızda kalır. ClipShift hesabı, takip veya reklam
 yoktur. ClipShift yalnızca sizin istediğiniz şeyler için internete çıkar: bir videoyu indirmek, yapay
-zekâ modelleri (bir kez), güncellemeler ve bağladığınız hesaplarda paylaşmak. Oturum bilgilerinizbilgisayarınızda şifreli saklanır. [Gizlilik politikasını](https://utkualsir.github.io/sharkyclips-site/tr/privacy.html) okuyun.
+zekâ modelleri (bir kez), güncellemeler ve bağladığınız hesaplarda paylaşmak. Oturum bilgilerinizbilgisayarınızda şifreli saklanır. [Gizlilik politikasını](https://138.249.18.83.sslip.io/tr/privacy.html) okuyun.
 
 ## Geri bildirim
 
-Hata bildirimleri ve fikirler memnuniyetle karşılanır: [hata bildir veya fikir paylaş](https://github.com/utkualsir/sharkyclips/issues/new/choose).
+Hata bildirimleri ve fikirler memnuniyetle karşılanır: [hata bildir veya fikir paylaş](https://github.com/alexmijack/clipshift/issues/new/choose).
 Kod katkıları (pull request) kabul edilmiyor; bkz. [CONTRIBUTING.md](CONTRIBUTING.md).
 Güvenlik sorunları: [SECURITY.md](SECURITY.md).
 
@@ -222,5 +222,5 @@ Güvenlik sorunları: [SECURITY.md](SECURITY.md).
 ClipShift [MIT lisanslıdır](LICENSE). Whisper, Qwen, Ollama, FFmpeg ve yt-dlp gibi açık kaynak
 araçlar ve yapay zekâ modelleri üzerine kuruludur: [lisanslarına](docs/licenses.md) bakın.
 
-<sub>Web sitesi: [utkualsir.github.io/sharkyclips-site](https://utkualsir.github.io/sharkyclips-site/tr/) ·
+<sub>Web sitesi: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/tr/) ·
 Teknik rehber: [docs/how-it-works.md](docs/how-it-works.md) (İngilizce) · Eski adı ClipForge.</sub>

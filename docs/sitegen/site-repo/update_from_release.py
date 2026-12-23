@@ -27,7 +27,7 @@ import zipfile
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-APP_REPO = "utkualsir/sharkyclips"
+APP_REPO = "alexmijack/clipshift"
 KEEP = {".git", ".github", "README.md", ".nojekyll"}
 # what the site is made of: anything else in the zip is refused
 ALLOWED = re.compile(r"^[A-Za-z0-9_\-./]+\.(html|css|json|xml|txt|svg|png|ico|webp|webm|mp4|vtt|woff2|jpg)$")
@@ -94,7 +94,7 @@ def main() -> int:
     return 0
 
 
-LIVE = "https://utkualsir.github.io/sharkyclips-site/release.json"
+LIVE = "https://138.249.18.83.sslip.io/release.json"
 
 
 def live_version() -> str | None:

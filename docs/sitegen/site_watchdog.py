@@ -29,9 +29,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_release  # noqa: E402
 
-APP_REPO = "utkualsir/sharkyclips"
-SITE_REPO = "utkualsir/sharkyclips-site"
-SITE_URL = "https://utkualsir.github.io/sharkyclips-site/"
+APP_REPO = "alexmijack/clipshift"
+SITE_REPO = "alexmijack/clipshift"
+SITE_URL = "https://138.249.18.83.sslip.io/"
 WORKFLOW = "update.yml"
 GRACE_H = 2.0  # a new release may take this long to reach the website (the installer build ~40 min)
 CHAIN_H = 3.0  # the chain finishes a run about every 30-45 min; nothing for this long = it stopped

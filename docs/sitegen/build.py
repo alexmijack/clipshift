@@ -33,8 +33,8 @@ REPO = HERE.parents[1]
 OUT = REPO / "docs" / "site"
 sys.path.insert(0, str(REPO / "backend"))
 
-BASE = "https://utkualsir.github.io/sharkyclips-site/"
-GH = "https://github.com/utkualsir/sharkyclips"
+BASE = "https://138.249.18.83.sslip.io/"
+GH = "https://github.com/alexmijack/clipshift"
 VERSION = (REPO / "VERSION").read_text(encoding="utf-8").strip()
 SETUP_URL = f"{GH}/releases/download/v{VERSION}/ClipShift-Setup-{VERSION}.exe"
 RELEASES = f"{GH}/releases"
@@ -93,8 +93,8 @@ def fetch_stats() -> None:
     from datetime import date
 
     stats = load_json(STATS_FILE)
-    repo = json.loads(gh("api", "repos/utkualsir/sharkyclips"))
-    rels = json.loads(gh("api", "--paginate", "--slurp", "repos/utkualsir/sharkyclips/releases?per_page=100"))
+    repo = json.loads(gh("api", "repos/alexmijack/clipshift"))
+    rels = json.loads(gh("api", "--paginate", "--slurp", "repos/alexmijack/clipshift/releases?per_page=100"))
     rels = [r for page in rels for r in page] if rels and isinstance(rels[0], list) else rels
     # what people download: installers, install.sh and the extension packages (not the .sha256 files)
     downloads = sum(a["download_count"] for r in rels for a in r.get("assets", [])
@@ -109,7 +109,7 @@ def fetch_stats() -> None:
             if a["name"] in (SETUP_NAME, "install.sh"):
                 sizes.setdefault(VERSION, {})["setup" if a["name"] == SETUP_NAME else "install_sh"] = int(a["size"])
             if a["name"] in (f"{SETUP_NAME}.sha256", "install.sh.sha256"):
-                txt = gh("api", "-H", "Accept: application/octet-stream", f"repos/utkualsir/sharkyclips/releases/assets/{a['id']}")
+                txt = gh("api", "-H", "Accept: application/octet-stream", f"repos/alexmijack/clipshift/releases/assets/{a['id']}")
                 h = txt.split()[0].lower()
                 if not re.fullmatch(r"[0-9a-f]{64}", h):
                     raise SystemExit(f"bad checksum file {a['name']}")
@@ -472,7 +472,7 @@ def document(code: str, page: str, texts: dict, title: str, desc: str, body: str
 def ctx_for(code: str) -> dict:
     return {"version": VERSION, "size": setup_mb(), "releases": RELEASES, "gh": GH, "setup": SETUP_URL,
             "issues": f"{GH}/issues", "bug": bug_url("website"), "idea": idea_url(),
-            "security": f"{GH}/security/advisories/new", "site_issues": "https://github.com/utkualsir/sharkyclips-site/issues",
+            "security": f"{GH}/security/advisories/new", "site_issues": "https://github.com/alexmijack/clipshift/issues",
             "privacy": rel(code, code, "privacy"), "terms": rel(code, code, "terms"), "faq": rel(code, code, "faq"),
             "download": rel(code, code, "download"), "features": rel(code, code, "features"),
             "contact": rel(code, code, "contact"), "updates": rel(code, code, "updates"),
@@ -532,7 +532,7 @@ def ld_app(code: str, t: dict) -> dict:
             "fileSize": f"{setup_mb()} MB", "image": BASE + "img/og.png", "screenshot": BASE + "img/shots/easy-project-1280.webp",
             "license": "https://opensource.org/license/mit", "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-            "inLanguage": [x[2] for x in LANGS], "author": {"@type": "Person", "name": "utkualsir", "url": "https://github.com/utkualsir"}}
+            "inLanguage": [x[2] for x in LANGS], "author": {"@type": "Person", "name": "alexmijack", "url": "https://github.com/alexmijack"}}
 
 
 # ===================================================================== pages
