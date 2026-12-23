@@ -1,0 +1,1254 @@
+{
+ "collected": "2026-12-11",
+ "method": "yt-dlp on public YouTube search + channel Shorts pages (no account, no API key); per language 4 LoL / FPS Shorts searches in that language, the most-viewed channels whose titles are in that language, their latest Shorts + descriptions of their top Shorts; measured with titles.profiles.measure(). TikTok / Instagram rules: the platforms' help pages (see 'platforms_sources'). Numbers only: no creator's titles are stored.",
+ "note_descriptions": "Descriptions could not be read without signing in (YouTube asks automated readers to sign in; ClipShift never uses browser cookies for research), so the description / hashtag rules come from the platforms' published limits above.",
+ "platforms_sources": [
+  {
+   "rule": "YouTube: up to 3 description hashtags show by the title; over 60 hashtags = all ignored (ClipShift stays at 2-4, never over 15)",
+   "url": "https://support.google.com/youtube/answer/6390658",
+   "checked": "2026-12-11"
+  },
+  {
+   "rule": "Instagram: at most 5 hashtags in a post / reel caption (since Dec 2025)",
+   "url": "https://www.socialmediatoday.com/news/instagrams-implementing-new-limits-on-hashtag-use/808309/",
+   "checked": "2026-12-11"
+  },
+  {
+   "rule": "TikTok: 3-5 specific hashtags; broad tags like #fyp add nothing (placement comes from watch signals)",
+   "url": "https://sproutsocial.com/insights/tiktok-hashtags/",
+   "checked": "2026-12-11"
+  },
+  {
+   "rule": "TikTok / Reels: the first ~80 characters show before 'more', so the first line is the hook",
+   "url": "https://metricool.com/tiktok-hashtags/",
+   "checked": "2026-12-11"
+  }
+ ],
+ "profiles": {
+  "en": {
+   "titles": {
+    "n": 234,
+    "length": {
+     "mean": 38.2,
+     "p25": 26.0,
+     "median": 34.0,
+     "p75": 46.0
+    },
+    "caps": {
+     "upper": 0.038,
+     "emphasis": 0.184,
+     "normal": 0.778
+    },
+    "emoji": {
+     "mean": 0.34,
+     "none": 0.799,
+     "three_plus": 0.034,
+     "place": {
+      "end": 0.184,
+      "start": 0.0,
+      "middle": 0.017,
+      "none": 0.799
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.29,
+     "share": 0.137
+    },
+    "ends": {
+     "bang": 0.013,
+     "question": 0.051,
+     "none": 0.744
+    },
+    "marks": {
+     "double_bang": 0.0,
+     "dash": 0.0,
+     "pipe": 0.0,
+     "ellipsis": 0.103,
+     "quote": 0.03
+    }
+   },
+   "sources": [
+    {
+     "channel": "League of Legends",
+     "url": "https://www.youtube.com/channel/UC2t5bjwHdUX4vM2g8TRDq5g",
+     "shorts_read": 40,
+     "search_views": 1002765060
+    },
+    {
+     "channel": "Alan Becker",
+     "url": "https://www.youtube.com/channel/UCbKWv2x9t6u8yZoB3KcPtnw",
+     "shorts_read": 40,
+     "search_views": 129468343
+    },
+    {
+     "channel": "Apex Legends",
+     "url": "https://www.youtube.com/channel/UC0ZV6M2THA81QT9hrVWJG3A",
+     "shorts_read": 38,
+     "search_views": 111756937
+    },
+    {
+     "channel": "League of Legends: Wild Rift",
+     "url": "https://www.youtube.com/channel/UCd0ZomI5mPkrV735wul5kiw",
+     "shorts_read": 39,
+     "search_views": 89253529
+    },
+    {
+     "channel": "VALORANT",
+     "url": "https://www.youtube.com/channel/UC8CX0LD98EDXl4UYX1MDCXg",
+     "shorts_read": 39,
+     "search_views": 17764635
+    },
+    {
+     "channel": "Protatomonster",
+     "url": "https://www.youtube.com/channel/UClh5azhOaKzdlThQFgoq-tw",
+     "shorts_read": 38,
+     "search_views": 5986406
+    }
+   ],
+   "patterns": [],
+   "lol": {
+    "collected": "2026-12-23",
+    "titles": {
+     "n": 0
+    },
+    "sources": [],
+    "skipped": {
+     "official": 8,
+     "not_lol": 22,
+     "language": 44,
+     "too_few": 23
+    },
+    "top": {
+     "n": 0,
+     "len_median": 0,
+     "emoji_mean": 0.0,
+     "upper": 0.0,
+     "emphasis": 0.0,
+     "any_emoji": 0.0,
+     "question": 0.0,
+     "bang": 0.0,
+     "double_mark": 0.0,
+     "first_person": 0.0,
+     "champion": 0.0,
+     "champion_first3": 0.0,
+     "event_first3": 0.0,
+     "hashtag": 0.0,
+     "quote": 0.0,
+     "number": 0.0,
+     "short30": 0.0,
+     "in20_40": 0.0,
+     "first_champion": 0.0,
+     "first_event": 0.0,
+     "first_number": 0.0,
+     "first_other": 0.0
+    },
+    "bottom": {
+     "n": 0,
+     "len_median": 0,
+     "emoji_mean": 0.0,
+     "upper": 0.0,
+     "emphasis": 0.0,
+     "any_emoji": 0.0,
+     "question": 0.0,
+     "bang": 0.0,
+     "double_mark": 0.0,
+     "first_person": 0.0,
+     "champion": 0.0,
+     "champion_first3": 0.0,
+     "event_first3": 0.0,
+     "hashtag": 0.0,
+     "quote": 0.0,
+     "number": 0.0,
+     "short30": 0.0,
+     "in20_40": 0.0,
+     "first_champion": 0.0,
+     "first_event": 0.0,
+     "first_number": 0.0,
+     "first_other": 0.0
+    },
+    "all": {
+     "n": 0,
+     "len_median": 0,
+     "emoji_mean": 0.0,
+     "upper": 0.0,
+     "emphasis": 0.0,
+     "any_emoji": 0.0,
+     "question": 0.0,
+     "bang": 0.0,
+     "double_mark": 0.0,
+     "first_person": 0.0,
+     "champion": 0.0,
+     "champion_first3": 0.0,
+     "event_first3": 0.0,
+     "hashtag": 0.0,
+     "quote": 0.0,
+     "number": 0.0,
+     "short30": 0.0,
+     "in20_40": 0.0,
+     "first_champion": 0.0,
+     "first_event": 0.0,
+     "first_number": 0.0,
+     "first_other": 0.0
+    },
+    "note": "success = views / the channel's own median; top / bottom = each channel's best / worst 25%"
+   }
+  },
+  "tr": {
+   "titles": {
+    "n": 179,
+    "length": {
+     "mean": 39.3,
+     "p25": 22.0,
+     "median": 33.0,
+     "p75": 52.0
+    },
+    "caps": {
+     "upper": 0.402,
+     "emphasis": 0.128,
+     "normal": 0.469
+    },
+    "emoji": {
+     "mean": 0.47,
+     "none": 0.754,
+     "three_plus": 0.056,
+     "place": {
+      "end": 0.067,
+      "start": 0.101,
+      "middle": 0.078,
+      "none": 0.754
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 1.31,
+     "share": 0.682
+    },
+    "ends": {
+     "bang": 0.207,
+     "question": 0.095,
+     "none": 0.508
+    },
+    "marks": {
+     "double_bang": 0.022,
+     "dash": 0.0,
+     "pipe": 0.307,
+     "ellipsis": 0.067,
+     "quote": 0.0
+    }
+   },
+   "sources": [
+    {
+     "channel": "RRaenee",
+     "url": "https://www.youtube.com/channel/UCe7YQBoHBSAOwUiMQFrdq8Q",
+     "shorts_read": 28,
+     "search_views": 393080
+    },
+    {
+     "channel": "VALORANT - Türkiye",
+     "url": "https://www.youtube.com/channel/UCZfOWuGRCBIW75310IXrrtg",
+     "shorts_read": 40,
+     "search_views": 223534
+    },
+    {
+     "channel": "Adro LoL",
+     "url": "https://www.youtube.com/channel/UCtafjpyBq5phALsiKNXKkVg",
+     "shorts_read": 27,
+     "search_views": 109128
+    },
+    {
+     "channel": "Nagihan",
+     "url": "https://www.youtube.com/channel/UCpo1MXF1yIml_LkAgzqAZiA",
+     "shorts_read": 22,
+     "search_views": 9311
+    },
+    {
+     "channel": "Fireİso",
+     "url": "https://www.youtube.com/channel/UCg21TJfa3_OtdY5EaBBnnHg",
+     "shorts_read": 34,
+     "search_views": 5217
+    },
+    {
+     "channel": "Maglor",
+     "url": "https://www.youtube.com/channel/UCHz7cwn2tXKCvIFiKS8fATA",
+     "shorts_read": 28,
+     "search_views": 2581
+    }
+   ],
+   "patterns": [
+    "often opens with the champion / hero / gun name or a short shout",
+    "\"moment | game\" with a pipe",
+    "many are only a few words"
+   ],
+   "lol": {
+    "collected": "2026-12-23",
+    "titles": {
+     "n": 92,
+     "length": {
+      "mean": 35.6,
+      "p25": 31.0,
+      "median": 36.0,
+      "p75": 41.0
+     },
+     "caps": {
+      "upper": 0.174,
+      "emphasis": 0.022,
+      "normal": 0.804
+     },
+     "emoji": {
+      "mean": 0,
+      "none": 1.0,
+      "three_plus": 0.0,
+      "place": {
+       "end": 0.0,
+       "start": 0.0,
+       "middle": 0.0,
+       "none": 1.0
+      }
+     },
+     "hashtags_in_title": {
+      "mean": 0.49,
+      "share": 0.163
+     },
+     "ends": {
+      "bang": 0.0,
+      "question": 0.109,
+      "none": 0.587
+     },
+     "marks": {
+      "double_bang": 0.0,
+      "dash": 0.0,
+      "pipe": 0.0,
+      "ellipsis": 0.304,
+      "quote": 0.011
+     }
+    },
+    "sources": [
+     {
+      "channel": "NaOH LoL",
+      "url": "https://www.youtube.com/channel/UCp5vjDgvRuPSZxHBG8tX5Ag",
+      "shorts_used": 54,
+      "window": "6 months"
+     },
+     {
+      "channel": "Archelaus",
+      "url": "https://www.youtube.com/channel/UCmy0tPEqRcU486RVLiAWhGg",
+      "shorts_used": 38,
+      "window": "6 months"
+     }
+    ],
+    "skipped": {
+     "official": 5,
+     "not_lol": 9,
+     "language": 40,
+     "too_few": 3
+    },
+    "top": {
+     "n": 22,
+     "len_median": 37,
+     "emoji_mean": 0.0,
+     "upper": 0.136,
+     "emphasis": 0.091,
+     "any_emoji": 0.0,
+     "question": 0.091,
+     "bang": 0.0,
+     "double_mark": 0.0,
+     "first_person": 0.136,
+     "champion": 0.045,
+     "champion_first3": 0.045,
+     "event_first3": 0.091,
+     "hashtag": 0.182,
+     "quote": 0.0,
+     "number": 0.091,
+     "short30": 0.182,
+     "in20_40": 0.636,
+     "first_champion": 0.045,
+     "first_event": 0.091,
+     "first_number": 0.045,
+     "first_other": 0.818
+    },
+    "bottom": {
+     "n": 22,
+     "len_median": 36,
+     "emoji_mean": 0.0,
+     "upper": 0.182,
+     "emphasis": 0.0,
+     "any_emoji": 0.0,
+     "question": 0.091,
+     "bang": 0.0,
+     "double_mark": 0.0,
+     "first_person": 0.0,
+     "champion": 0.091,
+     "champion_first3": 0.091,
+     "event_first3": 0.0,
+     "hashtag": 0.182,
+     "quote": 0.0,
+     "number": 0.045,
+     "short30": 0.273,
+     "in20_40": 0.636,
+     "first_champion": 0.0,
+     "first_event": 0.0,
+     "first_number": 0.045,
+     "first_other": 0.955
+    },
+    "all": {
+     "n": 92,
+     "len_median": 36,
+     "emoji_mean": 0.0,
+     "upper": 0.174,
+     "emphasis": 0.022,
+     "any_emoji": 0.0,
+     "question": 0.109,
+     "bang": 0.0,
+     "double_mark": 0.0,
+     "first_person": 0.098,
+     "champion": 0.065,
+     "champion_first3": 0.065,
+     "event_first3": 0.033,
+     "hashtag": 0.163,
+     "quote": 0.011,
+     "number": 0.065,
+     "short30": 0.217,
+     "in20_40": 0.707,
+     "first_champion": 0.033,
+     "first_event": 0.033,
+     "first_number": 0.033,
+     "first_other": 0.902
+    },
+    "note": "success = views / the channel's own median; top / bottom = each channel's best / worst 25%"
+   }
+  },
+  "es": {
+   "titles": {
+    "n": 218,
+    "length": {
+     "mean": 52.0,
+     "p25": 39.0,
+     "median": 50.0,
+     "p75": 64.0
+    },
+    "caps": {
+     "upper": 0.009,
+     "emphasis": 0.124,
+     "normal": 0.867
+    },
+    "emoji": {
+     "mean": 0.7,
+     "none": 0.518,
+     "three_plus": 0.018,
+     "place": {
+      "end": 0.252,
+      "start": 0.023,
+      "middle": 0.206,
+      "none": 0.518
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.41,
+     "share": 0.266
+    },
+    "ends": {
+     "bang": 0.211,
+     "question": 0.069,
+     "none": 0.505
+    },
+    "marks": {
+     "double_bang": 0.009,
+     "dash": 0.0,
+     "pipe": 0.326,
+     "ellipsis": 0.064,
+     "quote": 0.009
+    }
+   },
+   "sources": [
+    {
+     "channel": "Amazon Prime Video España",
+     "url": "https://www.youtube.com/channel/UCMjBY_FJmMLAPUI0Dxntbsw",
+     "shorts_read": 40,
+     "search_views": 1562678
+    },
+    {
+     "channel": "League of Legends: Wild Rift LATAM",
+     "url": "https://www.youtube.com/channel/UCZryWLpEaW1T40CWjiYIXAQ",
+     "shorts_read": 38,
+     "search_views": 1382148
+    },
+    {
+     "channel": "Prime Video Brasil",
+     "url": "https://www.youtube.com/channel/UCuNjvqjTzw9LcD9PVpTVWRA",
+     "shorts_read": 27,
+     "search_views": 1094423
+    },
+    {
+     "channel": "VALORANT - LATAM",
+     "url": "https://www.youtube.com/channel/UClfAp7i_XZXlkQSMQkRcmuQ",
+     "shorts_read": 40,
+     "search_views": 528000
+    },
+    {
+     "channel": "League of Legends Latinoamerica",
+     "url": "https://www.youtube.com/channel/UCmvoPMHe9l0ytr9ONu5-1vw",
+     "shorts_read": 40,
+     "search_views": 460861
+    },
+    {
+     "channel": "L.O.L. Surprise! Spain",
+     "url": "https://www.youtube.com/channel/UC2HcH3BnSdrUbnlk9klLCoA",
+     "shorts_read": 33,
+     "search_views": 157206
+    }
+   ],
+   "patterns": [
+    "\"moment | game\" with a pipe"
+   ]
+  },
+  "pt": {
+   "titles": {
+    "n": 192,
+    "length": {
+     "mean": 38.5,
+     "p25": 23.0,
+     "median": 32.0,
+     "p75": 49.0
+    },
+    "caps": {
+     "upper": 0.328,
+     "emphasis": 0.188,
+     "normal": 0.484
+    },
+    "emoji": {
+     "mean": 0.44,
+     "none": 0.708,
+     "three_plus": 0.026,
+     "place": {
+      "end": 0.276,
+      "start": 0.0,
+      "middle": 0.016,
+      "none": 0.708
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.2,
+     "share": 0.203
+    },
+    "ends": {
+     "bang": 0.104,
+     "question": 0.083,
+     "none": 0.693
+    },
+    "marks": {
+     "double_bang": 0.021,
+     "dash": 0.021,
+     "pipe": 0.026,
+     "ellipsis": 0.036,
+     "quote": 0.005
+    }
+   },
+   "sources": [
+    {
+     "channel": "Bronziocre",
+     "url": "https://www.youtube.com/channel/UCpdagXDNCWHnztIbwRviPXQ",
+     "shorts_read": 30,
+     "search_views": 947208
+    },
+    {
+     "channel": "VALORANT // Brasil",
+     "url": "https://www.youtube.com/channel/UCgWiuB2PQIUhJgEN9No281g",
+     "shorts_read": 40,
+     "search_views": 493585
+    },
+    {
+     "channel": "League of Legends Brasil",
+     "url": "https://www.youtube.com/channel/UC6Xqz2pm50gDCORYztqhDpg",
+     "shorts_read": 38,
+     "search_views": 428112
+    },
+    {
+     "channel": "ScoutFPS",
+     "url": "https://www.youtube.com/channel/UCS9I-CjE52ePXG7fwHfGwUg",
+     "shorts_read": 21,
+     "search_views": 45662
+    },
+    {
+     "channel": "Clipado",
+     "url": "https://www.youtube.com/channel/UCHS5H6vLPvDLP9Dir1pIoCw",
+     "shorts_read": 25,
+     "search_views": 13046
+    },
+    {
+     "channel": "duffyfps Clipes",
+     "url": "https://www.youtube.com/channel/UCZMfuqM1EmJfnK15QgpVe6w",
+     "shorts_read": 38,
+     "search_views": 349
+    }
+   ],
+   "patterns": [
+    "many are only a few words"
+   ]
+  },
+  "de": {
+   "titles": {
+    "n": 150,
+    "length": {
+     "mean": 32.5,
+     "p25": 14.0,
+     "median": 25.0,
+     "p75": 46.0
+    },
+    "caps": {
+     "upper": 0.027,
+     "emphasis": 0.047,
+     "normal": 0.927
+    },
+    "emoji": {
+     "mean": 0.24,
+     "none": 0.807,
+     "three_plus": 0.0,
+     "place": {
+      "end": 0.167,
+      "start": 0.0,
+      "middle": 0.027,
+      "none": 0.807
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.11,
+     "share": 0.08
+    },
+    "ends": {
+     "bang": 0.027,
+     "question": 0.047,
+     "none": 0.707
+    },
+    "marks": {
+     "double_bang": 0.007,
+     "dash": 0.007,
+     "pipe": 0.027,
+     "ellipsis": 0.06,
+     "quote": 0.04
+    }
+   },
+   "sources": [
+    {
+     "channel": "Amazon Prime Video Deutschland",
+     "url": "https://www.youtube.com/channel/UCNJwYVhTNX23AULBnfwnc9A",
+     "shorts_read": 37,
+     "search_views": 21867233
+    },
+    {
+     "channel": "KubaFPS",
+     "url": "https://www.youtube.com/channel/UCRLzNstKsek8_SGIzFedAWA",
+     "shorts_read": 25,
+     "search_views": 217124
+    },
+    {
+     "channel": "Mehr Vadeal",
+     "url": "https://www.youtube.com/channel/UCH8kjV-qh6GVXC-duOwip7g",
+     "shorts_read": 38,
+     "search_views": 153875
+    },
+    {
+     "channel": "VALORANT - Germany",
+     "url": "https://www.youtube.com/channel/UCZB1pUH70Gy3Fjy2dVXQgdQ",
+     "shorts_read": 40,
+     "search_views": 98303
+    },
+    {
+     "channel": "Blizzert vox",
+     "url": "https://www.youtube.com/channel/UCrioKwIroXNGzZyMUPFCM0A",
+     "shorts_read": 10,
+     "search_views": 106
+    }
+   ],
+   "patterns": [
+    "many are only a few words"
+   ]
+  },
+  "fr": {
+   "titles": {
+    "n": 173,
+    "length": {
+     "mean": 48.0,
+     "p25": 32.0,
+     "median": 41.0,
+     "p75": 61.0
+    },
+    "caps": {
+     "upper": 0.029,
+     "emphasis": 0.127,
+     "normal": 0.844
+    },
+    "emoji": {
+     "mean": 0.51,
+     "none": 0.723,
+     "three_plus": 0.064,
+     "place": {
+      "end": 0.168,
+      "start": 0.012,
+      "middle": 0.098,
+      "none": 0.723
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.4,
+     "share": 0.145
+    },
+    "ends": {
+     "bang": 0.046,
+     "question": 0.069,
+     "none": 0.694
+    },
+    "marks": {
+     "double_bang": 0.006,
+     "dash": 0.0,
+     "pipe": 0.006,
+     "ellipsis": 0.11,
+     "quote": 0.04
+    }
+   },
+   "sources": [
+    {
+     "channel": "DORETDEPLATINE",
+     "url": "https://www.youtube.com/channel/UC-GI5LST5T3Gw93yZxjdFaw",
+     "shorts_read": 30,
+     "search_views": 57175519
+    },
+    {
+     "channel": "League of Legends - France",
+     "url": "https://www.youtube.com/channel/UCU-l1ajszDLFd6lWyCs1_GA",
+     "shorts_read": 32,
+     "search_views": 7663356
+    },
+    {
+     "channel": "Amazon Prime Video France",
+     "url": "https://www.youtube.com/channel/UC4YtyYW5RpGBgQqChMyjfIg",
+     "shorts_read": 38,
+     "search_views": 7445732
+    },
+    {
+     "channel": "Mylène Farmer",
+     "url": "https://www.youtube.com/channel/UC8bXAHcitOUnxe7cFg6Curg",
+     "shorts_read": 11,
+     "search_views": 2508463
+    },
+    {
+     "channel": "Idizy - Best of LoL FR Réactions",
+     "url": "https://www.youtube.com/channel/UCo5DUue77cRJFSrnpzPA-Xg",
+     "shorts_read": 22,
+     "search_views": 318404
+    },
+    {
+     "channel": "VALORANT - France",
+     "url": "https://www.youtube.com/channel/UCodldG-QQcFoGcV_Y-e3j5g",
+     "shorts_read": 40,
+     "search_views": 133317
+    }
+   ],
+   "patterns": []
+  },
+  "hu": {
+   "titles": {
+    "n": 180,
+    "length": {
+     "mean": 26.4,
+     "p25": 19.0,
+     "median": 25.0,
+     "p75": 33.0
+    },
+    "caps": {
+     "upper": 0.133,
+     "emphasis": 0.256,
+     "normal": 0.611
+    },
+    "emoji": {
+     "mean": 0.16,
+     "none": 0.839,
+     "three_plus": 0.0,
+     "place": {
+      "end": 0.156,
+      "start": 0.0,
+      "middle": 0.006,
+      "none": 0.839
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.14,
+     "share": 0.05
+    },
+    "ends": {
+     "bang": 0.2,
+     "question": 0.217,
+     "none": 0.539
+    },
+    "marks": {
+     "double_bang": 0.017,
+     "dash": 0.0,
+     "pipe": 0.0,
+     "ellipsis": 0.067,
+     "quote": 0.011
+    }
+   },
+   "sources": [
+    {
+     "channel": "Alex Csigér",
+     "url": "https://www.youtube.com/channel/UChLf4L6Gi0MX-me7NAk5PGg",
+     "shorts_read": 32,
+     "search_views": 3806918
+    },
+    {
+     "channel": "Nessaj",
+     "url": "https://www.youtube.com/channel/UCcSAt9uIqRHK8dEV2wVY1dQ",
+     "shorts_read": 20,
+     "search_views": 210536
+    },
+    {
+     "channel": "Büki Dani",
+     "url": "https://www.youtube.com/channel/UCh6iuFfjjNrZMZVaqdwxCzA",
+     "shorts_read": 39,
+     "search_views": 155759
+    },
+    {
+     "channel": "IceBlueBird",
+     "url": "https://www.youtube.com/channel/UCP6gIddjSaCl2ChEA_dNd_w",
+     "shorts_read": 32,
+     "search_views": 89457
+    },
+    {
+     "channel": "Cyb3rian",
+     "url": "https://www.youtube.com/channel/UCWg4M41VXPf3RCpqVzQdyrA",
+     "shorts_read": 23,
+     "search_views": 55740
+    },
+    {
+     "channel": "Zsozeatya VOD",
+     "url": "https://www.youtube.com/channel/UCoZMTeYtBas2Fn2pbIsq-Pw",
+     "shorts_read": 34,
+     "search_views": 47900
+    }
+   ],
+   "patterns": [
+    "some are short questions",
+    "many are only a few words"
+   ]
+  },
+  "ru": {
+   "titles": {
+    "n": 173,
+    "length": {
+     "mean": 31.1,
+     "p25": 19.0,
+     "median": 28.0,
+     "p75": 44.0
+    },
+    "caps": {
+     "upper": 0.254,
+     "emphasis": 0.092,
+     "normal": 0.653
+    },
+    "emoji": {
+     "mean": 0.31,
+     "none": 0.711,
+     "three_plus": 0.0,
+     "place": {
+      "end": 0.237,
+      "start": 0.017,
+      "middle": 0.035,
+      "none": 0.711
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 1.89,
+     "share": 0.532
+    },
+    "ends": {
+     "bang": 0.04,
+     "question": 0.116,
+     "none": 0.844
+    },
+    "marks": {
+     "double_bang": 0.006,
+     "dash": 0.069,
+     "pipe": 0.225,
+     "ellipsis": 0.012,
+     "quote": 0.006
+    }
+   },
+   "sources": [
+    {
+     "channel": "Brok3n123",
+     "url": "https://www.youtube.com/channel/UCQ9Er29CbcnHDEj5rHEof_A",
+     "shorts_read": 24,
+     "search_views": 78411
+    },
+    {
+     "channel": "Erushin 5354",
+     "url": "https://www.youtube.com/channel/UCYE6ONICEHMripMjnxyPPfg",
+     "shorts_read": 26,
+     "search_views": 78230
+    },
+    {
+     "channel": "VertuPro",
+     "url": "https://www.youtube.com/channel/UCthiYbQfnrwK5xYQRcQ5tag",
+     "shorts_read": 30,
+     "search_views": 60960
+    },
+    {
+     "channel": "Сomeback play",
+     "url": "https://www.youtube.com/channel/UC5vhRyHiNSQy9W7Wc54upNg",
+     "shorts_read": 34,
+     "search_views": 57052
+    },
+    {
+     "channel": "Лига Легенд и TFT от Зака: Гайды, Стримы, Обзоры",
+     "url": "https://www.youtube.com/channel/UC3ejLopupYH-hT22kT7AdjQ",
+     "shorts_read": 19,
+     "search_views": 36850
+    },
+    {
+     "channel": "N1mus",
+     "url": "https://www.youtube.com/channel/UCkTclp5I00AO64baipZgGmQ",
+     "shorts_read": 40,
+     "search_views": 7478
+    }
+   ],
+   "patterns": [
+    "\"moment | game\" with a pipe",
+    "many are only a few words"
+   ]
+  },
+  "ar": {
+   "titles": {
+    "n": 148,
+    "length": {
+     "mean": 33.6,
+     "p25": 19.0,
+     "median": 39.0,
+     "p75": 46.0
+    },
+    "caps": {
+     "upper": 0.0,
+     "emphasis": 0.0,
+     "normal": 1.0
+    },
+    "emoji": {
+     "mean": 0.66,
+     "none": 0.541,
+     "three_plus": 0.02,
+     "place": {
+      "end": 0.203,
+      "start": 0.007,
+      "middle": 0.25,
+      "none": 0.541
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.95,
+     "share": 0.365
+    },
+    "ends": {
+     "bang": 0.02,
+     "question": 0.041,
+     "none": 0.939
+    },
+    "marks": {
+     "double_bang": 0.0,
+     "dash": 0.0,
+     "pipe": 0.453,
+     "ellipsis": 0.007,
+     "quote": 0.0
+    }
+   },
+   "sources": [
+    {
+     "channel": "قناة وناسة -  Wanasah TV",
+     "url": "https://www.youtube.com/channel/UCiRfBu1ymNpygUgpvGzVr_w",
+     "shorts_read": 8,
+     "search_views": 323440555
+    },
+    {
+     "channel": "قناة وناسة - كوكو Coco",
+     "url": "https://www.youtube.com/channel/UCnB_MSDfUJ1TJWSDs2DZxWw",
+     "shorts_read": 40,
+     "search_views": 41148510
+    },
+    {
+     "channel": "Habet Tamata - حبة طماطة",
+     "url": "https://www.youtube.com/channel/UCpEohl11WyrXAaBiZfSjVMA",
+     "shorts_read": 40,
+     "search_views": 28232332
+    },
+    {
+     "channel": "Disney Junior MENA",
+     "url": "https://www.youtube.com/channel/UCFQht1znMIE8T3zPgZclfyw",
+     "shorts_read": 40,
+     "search_views": 21256693
+    },
+    {
+     "channel": "لمحة معرفة",
+     "url": "https://www.youtube.com/channel/UCtLXIQZUqnZ273jUzVJCBRQ",
+     "shorts_read": 8,
+     "search_views": 5959108
+    },
+    {
+     "channel": "محمد فلاح Mohammed Falah",
+     "url": "https://www.youtube.com/channel/UCaZnqPMYkkvz8wRogztQ9fA",
+     "shorts_read": 12,
+     "search_views": 1807775
+    }
+   ],
+   "patterns": [
+    "\"moment | game\" with a pipe",
+    "many are only a few words"
+   ]
+  },
+  "zh": {
+   "titles": {
+    "n": 193,
+    "length": {
+     "mean": 22.4,
+     "p25": 15.0,
+     "median": 20.0,
+     "p75": 28.0
+    },
+    "caps": {
+     "upper": 0.114,
+     "emphasis": 0.093,
+     "normal": 0.793
+    },
+    "emoji": {
+     "mean": 0.22,
+     "none": 0.829,
+     "three_plus": 0.0,
+     "place": {
+      "end": 0.15,
+      "start": 0.0,
+      "middle": 0.021,
+      "none": 0.829
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 2.52,
+     "share": 0.824
+    },
+    "ends": {
+     "bang": 0.098,
+     "question": 0.062,
+     "none": 0.824
+    },
+    "marks": {
+     "double_bang": 0.005,
+     "dash": 0.0,
+     "pipe": 0.145,
+     "ellipsis": 0.047,
+     "quote": 0.016
+    }
+   },
+   "sources": [
+    {
+     "channel": "呆梦demo官方频道",
+     "url": "https://www.youtube.com/channel/UCDRa_KGb76XByUt-ndbHQdA",
+     "shorts_read": 40,
+     "search_views": 2372959
+    },
+    {
+     "channel": "Cielo-聯盟精華",
+     "url": "https://www.youtube.com/channel/UCNkJevYXQcjTc70j45FXFjA",
+     "shorts_read": 26,
+     "search_views": 1397251
+    },
+    {
+     "channel": "水豚君",
+     "url": "https://www.youtube.com/channel/UCVDVaMwudVP1wfcNE7Aawbg",
+     "shorts_read": 40,
+     "search_views": 659597
+    },
+    {
+     "channel": "LPL TV",
+     "url": "https://www.youtube.com/channel/UCJDTH69y_9mj1e4FbP7IICw",
+     "shorts_read": 8,
+     "search_views": 308609
+    },
+    {
+     "channel": "NL",
+     "url": "https://www.youtube.com/channel/UCRdJzOsu4MwKmY04vfAIDHw",
+     "shorts_read": 40,
+     "search_views": 262354
+    },
+    {
+     "channel": "峽谷生活日記",
+     "url": "https://www.youtube.com/channel/UCouX3LnD_KM5w9t8AlJtjMQ",
+     "shorts_read": 39,
+     "search_views": 209571
+    }
+   ],
+   "patterns": [
+    "numbers that are really in the clip (1v5, 4K, 200 IQ)",
+    "many are only a few words"
+   ]
+  },
+  "ja": {
+   "titles": {
+    "n": 186,
+    "length": {
+     "mean": 34.9,
+     "p25": 24.0,
+     "median": 31.0,
+     "p75": 44.0
+    },
+    "caps": {
+     "upper": 0.124,
+     "emphasis": 0.075,
+     "normal": 0.801
+    },
+    "emoji": {
+     "mean": 0.02,
+     "none": 0.989,
+     "three_plus": 0.0,
+     "place": {
+      "end": 0.011,
+      "start": 0.0,
+      "middle": 0.0,
+      "none": 0.989
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 1.12,
+     "share": 0.489
+    },
+    "ends": {
+     "bang": 0.048,
+     "question": 0.032,
+     "none": 0.914
+    },
+    "marks": {
+     "double_bang": 0.005,
+     "dash": 0.0,
+     "pipe": 0.011,
+     "ellipsis": 0.038,
+     "quote": 0.151
+    }
+   },
+   "sources": [
+    {
+     "channel": "UNIVERSAL MUSIC JAPAN",
+     "url": "https://www.youtube.com/channel/UCl2aT0nRejTCQO_LHZAftBw",
+     "shorts_read": 24,
+     "search_views": 6496808
+    },
+    {
+     "channel": "FPS切り抜きボット【ローレン・イロアス】",
+     "url": "https://www.youtube.com/channel/UC-UxhoAxlq57uZ8BA0b1Jyw",
+     "shorts_read": 34,
+     "search_views": 2520975
+    },
+    {
+     "channel": "るーかす【うるか切り抜きch】",
+     "url": "https://www.youtube.com/channel/UC7jEwVP4Zq2VExagsMsNuqQ",
+     "shorts_read": 40,
+     "search_views": 842305
+    },
+    {
+     "channel": "白瀬",
+     "url": "https://www.youtube.com/channel/UCeuNlK0yX-6_4930q0JUGNw",
+     "shorts_read": 40,
+     "search_views": 530014
+    },
+    {
+     "channel": "偽マール",
+     "url": "https://www.youtube.com/channel/UC9WY7qUvRAd7BP25HqZqwwQ",
+     "shorts_read": 8,
+     "search_views": 525652
+    },
+    {
+     "channel": "Kuzuha Channel",
+     "url": "https://www.youtube.com/channel/UCSFCh5NL4qXrAy9u-u2lX3g",
+     "shorts_read": 40,
+     "search_views": 406511
+    }
+   ],
+   "patterns": [
+    "a quote of what was said"
+   ]
+  },
+  "pl": {
+   "titles": {
+    "n": 159,
+    "length": {
+     "mean": 40.6,
+     "p25": 26.0,
+     "median": 37.0,
+     "p75": 50.0
+    },
+    "caps": {
+     "upper": 0.038,
+     "emphasis": 0.164,
+     "normal": 0.799
+    },
+    "emoji": {
+     "mean": 0.28,
+     "none": 0.748,
+     "three_plus": 0.0,
+     "place": {
+      "end": 0.226,
+      "start": 0.0,
+      "middle": 0.025,
+      "none": 0.748
+     }
+    },
+    "hashtags_in_title": {
+     "mean": 0.91,
+     "share": 0.258
+    },
+    "ends": {
+     "bang": 0.069,
+     "question": 0.082,
+     "none": 0.629
+    },
+    "marks": {
+     "double_bang": 0.006,
+     "dash": 0.019,
+     "pipe": 0.132,
+     "ellipsis": 0.05,
+     "quote": 0.069
+    }
+   },
+   "sources": [
+    {
+     "channel": "Prime Video Polska",
+     "url": "https://www.youtube.com/channel/UCpTO7UgWBeiuXtA5ksSkjYg",
+     "shorts_read": 37,
+     "search_views": 5421765
+    },
+    {
+     "channel": "VALORANT // Polska",
+     "url": "https://www.youtube.com/channel/UCJgKRTpBhNZBSPCvYllH8ZQ",
+     "shorts_read": 36,
+     "search_views": 514371
+    },
+    {
+     "channel": "Netflix Polska",
+     "url": "https://www.youtube.com/channel/UCwAiG5lj7w24SbgPy6eiYvg",
+     "shorts_read": 35,
+     "search_views": 292586
+    },
+    {
+     "channel": "League of Legends - Polska",
+     "url": "https://www.youtube.com/channel/UC6yuFHuoNYgYABOHYbwQk4w",
+     "shorts_read": 20,
+     "search_views": 92872
+    },
+    {
+     "channel": "POLISH CS",
+     "url": "https://www.youtube.com/channel/UChM1J-lh51rMTpcOdQvybkQ",
+     "shorts_read": 20,
+     "search_views": 89146
+    },
+    {
+     "channel": "YOKI",
+     "url": "https://www.youtube.com/channel/UCAxiw4vPReMHjIMYs85jaVA",
+     "shorts_read": 11,
+     "search_views": 3339
+    }
+   ],
+   "patterns": []
+  }
+ }
+}

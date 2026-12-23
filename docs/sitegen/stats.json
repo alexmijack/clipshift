@@ -1,0 +1,45 @@
+{
+ "stars": 46,
+ "downloads": 4585,
+ "checked": "2026-12-12",
+ "sha256": {
+  "1.2.76": {
+   "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
+   "setup": "98dfa9f67907571441001d7e478507466754f483fbd048dfcbbcd43cdc492c03"
+  },
+  "1.2.77": {
+   "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
+   "setup": "2243ce4359aed49b9e12ecb88621b8e947b0ccc37318b44b26bd7a08aca15196"
+  },
+  "1.2.78": {
+   "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
+   "setup": "15848370340b0d4057a8d5fd10123f7d92708bd17a2832c36af3c753250dc127"
+  },
+  "1.2.104": {
+   "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
+   "setup": "efd7440e82cdd324df9021e99fea3dd5ba160d6966b872b597da5e58995204b3"
+  },
+  "1.2.105": {
+   "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
+   "setup": "a71f9694d8953f68e0d787d5c071b80204f5569d705d81e1d7943e2514a34ee7"
+  }
+ },
+ "bytes": {
+  "1.2.77": {
+   "install_sh": 14990,
+   "setup": 379759087
+  },
+  "1.2.78": {
+   "install_sh": 14990,
+   "setup": 381825914
+  },
+  "1.2.104": {
+   "install_sh": 14990,
+   "setup": 390723334
+  },
+  "1.2.105": {
+   "install_sh": 14990,
+   "setup": 390710521
+  }
+ }
+}

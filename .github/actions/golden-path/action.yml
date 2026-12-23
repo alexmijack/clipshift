@@ -1,0 +1,120 @@
+name: SharkyClips golden path
+description: >
+  1.2.80 (docs/core-flow-fix.md): the app's main job end to end on the real app. Python + Node,
+  ffmpeg, the Whisper model (cached), then backend/tests/e2e/golden_path.py: Easy-mode drop of the
+  sample video -> project page with progress -> transcription -> highlights -> rendered clips with
+  titles and bleep checks -> one clip shared to a fake YouTube. Used by CI (every push) and by the
+  release workflow (a failure stops the release).
+inputs:
+  only:
+    description: "simple = only the simple flow (repeat-check.yml runs it several times in a row); empty = everything"
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.12"
+        cache: pip
+        cache-dependency-path: backend/requirements*.txt
+    - name: Install backend dependencies (without the big NVIDIA libraries)
+      shell: bash
+      run: |
+        grep -v nvidia backend/requirements.txt > "$RUNNER_TEMP/requirements-ci.txt"
+        python -m pip install --upgrade pip
+        python -m pip install -r "$RUNNER_TEMP/requirements-ci.txt" -r backend/requirements-dev.txt
+    - name: Install ffmpeg
+      shell: bash
+      run: |
+        if [ "$RUNNER_OS" = "Windows" ]; then choco install ffmpeg -y --no-progress; else sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; fi
+        ffmpeg -hide_banner -version | head -1
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: frontend/package-lock.json
+    - name: npm ci (Playwright drives the installed Microsoft Edge)
+      shell: bash
+      working-directory: frontend
+      run: npm ci
+    - name: Cache the Whisper model
+      if: inputs.only == ''
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/huggingface/hub/models--Systran--faster-whisper-small
+        key: whisper-small-v1
+    - name: Golden path (drop -> clips -> share)
+      if: inputs.only == ''
+      shell: bash
+      env:
+        GOLDEN_ARTIFACTS: ${{ runner.temp }}/golden
+        GOLDEN_TIMEOUT: "2100"
+        GOLDEN_STRICT_SWEARS: "0"  # the second Whisper pass is too slow on a CPU runner
+        LAYOUT_CHANNEL: msedge
+      run: |
+        mkdir -p "$GOLDEN_ARTIFACTS"
+        python backend/tests/e2e/golden_path.py --model small
+    - name: Swipe to pick (drag, keys, undo, resume, no render, picked clips on fake YouTube once, layouts)
+      if: inputs.only == ''
+      # 1.2.90: backend/tests/e2e/swipe_check.py on the layout fixture, Microsoft Edge (plays the H.264 clips)
+      shell: bash
+      env:
+        GOLDEN_ARTIFACTS: ${{ runner.temp }}/golden
+        LAYOUT_CHANNEL: msedge
+      run: python backend/tests/e2e/swipe_check.py
+    - name: Match timeline + live preview (marks, Clip from here -> rendered clip, 3 h / 500 marks, axe, live = render)
+      if: inputs.only == ''
+      # 1.2.93: backend/tests/e2e/timeline_check.py on the layout fixture, Microsoft Edge (plays the H.264 renders)
+      shell: bash
+      env:
+        GOLDEN_ARTIFACTS: ${{ runner.temp }}/golden
+        LAYOUT_CHANNEL: msedge
+      run: python backend/tests/e2e/timeline_check.py
+    - name: Simple flow (one screen at 1280x800, ticks, Share off with none ticked, slow-motion switch, stuck game note, Settings)
+      # 1.2.102: frontend/scripts/simple-flow-check.mjs via timeline_check.py on a fresh layout fixture, Microsoft Edge
+      shell: bash
+      env:
+        GOLDEN_ARTIFACTS: ${{ runner.temp }}/golden
+        LAYOUT_CHANNEL: msedge
+      run: python backend/tests/e2e/timeline_check.py --parts simple --port 8199
+    - name: Why this score? (parts = the score, summary, suggestion raises it, Score it, frames, axe, themes, 11 languages)
+      if: inputs.only == ''
+      # 1.2.94: backend/tests/e2e/score_check.py (its own project on the layout fixture), Microsoft Edge
+      shell: bash
+      env:
+        GOLDEN_ARTIFACTS: ${{ runner.temp }}/golden
+        LAYOUT_CHANNEL: msedge
+      run: python backend/tests/e2e/score_check.py
+    - name: Own free key (Zernio / Upload-Post on a fake server, card in Settings, share by itself, falls back to by hand)
+      if: inputs.only == ''
+      # 1.2.119: backend/tests/e2e/own_keys_check.py
+      shell: bash
+      env:
+        GOLDEN_ARTIFACTS: ${{ runner.temp }}/golden
+        LAYOUT_CHANNEL: msedge
+      run: python backend/tests/e2e/own_keys_check.py --shots "${{ runner.temp }}/golden/own-keys"
+    - name: First start and Easy mode (two people on empty settings, every screen with big letters)
+      if: inputs.only == ''
+      # 1.2.119: backend/tests/e2e/first_start_check.py
+      shell: bash
+      env:
+        GOLDEN_ARTIFACTS: ${{ runner.temp }}/golden
+        LAYOUT_CHANNEL: msedge
+        BIG_LANGS: tr,de
+      run: python backend/tests/e2e/first_start_check.py
+    - name: Tick race dump (on failure)
+      # 1.2.122: frontend/scripts/tick-race-check.mjs writes one screenshot + JSON (cards, "Select all", last 50 console
+      # lines, the project's board / deck / jobs answers) per failing round
+      if: failure()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: tick-race-dump-${{ github.run_id }}-${{ strategy.job-index }}
+        path: ${{ runner.temp }}/golden/tick-race
+        if-no-files-found: ignore
+    - name: Screenshots and server log (on failure)
+      if: failure()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: golden-path-${{ github.run_id }}-${{ strategy.job-index }}
+        path: ${{ runner.temp }}/golden
+        if-no-files-found: ignore

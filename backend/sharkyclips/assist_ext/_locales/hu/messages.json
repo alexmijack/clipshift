@@ -1,0 +1,47 @@
+{
+  "lang": {
+    "message": "hu"
+  },
+  "dir": {
+    "message": "ltr"
+  },
+  "name": {
+    "message": "ClipShift Helper"
+  },
+  "description": {
+    "message": "Kitölti a TikTok- és Instagram-feltöltést az ingyenes ClipShift apphoz. Te ellenőrzöd, és te kattintasz a Közzétételre."
+  },
+  "pair_howto": {
+    "message": "A ClipShiftben nyisd meg a Beállításokat, majd a Helper útmutatót, és kattints a \"Kapcsolódási kód mutatása\" gombra. Írd be ide a kódot."
+  },
+  "pair_label": {
+    "message": "Kapcsolódási kód"
+  },
+  "pair_button": {
+    "message": "Kapcsolódás"
+  },
+  "pair_wrong": {
+    "message": "Ez a kód nem működött. Kérj új kódot a ClipShiftben, és próbáld újra."
+  },
+  "state_ok": {
+    "message": "Kapcsolódva a gép ClipShift appjához."
+  },
+  "state_no_app": {
+    "message": "A ClipShift nem fut ezen a gépen. Indítsd el, és próbáld újra."
+  },
+  "state_off": {
+    "message": "Még nincs kapcsolat a ClipShiftszel."
+  },
+  "state_checking": {
+    "message": "Ellenőrzés..."
+  },
+  "about": {
+    "message": "A Helper csak TikTok- és Instagram-oldalakon fut, és csak a gépen lévő ClipShiftszel beszél. Soha nem kattint a Közzétételre."
+  },
+  "pair_banner": {
+    "message": "Először kapcsold össze a ClipShift Helpert."
+  },
+  "pair_banner_sub": {
+    "message": "Kattints a Helper ikonjára az eszköztáron, és írd be a kódot, amit a ClipShift mutat."
+  }
+}

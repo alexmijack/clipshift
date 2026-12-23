@@ -1,0 +1,32 @@
+/* 1.2.119 components/Welcome.tsx: the one question of the first start, and the two big cards of an empty home screen */
+.fst-card { width: min(860px, 100%); display: grid; gap: 28px; justify-items: center; text-align: center; font-size: 18px; }
+.fst-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.fst h1, .fst-home h1 { margin: 0; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; color: var(--strong); text-wrap: balance; }
+:is(.fst, .fst-home) h1:focus-visible { outline: none; box-shadow: none; }
+.fst p { margin: 0; color: var(--text); }
+.fst .lang-btn, .fst-home .lang-btn { min-height: 48px; font-size: 17px; }
+.fst-two { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+.fst-pick {
+  display: grid; align-content: center; justify-items: center; gap: 12px; min-height: 220px; padding: 26px 22px; cursor: pointer;
+  font: inherit; font-size: 18px; line-height: 1.45; text-align: center; color: var(--text); background: var(--surface);
+  border: 3px solid var(--muted); border-radius: var(--r-lg);
+}
+.fst-pick:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-soft); }
+.fst-pick:focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; }
+.fst-pick b { font-size: 20px; color: var(--strong); overflow-wrap: anywhere; }
+.fst-pick b.is-big { font-size: 27px; }
+.fst-aa { font-size: 30px; font-weight: 700; color: var(--strong); line-height: 1.1; }
+.fst-aa.is-big { font-size: 72px; }
+.fst-home { display: grid; gap: 26px; justify-items: center; text-align: center; max-width: 1040px; margin: 24px auto 0; }
+.fst-home .fst-pick { min-height: 320px; }
+.fst-home .fst-pick b { font-size: 25px; }
+.fst-art { width: min(260px, 90%); height: auto; color: var(--muted); }
+.fa-line { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fa-fill { fill: var(--select); }
+.fa-paper { fill: var(--surface); stroke: currentColor; stroke-width: 3; }
+.fa-gold { fill: var(--gold); }
+.fa-mark { fill: none; stroke: var(--gold); stroke-width: 7; stroke-linecap: round; }
+.fst-lang { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0; font-size: 17px; color: var(--text); }
+.fst-empty { font-size: 17px; line-height: 1.5; color: var(--text); gap: 14px; }
+.fst-empty .fst-art { width: min(220px, 70%); }
+.fst-empty p { margin: 0; max-width: 46ch; }

@@ -1,0 +1,12 @@
+{
+ "_note": "1.2.78 built-in Turkish caption vocabulary (vocab.py). terms: streamer slang and gaming words Turkish streamers say, given to Whisper as hints and kept spelled like this. fix: what Whisper writes for English gaming words in Turkish speech -> the usual spelling (only whole words, only in Turkish captions). Keep it conservative: a fix must never hit a real Turkish word.",
+ "terms": ["kanka", "kankam", "aga", "abi", "bro", "valla", "vallahi", "oha", "yuh", "moruk", "panpa", "kral",
+           "efsane", "GG", "EZ", "noob", "tryhard", "headshot", "clutch", "ace", "one tap", "rush", "flank",
+           "bait", "push", "rotate", "spawn", "loot", "camp", "rank", "elo", "smurf", "carry", "feed", "nerf",
+           "buff", "meta", "lag", "ping", "FPS", "skill", "combo", "ulti", "solo", "duo", "squad", "lobi",
+           "abone", "bağış", "yayın", "klip", "chat", "stream"],
+ "fix": {"hedşot": "headshot", "hetşot": "headshot", "hedşat": "headshot", "kılaç": "clutch", "klaç": "clutch",
+         "tırayhard": "tryhard", "trayhard": "tryhard", "smörf": "smurf", "nörf": "nerf", "flenk": "flank",
+         "beyt": "bait", "skil": "skill", "rüş": "rush", "lagg": "lag", "nub": "noob", "nuub": "noob",
+         "vanşot": "one shot", "vantap": "one tap", "kambek": "comeback", "spavn": "spawn", "lut": "loot"}
+}

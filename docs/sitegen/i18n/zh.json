@@ -1,0 +1,707 @@
+{
+  "nav": {
+    "index": "首页",
+    "features": "功能",
+    "download": "下载",
+    "faq": "常见问题",
+    "updates": "更新",
+    "contact": "联系"
+  },
+  "ui": {
+    "skip": "跳到内容",
+    "nav_label": "主菜单",
+    "lang_label": "语言",
+    "theme_toggle": "在深色和浅色主题之间切换",
+    "close": "关闭",
+    "langhint": "本页也有中文版。",
+    "langhint_go": "阅读中文版",
+    "og_alt": "ClipShift：把直播录像变成竖屏短片的应用"
+  },
+  "footer": {
+    "label": "页脚",
+    "license": "免费开源（MIT）",
+    "privacy": "隐私",
+    "terms": "条款",
+    "feedback": "发送反馈",
+    "source": "GitHub 上的源代码",
+    "offer": "要约"
+  },
+  "common": {
+    "download_btn": "下载 Windows 版",
+    "download_sub": "免费 · {size} MB · 版本 {version}",
+    "new": "新",
+    "english_binding": "下面的完整文本为英文，以英文文本为准。",
+    "stars": "GitHub 星标",
+    "downloads": "次下载",
+    "sha_link": "SHA-256 校验值",
+    "months": [
+      "1月",
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月",
+      "11月",
+      "12月"
+    ],
+    "date": "{y}年{m}{d}日",
+    "dur_min": "约 {m} 分钟",
+    "dur_h": "约 {h} 小时 {m} 分钟",
+    "dur_h0": "约 {h} 小时",
+    "estimated": "{t}（估算）"
+  },
+  "home": {
+    "title": "ClipShift：免费把直播精彩片段做成 Shorts、TikTok 和 Reels",
+    "desc": "ClipShift 是一款面向主播的免费应用。它能找出你在 Twitch、YouTube 或 Kick 直播中的精彩时刻，并做成可直接发布的竖屏短视频，全部在你自己的电脑上完成。无水印，无限制。",
+    "kick": "支持 Kick",
+    "kick_more": "也支持 Twitch、YouTube 和任何视频文件",
+    "h1": "放进直播，拿到可发布的短片。",
+    "lead": "ClipShift 找出直播录像中的精彩时刻，把它们做成适合 YouTube Shorts、TikTok 和 Instagram Reels 的竖屏短片。一切都在你自己的电脑上运行。",
+    "promise_label": "你能得到",
+    "promise": [
+      "100% 免费",
+      "无水印",
+      "无限制",
+      "在你的电脑上运行"
+    ],
+    "see_features": "看看它能做什么",
+    "hero_alt": "ClipShift：一场直播及其做好的片段，最好的已勾选，只需一个“分享”按钮",
+    "how_h": "使用方法",
+    "how_lead": "三个步骤。中间的剪辑工作由 ClipShift 完成。",
+    "steps": [
+      {
+        "h": "添加直播",
+        "p": "拖入一个视频文件，或粘贴 Twitch、YouTube 或 Kick 链接。ClipShift 也可以读取 OBS 文件夹里最新的录像。"
+      },
+      {
+        "h": "ClipShift 制作短片",
+        "p": "它找出热闹、搞笑和激动的时刻，干净地剪下来，加上字幕，把脏话消音，并写好标题。"
+      },
+      {
+        "h": "检查并分享",
+        "p": "观看短片，修改你想改的地方，然后分享到 YouTube Shorts、TikTok 和 Instagram Reels。"
+      }
+    ],
+    "demo_alt": "视频：ClipShift 把直播录像做成完成的竖屏短视频并分享",
+    "demo_cap": "从直播到短视频：左边是直播，右边是做好的短视频。静音，带字幕。",
+    "captions": [
+      "拖入一段直播录像，或粘贴 Twitch、YouTube 或 Kick 链接。",
+      "ClipShift 自动找出精彩时刻并做成短视频。",
+      "左边是直播，右边是做好的短视频：9:16 画面，带字幕。",
+      "短视频跟着说话开始和结束，不会把一句话切成两半。",
+      "每个短视频都有标题和评分，最好的排在最上面。",
+      "YouTube 一键发布。TikTok 和 Instagram：已备好，可直接发布。"
+    ],
+    "gallery": [
+      {
+        "img": "easy-home",
+        "alt": "ClipShift 首页，有一个用来拖入视频或链接的大区域",
+        "cap": "开始：拖入视频或粘贴链接。"
+      },
+      {
+        "img": "share",
+        "alt": "分享窗口，含 YouTube、TikTok 和 Instagram，每个平台都有文案",
+        "cap": "YouTube 一键发布，其他平台都已备好。"
+      },
+      {
+        "img": "quick-pick",
+        "alt": "快速挑选：一个全屏片段，播放效果与分享出去的一样",
+        "cap": "快速挑选：滑动浏览你的片段。"
+      }
+    ],
+    "feat_h": "为主播打造",
+    "cards": [
+      {
+        "icon": "wave",
+        "h": "找出精彩时刻",
+        "p": "大声的反应、笑声、弹幕爆发和游戏事件，汇成一份排好序的短片列表。"
+      },
+      {
+        "icon": "mute",
+        "h": "消音，并且复查",
+        "p": "支持 12 种语言的脏话消音，每个做好的短片都会再听一遍。"
+      },
+      {
+        "icon": "share",
+        "h": "一个分享按钮",
+        "p": "YouTube：一键发布。TikTok、Instagram、Facebook：视频、封面和文案都已备好，最后一步由你完成。如果连接你自己的免费 Zernio 账号，Instagram 和 TikTok 也会自动发布。"
+      },
+      {
+        "icon": "puzzle",
+        "h": "TikTok 和 Instagram 助手",
+        "p": "一个适用于 Edge、Chrome、Opera 和 Brave 的小扩展会替你填好 TikTok 和 Instagram 的上传页面。你检查后自己点击“发布”。",
+        "new": "1"
+      },
+      {
+        "icon": "game",
+        "h": "英雄联盟对局数据",
+        "p": "你玩游戏时，击杀、多杀、团灭、小龙和大龙都会被记录下来，并变成从真实时刻开始的片段。",
+        "new": "1"
+      },
+      {
+        "icon": "palette",
+        "h": "主题和颜色",
+        "p": "应用有三种配色主题（经典、海洋、高对比度），可选深色或浅色，还能自定义强调色。"
+      }
+    ],
+    "all_features": "全部功能",
+    "yt_h": "ClipShift 如何使用 YouTube",
+    "yt_short": "连接 YouTube 是可选的。连接后，ClipShift 只使用官方 YouTube API 服务来上传和管理你选择的短视频，并向你显示它们的数据。你的 YouTube 数据保存在你的电脑上。",
+    "yt_show": "查看权限以及你的 YouTube 数据如何被使用",
+    "yt_html": "<p>上传到 YouTube 是可选的。如果你在<b>设置 → 账号</b> 中连接频道，ClipShift 会使用官方 YouTube API 服务做以下这些事，而且只在你要求时才做：</p><div class='tablewrap'><table><thead><tr><th scope='col'>操作</th><th scope='col'>权限（范围）</th><th scope='col'>何时</th></tr></thead><tbody><tr><td>上传你设置好的短片（标题、描述、标签、隐私、发布时间、播放列表、缩略图）；修改其信息或发布时间，提前发布，或在公开前取消时删除；显示已连接的频道；读取<i>通过 ClipShift</i> 上传的视频的观看次数、点赞数和隐私状态</td><td><code>youtube</code></td><td>当你点击<b>分享</b>或安排一个短片（电脑开着时提前上传）、在资料库中编辑或取消、打开设置时，以及应用运行期间大约每 6 小时一次</td></tr><tr><td>频道风格（可选）：读取<i>你自己</i>频道上视频的标题、说明、标签、观看次数、时长、类别和发布日期（包括不是通过 ClipShift 上传的视频），让建议的标题更像你写的。只读</td><td><code>youtube</code></td><td>当你在<b>工作室 → 品牌套件 → 频道风格</b>中开始分析时，之后在 YouTube 保持连接期间每周一次</td></tr><tr><td>直播聊天（可选，默认关闭）：读取<i>你自己</i>直播的聊天，用于“!clip”标记。只读</td><td><code>youtube</code></td><td>仅在你开启之后，且正在直播时</td></tr></tbody></table></div><p>在你点击<b>分享</b>或自己开启<b>自动驾驶</b>之前，不会分享任何内容。自动驾驶默认关闭，并且只分享到 YouTube。</p><p class='callout'>这些数据只保存在你的电脑上，只用于向你展示结果、为<i>你的</i>频道改进短片评分，以及（如果你启用了频道风格）建议更像你写的标题。ClipShift 没有服务器：开发者从不接收、查看或分享你的 YouTube 数据，也不会把任何数据用于广告。ClipShift 从不读取他人的频道、你的评论、订阅者或观看记录。它只会修改或删除通过 ClipShift 上传的视频，而且只在你要求时（例如编辑或取消已安排的短片时）。</p><p>你可以随时在设置 → 账号 中断开连接（这会在 Google 撤销访问令牌），或在 <a href='https://myaccount.google.com/permissions'>Google 账号权限</a>中移除访问权限。连接即表示你同意 <a href='https://www.youtube.com/t/terms'>YouTube 服务条款</a>；Google 依据 <a href='https://policies.google.com/privacy'>Google 隐私权政策</a>处理你的数据。请阅读完整的<a href='{privacy}'>隐私政策</a>和<a href='{terms}'>使用条款</a>。</p>",
+    "oss_h": "免费、开源、私密",
+    "oss_p": "ClipShift 采用 MIT 许可：没有订阅，没有点数，没有水印。没有账号也没有追踪，除非你分享，否则视频一直留在你的电脑上。源代码和每个版本都在 <a href='{gh}'>GitHub</a> 上。"
+  },
+  "results": {
+    "h": "真实效果",
+    "lead": "每一组显示长直播中的一个时刻，以及 ClipShift 自动用它做成的短视频中的同一时刻：已剪辑、转为 9:16、带字幕和标题。",
+    "before": "直播",
+    "after": "成品短视频",
+    "before_alt": "16:9 直播录像在 {time} 的画面",
+    "after_alt": "同一时刻在 9:16 成品短视频中的画面：{title}",
+    "items": [
+      {
+        "time": "4:39",
+        "title": "One grenade, triple kill! What did I see? 🤯",
+        "why": "入选原因：大声反应、聊天爆发（消息多 14 倍）以及 \"what the hell\"。评分 93。"
+      },
+      {
+        "time": "1:11",
+        "title": "One versus three? I pulled off a CLUTCH! 😱",
+        "why": "1 打 3 翻盘：声音很大，聊天快了 12 倍，还有 \"no way\" 和 \"clutch\"。评分 78。"
+      },
+      {
+        "time": "5:28",
+        "title": "Did that last throw really just win the game?",
+        "why": "获胜时刻：短暂安静后是欢呼和 \"let's go\"。评分 85。"
+      },
+      {
+        "time": "0:21",
+        "title": "Did you really see that double elimination happen?",
+        "why": "双杀：\"oh my god\"、大声反应，聊天快了 11 倍。评分 82。"
+      },
+      {
+        "time": "2:53",
+        "title": "Zero armor, reckless run, barely alive! 😱",
+        "why": "被 Boss 追着慌张逃跑。脏话已消音，并在字幕中隐藏。评分 64。"
+      },
+      {
+        "time": "3:51",
+        "title": "Practiced all week, then finally landed it",
+        "why": "练了一整周的跳跃：聊天里刷 \"yes!\" 和 \"LETS GOOO\"。评分 75。"
+      }
+    ],
+    "note": "用我们的演示直播制作（手绘游戏画面、电脑合成语音和生成的聊天），没有出现任何真人、真实游戏或频道。没有任何手动剪辑。"
+  },
+  "compare": {
+    "h": "ClipShift 对比",
+    "lead": "信息来自各产品的官方网站，核对日期：{date}。价格为美元，不含税。方案会变化，做决定前请查看它们的页面。",
+    "corner": "项目",
+    "rows": [
+      [
+        "价格",
+        "免费（开源，MIT 许可证）",
+        "免费试用；Premium 每月 24.99 美元起，或每年 179.99 美元",
+        "有免费方案；付费方案每月 15 美元起",
+        "有免费方案；付费方案每月 15 美元或每年 150 美元起"
+      ],
+      [
+        "水印",
+        "从不",
+        "免费导出带水印",
+        "免费方案带水印",
+        "仅当免费短视频使用付费功能时"
+      ],
+      [
+        "短视频数量限制",
+        "无",
+        "免费：预览一场近期直播的短视频；Premium：无限 AI 剪辑",
+        "免费：每月 60 分钟处理时长，文件保存 3 天",
+        "无分钟限制；整场直播的 AI 剪辑从 Creator 方案起（每月 27 美元）；免费导出为 720p"
+      ],
+      [
+        "视频在哪里处理",
+        "在你的电脑上：不上传任何内容",
+        "在线：AI 剪辑在云端运行",
+        "在线：上传文件或粘贴链接",
+        "在线：上传文件或粘贴链接"
+      ],
+      [
+        "你需要什么",
+        "一台 8 GB 内存的 Windows 10 或 11 电脑（macOS：测试较少）",
+        "浏览器和账号",
+        "浏览器和账号",
+        "浏览器和账号"
+      ],
+      [
+        "按游戏识别",
+        "读取《Delta Force》和《英雄联盟》的游戏画面；其他游戏通过语音、声音和聊天识别",
+        "支持 3000 多款游戏，按游戏类别调校",
+        "未说明",
+        "未说明"
+      ],
+      [
+        "Kick",
+        "Kick 视频及其聊天记录",
+        "可导入 Kick 直播",
+        "支持 Kick 链接",
+        "免费方案可导入 Kick 片段；整场 Kick 直播需 Creator 方案起"
+      ],
+      [
+        "脏话消音",
+        "12 种语言自动处理，并重新检查每个短视频",
+        "未说明",
+        "Pro 方案起（每月 29 美元）",
+        "自动屏蔽词语（未明确说明所属方案）"
+      ],
+      [
+        "语言",
+        "12 种（应用、语音识别和字幕）",
+        "字幕语言未说明；语音指令为英语",
+        "字幕支持 25 种以上",
+        "字幕支持 90 种以上"
+      ]
+    ],
+    "note": "“未说明”表示我们在其官方页面上没有找到。有错误或过时的信息？请通过联系页面告诉我们，我们会更正。",
+    "sources": "来源（{n} 个官方页面）"
+  },
+  "features": {
+    "title": "功能：ClipShift，免费的直播剪辑工具",
+    "desc": "ClipShift 的全部功能：找出精彩时刻、英雄联盟对局数据、快速挑选、对局时间轴、脏话哔声、字幕、YouTube 一键发布、TikTok 和 Reels 备好待发、自然的标题以及 12 种语言。",
+    "h1": "ClipShift 能做的一切",
+    "lead": "把一场长直播变成观众愿意看完的片段，全部在一个简洁的界面里完成。",
+    "sections": [
+      {
+        "id": "moments",
+        "eyebrow": "精彩时刻",
+        "h": "找出值得发布的时刻",
+        "p": "ClipShift 像剪辑师一样去听、去读。",
+        "items": [
+          "音量、笑声、喊叫和反应词",
+          "弹幕回放中的爆发（Twitch、YouTube、Kick）",
+          "剪辑点落在词与词之间，绝不切在句子中间",
+          "本地 AI 给每个短片打分并写标题"
+        ],
+        "img": "timeline",
+        "alt": "视频下方的对局时间轴，显示击杀、目标和说话高峰"
+      },
+      {
+        "id": "games",
+        "eyebrow": "游戏",
+        "h": "认识你的游戏",
+        "p": "在英雄联盟中，它会在你玩的时候记录对局。Delta Force 和英雄联盟还会从画面中识别。",
+        "items": [
+          "根据游戏在你电脑上的自身数据记录击杀、多杀、团灭、小龙和大龙",
+          "视频下方的对局时间轴：点一个时刻，就得到一个片段",
+          "标题会写出你的英雄和发生了什么",
+          "另有 13 款游戏处于测试阶段，例如 Valorant、CS2 和 Fortnite"
+        ],
+        "icon": "game",
+        "aside": "其他游戏也可以：这时精彩时刻来自你的声音、游戏音效和弹幕。"
+      },
+      {
+        "id": "editing",
+        "eyebrow": "剪辑",
+        "h": "可直接发布的短片",
+        "p": "9:16 视频，上面是你的摄像头，下面是游戏。",
+        "items": [
+          "逐词字幕，也支持从右到左的语言",
+          "12 种语言的脏话消音，每个短片都会复查",
+          "智能缩放、即时回放和弹幕气泡",
+          "按文字剪辑：删掉词语就能剪掉"
+        ],
+        "icon": "mute",
+        "aside": "仍能听到脏话的短片不会被自动分享，直到你听过为止。"
+      },
+      {
+        "id": "simple",
+        "eyebrow": "一个界面",
+        "h": "拖入、勾选、分享",
+        "p": "拖入一段视频，最好的片段已经勾选好。取消勾选不想要的，然后点“分享”。",
+        "items": [
+          "最好的片段已替你勾选",
+          "编辑：实时预览、三个标题建议、慢动作回放、剪得更短或更长",
+          "直播结束后自动出片（OBS 文件夹或你的频道）",
+          "边玩边标记时刻：Ctrl+Alt+C 或说“clip it”"
+        ],
+        "img": "easy-project",
+        "alt": "项目页面，显示片段卡片、已勾选的最佳片段和“分享”按钮"
+      },
+      {
+        "id": "share",
+        "eyebrow": "分享",
+        "h": "YouTube 一键发布，其他平台都已备好",
+        "p": "YouTube：一键发布。TikTok、Instagram、Facebook：视频、封面和文案都已备好，最后一步由你完成。如果连接你自己的免费 Zernio 账号，Instagram 和 TikTok 也会自动发布。",
+        "items": [
+          "每个平台一份文案，并检查其限制",
+          "立即分享或选择时间",
+          "连接一次 YouTube 后即可自动上传",
+          "分享记录，确保不会重复发布"
+        ],
+        "img": "share",
+        "alt": "含三个平台的分享窗口"
+      },
+      {
+        "id": "helper",
+        "eyebrow": "TikTok 和 Instagram",
+        "h": "ClipShift 助手帮你填写上传内容",
+        "new": "1",
+        "p": "一个小小的浏览器扩展。ClipShift 会在你的浏览器中打开 TikTok 或 Instagram 的上传页面，助手会填好视频和文案。",
+        "items": [
+          "在发布前停下：由你检查并亲自发布",
+          "在 Microsoft Edge、Opera、Opera GX 和 Brave 中自动可用；Google Chrome 需要一步设置",
+          "只在 TikTok 和 Instagram 页面上运行",
+          "只与你电脑上的 ClipShift 通信，不与任何其他东西通信"
+        ],
+        "icon": "puzzle",
+        "aside": "不会保存或代你输入任何密码：你自己登录 TikTok 一次。"
+      },
+      {
+        "id": "slideshow",
+        "eyebrow": "照片",
+        "h": "照片幻灯片",
+        "p": "把最多 100 张照片做成竖屏视频：非常适合前后对比。",
+        "items": [
+          "用你的语言显示之前、进行中和完成等标签",
+          "每张照片都有缓慢平滑的缩放和柔和转场",
+          "你的音乐，结尾是 ClipShift 标志",
+          "用同一个分享按钮分享"
+        ],
+        "icon": "photos",
+        "aside": "专为前后对比视频设计：房间改造、一幅画、一次健身。"
+      },
+      {
+        "id": "quickpick",
+        "eyebrow": "挑选",
+        "h": "快速挑选和“为什么是这个分数？”",
+        "new": "1",
+        "p": "逐个全屏浏览片段，播放效果与分享出去的完全一样。",
+        "items": [
+          "向右滑选中，向左滑跳过，向上滑查看标题建议",
+          "一键撤销；跳过的片段永远不会被删除",
+          "点一下分数，看看它由哪些部分组成",
+          "如果换一种剪法确实分数更高，一键即可修改"
+        ],
+        "img": "quick-pick",
+        "alt": "快速挑选：一个全屏片段，带有选中和跳过按钮"
+      },
+      {
+        "id": "languages",
+        "eyebrow": "语言",
+        "h": "12 种语言",
+        "p": "应用界面、语音识别、标题和字幕。",
+        "items": [
+          "English, Türkçe, Español, Português (Brasil), Deutsch, Français, Magyar, Polski",
+          "Русский、العربية（从右到左）、中文、日本語",
+          "标题可以使用与语音不同的语言",
+          "字幕翻译时保留时间轴"
+        ],
+        "icon": "lang",
+        "aside": "语音识别（Whisper）和 AI 在所有语言下都在你的电脑上运行。"
+      },
+      {
+        "id": "lowend",
+        "eyebrow": "任何电脑",
+        "h": "普通电脑也能用",
+        "p": "不需要游戏电脑。ClipShift 会检查你的硬件并选择合适的设置。",
+        "items": [
+          "NVIDIA 显卡会让速度快很多",
+          "轻量模式适合旧电脑和没有显卡的笔记本",
+          "安静模式会在你玩游戏或全屏观看时暂停",
+          "关闭的应用会从中断处继续"
+        ],
+        "icon": "cpu",
+        "aside": "在一台没有显卡的小型双核笔记本上，17 分钟的视频在轻量模式下大约需要 16 分钟。"
+      },
+      {
+        "id": "private",
+        "eyebrow": "隐私",
+        "h": "从设计上就注重隐私",
+        "p": "不存在 ClipShift 服务器。",
+        "items": [
+          "语音识别和 AI 在你的电脑上运行",
+          "没有账号、没有统计、没有广告",
+          "你的登录信息加密保存在电脑上",
+          "只有你分享时，视频才会离开电脑"
+        ],
+        "icon": "lock",
+        "aside": "阅读完整的<a href='{privacy}'>隐私政策</a>。"
+      }
+    ]
+  },
+  "download": {
+    "title": "下载 ClipShift Windows 版（免费）",
+    "desc": "免费下载适用于 Windows 10 和 11 的 ClipShift 安装程序，或适用于 macOS 的 install.sh。详细的系统要求、处理时间、SHA-256 校验值，以及 SmartScreen 提示的帮助。",
+    "h1": "下载 ClipShift",
+    "lead": "一个安装程序，包含所有内容。不需要管理员权限，不装额外程序。",
+    "all_releases": "所有版本",
+    "facts": [
+      "版本 {version}",
+      "约 {size} MB",
+      "Windows 10 / 11，64 位",
+      "免费，无需账号"
+    ],
+    "sha_label": "{file} 的 SHA-256",
+    "sha_how_win": "要检查下载的文件，请在 PowerShell 中运行 {cmd}：Hash 必须与这个数字完全相同。同样的数字也在该版本的 <a href='{sha_url}'>.sha256 文件</a>中。",
+    "sha_how_mac": "要检查它，请在终端中运行 {cmd}：结果必须与这个数字完全相同。它也在该版本的 <a href='{sha_url}'>.sha256 文件</a>中。",
+    "steps_h": "三步安装",
+    "steps": [
+      {
+        "h": "下载",
+        "p": "点击下载按钮。文件名为 ClipShift-Setup-{version}.exe。"
+      },
+      {
+        "h": "安装",
+        "p": "打开它，点击下一步，然后点击安装。大约需要一分钟。Windows 显示蓝色提示？<a href='#smartscreen'>请看下方</a>。"
+      },
+      {
+        "h": "首次启动",
+        "p": "ClipShift 会在自己的窗口中打开，询问你的语言并检查你的电脑。然后一次性下载适合你电脑的 AI 组件。"
+      }
+    ],
+    "req_h": "系统要求",
+    "req_p": "ClipShift 每次启动都会检查你的硬件，并选择能用的最快设置。普通电脑也能运行：有显卡会更快，但不是必须的。",
+    "req_cols": [
+      "项目",
+      "最低",
+      "推荐"
+    ],
+    "req_rows": [
+      [
+        "系统",
+        "Windows 10（1809 或更新）或 Windows 11，64 位",
+        "Windows 11"
+      ],
+      [
+        "处理器",
+        "64 位，2 核 / 4 线程（例如第 11 代 Intel Core i3）",
+        "6 核 / 12 线程或更多（例如 2020 年或更新的 Intel Core i5 或 AMD Ryzen 5）"
+      ],
+      [
+        "内存",
+        "8 GB 内存（4 GB 可在轻量模式下缓慢运行）",
+        "16 GB 内存"
+      ],
+      [
+        "显卡",
+        "不需要：轻量模式在处理器上运行",
+        "6 GB 或以上显存的 NVIDIA GeForce RTX。AMD Radeon 和 Intel Arc：AI 可以使用它们，语音识别仍在处理器上运行"
+      ],
+      [
+        "磁盘",
+        "应用约 3 GB，AI 模型 2 到 10 GB，另需空间存放视频（1 小时 1080p 录像约 4 到 8 GB）",
+        "可用空间 50 GB 以上的 SSD"
+      ],
+      [
+        "网络",
+        "首次启动、下载和分享时需要",
+        "之后可离线使用"
+      ]
+    ],
+    "time_h": "需要多长时间？",
+    "time_p": "于 {date} 使用真实的 1080p 直播录像（说话和游戏）测得，从导入到 {clips} 个成品短视频：语音识别、找出精彩时刻、AI 标题和渲染。",
+    "time_cols": [
+      "直播",
+      "使用 NVIDIA 显卡",
+      "轻量模式，仅处理器"
+    ],
+    "time_rows": [
+      "1 小时直播",
+      "3 小时直播"
+    ],
+    "time_notes": [
+      "测试电脑：{cpu}，{ram} GB 内存，{gpu}。轻量模式下没有使用显卡（设置 → 性能 → 仅 CPU）。",
+      "处理器越慢，用时越长：在一台没有显卡的 2 核小笔记本上，一段 17 分钟的视频在轻量模式下用了约 16 分钟。",
+      "ClipShift 在后台工作。在静默模式下，你玩游戏时它会暂停，停下后再继续。"
+    ],
+    "time_est": "标有“估算”的时间根据较短的真实测量计算（使用显卡测 1 小时，轻量模式测 10 分钟）：工作量随直播长度增加，渲染按 {clips} 个短视频计算。",
+    "smart_h": "“Windows 已保护你的电脑”？",
+    "smart_p": "安装程序尚未使用付费证书签名，因此 Microsoft Defender SmartScreen 可能会对新下载发出警告。对新的免费应用来说这很正常。",
+    "smart_steps": [
+      "点击<b>更多信息</b>。",
+      "确认应用是 ClipShift-Setup-{version}.exe。",
+      "点击<b>仍要运行</b>。"
+    ],
+    "smart_note": "想确认一下？把你文件的 SHA-256 与<a href='#checksum'>本页顶部</a>的数字比较。",
+    "smart_alt": "Windows SmartScreen 提示：先点击更多信息，再点击仍要运行",
+    "smart_cap": "两次点击的示意图。你的屏幕可能看起来略有不同。",
+    "mac_h": "macOS 和 Linux",
+    "mac_p": "在 Mac 上，一条命令即可安装全部内容。macOS 和 Linux 的测试少于 Windows。",
+    "mac_steps": [
+      "用下面的按钮下载 <b>install.sh</b>。",
+      "打开<b>终端</b>并运行 <code>bash ~/Downloads/install.sh</code>。它会显示要安装的内容（Homebrew、Python、FFmpeg 和 AI 组件），如果需要 Homebrew，会询问你的 Mac 密码。",
+      "从“应用程序”中打开 <b>ClipShift</b>。"
+    ],
+    "mac_btn": "下载 macOS 版 install.sh",
+    "linux_p": "Linux 和开发者：手动安装方法见<a href='{gh}#install'>安装指南</a>。",
+    "more_h": "更多",
+    "more": [
+      {
+        "h": "更新",
+        "p": "设置 → 更新 → 检查更新。ClipShift 会在你不使用时安装新版本。<a href='{updates}'>更新内容</a>。"
+      },
+      {
+        "h": "卸载",
+        "p": "Windows 设置 → 应用 → ClipShift → 卸载。它会询问是否也删除你的设置；你的视频会保留。"
+      }
+    ]
+  },
+  "faq": {
+    "title": "常见问题：ClipShift 问答",
+    "desc": "关于 ClipShift 的解答：隐私、连接 YouTube、TikTok 和 Instagram 助手、低配电脑等。",
+    "h1": "问题与解答",
+    "lead": "没找到你的问题？<a href='{contact}'>问问我们</a>。",
+    "items": [
+      {
+        "id": "free",
+        "q": "ClipShift 真的免费吗？",
+        "a": "<p>是的。它是开源的（MIT 许可）。没有订阅、点数、水印和广告。AI 在你自己的电脑上运行，所以没有任何需要付费的地方。</p>"
+      },
+      {
+        "id": "privacy",
+        "q": "ClipShift 会把我的视频上传到别处吗？",
+        "a": "<p>不会。一切都在你的电脑上运行：语音识别、AI、寻找精彩时刻和制作短片。没有 ClipShift 服务器，也没有追踪。只有你自己把短片分享到 YouTube、TikTok 或 Instagram 时，视频才会离开电脑。详情见<a href='{privacy}'>隐私政策</a>。</p>"
+      },
+      {
+        "id": "google",
+        "q": "怎么连接 YouTube？100 位用户的限制是什么？",
+        "a": "<p>在 ClipShift 中打开设置，点击 YouTube 旁边的<b>连接</b>，登录 Google 并点击“允许”。之后，“分享”就会自动上传到 YouTube。</p><p>ClipShift 的 Google 登录仍在等待 Google 审核。在此之前，Google 可能会先显示一个警告页面，而且内置登录最多只能有 <b>100 人</b>使用，这些人共享 YouTube 每天的上传额度。如果遇到限制，可以改为连接你自己的免费 Google 项目（见下一个问题）。</p>"
+      },
+      {
+        "id": "google-setup",
+        "q": "如何连接我自己的 Google 项目？",
+        "a": "<p>在 ClipShift 中：设置 → YouTube → <b>高级：使用你自己的 Google 项目</b>。向导会为你打开正确的 Google 页面：</p><ol class='howto'><li>创建一个项目（任意名称）。</li><li>启用 YouTube Data API v3。</li><li>设置同意屏幕（外部），并把自己添加为测试用户。</li><li>创建类型为桌面应用的 OAuth 客户端并下载其文件。</li><li>把这个文件拖入 ClipShift，然后点击用 Google 连接。</li></ol><p>Google 可能会提示应用未经验证：那是你自己的项目，可以继续。项目处于测试状态时，Google 会在 7 天后结束登录；将其设为正式版即可保持登录。<a href='{own_google}'>完整指南</a>。</p>"
+      },
+      {
+        "id": "helper",
+        "q": "如何设置 TikTok 助手扩展？",
+        "a": "<p>ClipShift 助手是一个小小的浏览器扩展。它会填写你的 TikTok（如需要还有 Instagram）上传页面，并在发布前停下。</p><ul><li><b>Microsoft Edge、Opera、Opera GX、Brave：</b>无需任何操作。ClipShift 打开上传页面时会自动添加助手。</li><li><b>Google Chrome：</b>一步设置。ClipShift 会显示简短指南：打开 chrome://extensions，开启开发者模式，点击加载已解压的扩展程序，然后选择 ClipShift 显示的文件夹。</li><li>第一次请你自己在那个浏览器窗口中登录 TikTok。ClipShift 永远看不到你的密码。</li></ul><p>助手只在 TikTok 和 Instagram 页面上运行，只与你电脑上的 ClipShift 通信。没有它时，ClipShift 会帮你复制文案，由你手动发布。</p>"
+      },
+      {
+        "id": "lowend",
+        "q": "我的电脑能用吗？我没有游戏电脑。",
+        "a": "<p>能。你需要 Windows 10 或 11（64 位）和 8 GB 内存。不需要显卡。在没有 NVIDIA 显卡的电脑上，ClipShift 会自动选择<b>轻量模式</b>：在处理器上运行的较小语音模型和较小 AI。速度较慢，但可以使用：在小型双核笔记本上，17 分钟的视频大约需要 16 分钟。有 NVIDIA 显卡会快很多。请查看<a href='{download}#requirements'>系统要求</a>。</p>"
+      },
+      {
+        "id": "gaming",
+        "q": "它会让我的游戏变卡吗？",
+        "a": "<p>不会。在默认的安静模式下，你玩游戏或全屏观看时，ClipShift 会暂停繁重的工作，并把显存还给游戏。你停下后它会继续。</p>"
+      },
+      {
+        "id": "smartscreen",
+        "q": "Windows 提示“Windows 已保护你的电脑”。安全吗？",
+        "a": "<p>这是 SmartScreen 对尚未使用付费证书签名的新下载发出的警告。点击<b>更多信息</b>，然后点击<b>仍要运行</b>。你可以用版本附带的 .sha256 文件校验文件。<a href='{download}#smartscreen'>分步说明</a>。</p>"
+      },
+      {
+        "id": "sources",
+        "q": "我可以用哪些视频？",
+        "a": "<p>Twitch、YouTube 和 Kick 的录像（含弹幕回放）、大多数其他视频网站，或你电脑上的任何视频文件。长达数小时的直播也没问题。请只使用你拥有或有权使用的视频。</p>"
+      },
+      {
+        "id": "posting",
+        "q": "它会替我发布到 TikTok 和 Instagram 吗？",
+        "a": "<p>YouTube：一键发布。TikTok、Instagram、Facebook：视频、封面和文案都已备好，最后一步由你完成。如果连接你自己的免费 Zernio 账号，Instagram 和 TikTok 也会自动发布。</p><p>Zernio 是另一家公司的服务，可用可不用：前两个账号免费，视频会经过它的服务器。</p>"
+      },
+      {
+        "id": "mac",
+        "q": "能在 Mac 或 Linux 上用吗？",
+        "a": "<p>主要平台是 Windows，提供一键安装程序。macOS 有一条命令即可完成的安装程序，Linux 和开发者可以手动安装，但它们的测试较少。请参阅<a href='{gh}#install'>安装指南</a>。</p>"
+      },
+      {
+        "id": "feedback",
+        "q": "如何报告问题或提出建议？",
+        "a": "<p>在应用中：设置 → 关于 → <b>发送反馈</b>，或错误消息中的同一个按钮。它会打开一个 GitHub 表单，只填好应用版本和你的系统，不含其他内容。也可以使用<a href='{contact}'>联系页面</a>。</p>"
+      }
+    ],
+    "more_h": "还是没解决？",
+    "more_p": "提交一个<a href='{bug}'>问题报告</a>，或查看 <a href='{issues}'>GitHub 上的所有问题</a>。"
+  },
+  "updates": {
+    "title": "更新：ClipShift 的新内容",
+    "desc": "ClipShift 的最新版本，以及每个版本的变化：新功能、改进和修复。",
+    "h1": "新内容",
+    "lead": "ClipShift 会自动更新：设置 → 更新。以下是最近几个版本的变化。",
+    "version": "版本",
+    "show": "显示详情",
+    "groups": {
+      "new": "新功能",
+      "improved": "改进",
+      "fixed": "修复",
+      "other": "变更"
+    },
+    "older": "更早的版本和每个版本的安装程序都在 <a href='{releases}'>GitHub</a> 上。"
+  },
+  "contact": {
+    "title": "联系与反馈：ClipShift",
+    "desc": "报告问题、提出功能建议或询问有关 ClipShift 的问题。也欢迎私下报告安全问题。",
+    "h1": "联系与反馈",
+    "lead": "ClipShift 在 GitHub 上公开开发。每一份报告都有帮助。",
+    "cards": [
+      {
+        "icon": "bug",
+        "h": "报告问题",
+        "p": "有地方不正常？告诉我们你做了什么，发生了什么。",
+        "btn": "报告问题",
+        "href": "{bug}"
+      },
+      {
+        "icon": "bulb",
+        "h": "提出建议",
+        "p": "你想要的功能、你玩的游戏、我们该改进的语言。",
+        "btn": "提出建议",
+        "href": "{idea}"
+      },
+      {
+        "icon": "shield",
+        "h": "安全问题",
+        "p": "发现了安全问题？请私下报告，不要发在公开的议题中。",
+        "btn": "私下报告",
+        "href": "{security}"
+      },
+      {
+        "icon": "mail",
+        "h": "本网站与隐私",
+        "p": "关于本网站、隐私政策或条款的问题。",
+        "btn": "询问网站相关问题",
+        "href": "{site_issues}"
+      }
+    ],
+    "app_note": "<b>在应用中：</b>设置 → 关于 → <b>发送反馈</b>（每条错误消息中也有）会自动填好应用版本和你的系统。",
+    "privacy_note": "GitHub 议题是公开的。请不要添加私人视频、私人内容的链接、密码或含个人数据的日志文件。发布需要一个免费的 GitHub 账号。"
+  },
+  "privacy": {
+    "title": "隐私政策：ClipShift",
+    "desc": "ClipShift 如何处理你的数据：一切都留在你的电脑上，没有服务器，没有追踪。并说明 YouTube API 数据的使用方式。",
+    "h1": "隐私政策",
+    "summary_h": "简而言之",
+    "summary": "<ul><li>ClipShift 在你的电脑上运行。没有服务器、没有账号、没有追踪。</li><li>你的视频、文字稿、短片和 YouTube 数据都留在你的电脑上。ClipShift 的开发者不会收到任何这些内容。</li><li>应用只在你发起的操作时联网：下载、更新，以及分享到 YouTube、TikTok 或 Instagram。</li><li>YouTube 是可选的。可在设置中断开连接，或在 Google 账号中移除访问权限。</li><li>在你点击<b>分享</b>或自己开启<b>自动驾驶</b>之前，不会分享任何内容。自动驾驶默认关闭，并且只分享到 YouTube。</li></ul>",
+    "channel_h": "频道风格：会从你的 YouTube 频道读取什么",
+    "channel": "<ul><li><b>读取什么：</b>你自己频道上视频的标题、说明、标签、观看次数、时长、类别、发布日期和公开范围（包括不是通过 ClipShift 上传的视频），以及频道的名称、ID 和视频数量。不会读取你的评论、订阅者、观看记录或他人的频道，也不会更改任何内容。</li><li><b>为什么：</b>了解你的写作方式，让 ClipShift 建议的标题、说明和标签更像你写的。没有其他用途。</li><li><b>什么时候：</b>只有在你自己于工作室 → 品牌套件 → 频道风格中开始分析之后。之后在 YouTube 保持连接期间每周更新一次。</li><li><b>权限：</b><code>youtube</code>，这是 ClipShift 向 Google 申请的唯一权限。</li><li><b>保存在哪里：</b>只保存在你的电脑上的 ClipShift 设置文件夹里。我们从不接收这些数据。</li><li><b>什么时候删除：</b>你断开 YouTube 连接时立即删除；如果 Google 结束了登录而你没有重新连接，7 天后删除；只要 30 天没有更新，也会删除。由它生成的一切（分析、摘要和示例标题）会一起删除。只保留你自己输入的备注和规则。</li></ul>",
+    "own_h": "您自己的 Zernio 或 Upload-Post 密钥（可选）",
+    "own": "<p>如果您愿意，SharkyClips 可以通过 Zernio 发布到 Instagram 和 TikTok，通过 Upload-Post 发布到 Facebook 主页。在您自己开通账号并把密钥粘贴到“设置 → 账号”之前，此功能是关闭的。</p><ul><li><b>发送什么：</b>仅在您分享到那里时：视频、封面图片、带话题标签的文字、您为该帖子所做的选择以及目标账号。</li><li><b>读取什么：</b>您在那里连接了哪些账号、还剩多少次免费发布，以及您的帖子是否已上线。</li><li><b>您的 YouTube 数据绝不会经过这条路径。</b></li><li><b>密钥</b>加密保存在您的电脑上，只会发送给它自己的服务。</li><li><b>如何关闭：</b>在“设置 → 账号”的卡片上点击“断开连接”。密钥会立即从您的电脑上删除。</li><li><b>它们的隐私政策：</b> <a href=\"https://zernio.com/privacy-policy\">Zernio</a>, <a href=\"https://www.upload-post.com/data-and-privacy-policy/\">Upload-Post</a></li></ul>"
+  },
+  "terms": {
+    "title": "使用条款：ClipShift",
+    "desc": "免费开源应用 ClipShift（MIT 许可）及其可选 YouTube 连接的使用条款。",
+    "h1": "使用条款",
+    "summary_h": "简而言之",
+    "summary": "<ul><li>ClipShift 是免费的开源软件（MIT 许可）。</li><li>只使用你拥有或有权使用的视频、音乐和标志。你要对自己发布的内容负责。</li><li>AI 生成的标题和文字只是建议：发布前请检查。</li><li>本应用不提供任何担保。请备份对你重要的视频。</li></ul>"
+  },
+  "notfound": {
+    "title": "找不到页面：ClipShift",
+    "h1": "找不到页面",
+    "p": "这个页面不存在（或已不存在）。",
+    "back": "首页"
+  },
+  "offer": {
+    "title": "公开要约：ClipShift Pro",
+    "desc": "ClipShift Pro 的公开要约（许可协议）：卖家信息、价格、付款、密钥交付与退款条款。",
+    "h1": "公开要约",
+    "summary_h": "简而言之",
+    "summary": "<ul><li>卖家：Yakovlev Aleksey Mikhailovich, self-employed (NPD), INN 781102320354, alexmijack@gmail.com（自雇人士，NPD）。</li><li>ClipShift Pro 在 30 天内提供：无限次渲染、4K、GPU 导出、批量 CLI、Premiere/DaVinci XML 以及自定义字体。</li><li>价格：499 &#8381;（俄罗斯，Robokassa）或 $11（世界其他地区，Paddle）。无自动续订。</li><li>许可证密钥会在付款后 24 小时内（通常几分钟内）通过电子邮件发送。退款：在密钥发送之前，或密钥未送达、无法使用时。具有约束力的完整文本为下方的俄文版本。</li></ul>"
+  }
+}

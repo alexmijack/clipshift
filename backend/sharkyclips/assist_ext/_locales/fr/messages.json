@@ -1,0 +1,47 @@
+{
+  "lang": {
+    "message": "fr"
+  },
+  "dir": {
+    "message": "ltr"
+  },
+  "name": {
+    "message": "ClipShift Helper"
+  },
+  "description": {
+    "message": "Remplit votre publication TikTok et Instagram pour l'app gratuite ClipShift. Vous vérifiez et cliquez vous-même sur Publier."
+  },
+  "pair_howto": {
+    "message": "Dans ClipShift, ouvrez Paramètres, puis le guide du Helper, et cliquez sur \"Afficher le code de connexion\". Tapez le code ici."
+  },
+  "pair_label": {
+    "message": "Code de connexion"
+  },
+  "pair_button": {
+    "message": "Connecter"
+  },
+  "pair_wrong": {
+    "message": "Ce code n'a pas fonctionné. Affichez un nouveau code dans ClipShift et réessayez."
+  },
+  "state_ok": {
+    "message": "Connecté à ClipShift sur ce PC."
+  },
+  "state_no_app": {
+    "message": "ClipShift n'est pas lancé sur ce PC. Lancez-le et réessayez."
+  },
+  "state_off": {
+    "message": "Pas encore connecté à ClipShift."
+  },
+  "state_checking": {
+    "message": "Vérification..."
+  },
+  "about": {
+    "message": "Le Helper ne fonctionne que sur les pages TikTok et Instagram et ne parle qu'à ClipShift sur ce PC. Il ne clique jamais sur Publier."
+  },
+  "pair_banner": {
+    "message": "Connectez d'abord le ClipShift Helper."
+  },
+  "pair_banner_sub": {
+    "message": "Cliquez sur l'icône du Helper dans la barre d'outils et tapez le code que ClipShift affiche."
+  }
+}

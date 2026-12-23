@@ -1,0 +1,61 @@
+{
+  "language": "pl",
+  "reaction": {
+    "o mój boże": 1.0,
+    "nie wierzę": 1.0,
+    "nie no": 0.9,
+    "o kurczę": 0.9,
+    "jezu": 0.9,
+    "dawaj": 0.9,
+    "co jest": 0.9,
+    "o matko": 0.9,
+    "kurde": 0.8,
+    "wow": 0.8,
+    "masakra": 0.8,
+    "szok": 0.8,
+    "ale akcja": 0.8,
+    "jazda": 0.7,
+    "petarda": 0.6,
+    "co to": 0.5,
+    "stary": 0.3
+  },
+  "study": {
+    "ważne": 1.0,
+    "bardzo ważne": 1.0,
+    "najważniejsze": 1.0,
+    "trik": 1.0,
+    "na egzaminie": 1.0,
+    "uważajcie": 0.9,
+    "zapamiętaj": 0.9,
+    "wzór": 0.9,
+    "uwaga": 0.8,
+    "podsumowując": 0.8,
+    "egzamin": 0.6,
+    "zasada": 0.6,
+    "na przykład": 0.5
+  },
+  "funny": {
+    "umieram ze śmiechu": 0.9,
+    "ale beka": 0.9,
+    "śmieszne": 0.6,
+    "nie mogę": 0.8,
+    "co to było": 0.7,
+    "przestań": 0.5,
+    "śmiech": 0.8,
+    "śmieje się": 0.8,
+    "haha": 0.8,
+    "beka": 0.7
+  },
+  "fail": {
+    "co ja zrobiłem": 1.0,
+    "dlaczego to zrobiłem": 0.9,
+    "jestem taki słaby": 0.9,
+    "sorry": 0.5,
+    "ups": 0.8,
+    "zepsułem": 0.9,
+    "zawaliłem": 0.9,
+    "ale wstyd": 0.9,
+    "nie trafiłem": 0.7,
+    "zginąłem": 0.6
+  }
+}

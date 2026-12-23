@@ -1,0 +1,274 @@
+/* 1.2.112 "Interface 2.0": the glass look, the top bar that gets slimmer, springs and view transitions.
+   Loaded last. Colours only from themes.css. Glass is used in few places on purpose: the top bar, menus and notes
+   that float over the page, the dark layer behind dialogs, and the head of cards and panels.
+   html[data-glass="on"]   Settings > Personalization > Glass effect (off in High contrast and when the system asks
+                           for less transparency)
+   html[data-motion]       full = everything here moves; reduced / off = nothing here moves
+   html[data-scrolled]     the page is scrolled (scrolled.ts)
+   html[data-vt]           a view transition is running (vt.ts) */
+
+:root {
+  /* real springs as easing curves: --spring overshoots a little (press, tick, switch), --spring-soft settles calmly */
+  --spring: linear(0, 0.138, 0.425, 0.719, 0.942, 1.073, 1.123, 1.119, 1.087, 1.048, 1.016, 0.996, 0.986, 0.984, 0.987, 0.992, 0.997, 1, 1.001, 1.002, 1.002, 1.001, 1);
+  --spring-soft: linear(0, 0.08, 0.246, 0.428, 0.592, 0.725, 0.824, 0.894, 0.941, 0.971, 0.989, 0.999, 1.003, 1.005, 1.005, 1.004, 1.003, 1.002, 1.002, 1.001, 1.001, 1, 1);
+}
+
+/* ------------------------------------------------------------------ the slimmer top bar
+   The bar keeps its 60 px in the page and sticks 12 px above the edge: no content ever shifts. */
+.topbar {
+  top: -12px;
+  isolation: isolate;
+}
+html[data-scrolled] .topbar {
+  padding-block-start: 12px;
+  border-bottom-color: var(--border-strong);
+}
+html[data-scrolled] .topbar .brand-mark {
+  transform: scale(0.86);
+}
+html[data-scrolled] .topbar .brand-name {
+  transform: scale(0.92);
+}
+.topbar .brand-name {
+  transform-origin: 0 50%;
+}
+[dir="rtl"] .topbar .brand-name {
+  transform-origin: 100% 50%;
+}
+.shutdown-banner {
+  top: calc(var(--topbar-h) - 12px);
+}
+html[data-motion="full"] .topbar {
+  transition: padding 0.42s var(--spring-soft), border-color 0.2s;
+}
+html[data-motion="full"] .topbar :is(.brand-mark, .brand-name) {
+  transition: transform 0.42s var(--spring-soft);
+}
+
+/* the current place in the top bar: one pill of its own, so it can slide to the next place */
+.topbar .nav a {
+  position: relative;
+}
+.topbar .nav a[aria-current="page"],
+:root[data-theme="light"] .topbar .nav a[aria-current="page"] {
+  background: none;
+  box-shadow: none;
+}
+.topbar .nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--fin-r);
+  background: var(--gold-soft);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+:root[data-theme="light"] .topbar .nav a[aria-current="page"]::before {
+  box-shadow: inset 0 -2px 0 var(--strong);
+}
+.topbar .nav a:focus-visible {
+  border-radius: var(--fin-r);
+}
+
+/* ------------------------------------------------------------------ glass */
+@supports (backdrop-filter: blur(2px)) and (color: color-mix(in srgb, red, blue)) {
+  html[data-glass="on"] body {
+    background-image: var(--glass-glow);
+  }
+
+  /* the blur sits on a layer of its own (::before): a filter on the bar itself would catch the menus' fixed panels */
+  html[data-glass="on"] .topbar {
+    background: transparent;
+  }
+  html[data-glass="on"] .topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(var(--glass-sheen), transparent 60%), color-mix(in srgb, var(--bg) var(--glass-bar), transparent);
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
+  html[data-glass="on"][data-scrolled] .topbar {
+    border-bottom-color: var(--glass-edge);
+  }
+
+  /* what floats over the page: menus, short notes */
+  html[data-glass="on"] :is(.more-pop, .share-more .sh-more-pop) {
+    background: color-mix(in srgb, var(--surface) var(--glass-pop), transparent);
+    border-color: var(--glass-edge);
+    backdrop-filter: blur(20px) saturate(1.5);
+  }
+  html[data-glass="on"] .toast {
+    background: color-mix(in srgb, var(--surface-2) var(--glass-pop), transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+  /* behind a dialog the page goes soft; the dialog itself stays solid (long texts) */
+  html[data-glass="on"] .modal-backdrop {
+    backdrop-filter: blur(7px);
+  }
+
+  /* heads of cards and panels: a pane of light on the upper edge, the text stays on the solid surface */
+  html[data-glass="on"] :is(.modal-head, .pz-head, .lv-card, .ez-progress, .sh-body, .ez-drop) {
+    background-image: linear-gradient(var(--glass-sheen), transparent 72px);
+  }
+  html[data-glass="on"] .ez-drop {
+    background-image: linear-gradient(var(--glass-sheen), transparent 72px),
+      repeating-linear-gradient(-45deg, transparent 0 14px, var(--surface-2) 14px 15px);
+  }
+  html[data-glass="on"] .modal-head {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  html[data-glass="on"] :is(.lv-card, .ez-progress, .modal, .sh-card, .ez-recent-item) {
+    border-top-color: var(--glass-edge);
+  }
+  html[data-glass="on"] .sh-card.is-selected {
+    border-color: var(--select);
+  }
+}
+
+/* ------------------------------------------------------------------ springs (full motion only) */
+html[data-motion="full"] :is(.btn, .icon-btn, .chip-toggle, .sh-play, .swp-btn) {
+  transition: transform 0.5s var(--spring), background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+html[data-motion="full"] :is(.btn, .icon-btn, .chip-toggle, .sh-play):active:not(:disabled) {
+  transform: scale(0.95);
+  transition-duration: 0.09s, 0.15s, 0.15s, 0.15s;
+  transition-timing-function: ease-out;
+}
+html[data-motion="full"] .toggle::after {
+  transition: transform 0.5s var(--spring), background 0.18s;
+}
+html[data-motion="full"] .sh-check span {
+  transition: transform 0.5s var(--spring), background 0.15s, border-color 0.15s;
+}
+html[data-motion="full"] .sh-check input:active + span {
+  transform: scale(0.8);
+  transition-duration: 0.09s;
+}
+html[data-motion="full"] .sh-check input:checked + span::after {
+  animation: ui2-tick 0.45s var(--spring) backwards;
+}
+@keyframes ui2-tick {
+  from {
+    transform: translateY(-2px) rotate(45deg) scale(0);
+  }
+}
+html[data-motion="full"] .more-pop,
+html[data-motion="full"] .share-more .sh-more-pop {
+  transform-origin: 100% 0;
+  animation: ui2-pop 0.42s var(--spring-soft) backwards;
+}
+html[data-motion="full"][dir="rtl"] .more-pop,
+html[data-motion="full"][dir="rtl"] .share-more .sh-more-pop {
+  transform-origin: 0 0;
+}
+@keyframes ui2-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-6px);
+  }
+}
+html[data-motion="full"] .modal {
+  animation: ui2-modal 0.46s var(--spring-soft) backwards;
+}
+@keyframes ui2-modal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+}
+html[data-motion="full"] .toast {
+  animation: ui2-toast 0.5s var(--spring) backwards;
+}
+@keyframes ui2-toast {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+/* the title shown while a project opens: same size and place as the board's own title */
+.ez-opening {
+  margin: 8px 0 24px;
+}
+
+/* ------------------------------------------------------------------ view transitions */
+::view-transition {
+  background: var(--bg);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+  animation-timing-function: var(--ease);
+}
+html[data-vt="page"]::view-transition-new(root) {
+  animation-name: ui2-page-in;
+  animation-duration: 0.34s;
+  animation-timing-function: var(--spring-soft);
+}
+@keyframes ui2-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* the top bar stays where it is, above the pages that change under it; its pill slides */
+html[data-vt="page"] .topbar {
+  view-transition-name: vt-topbar;
+}
+html[data-vt="page"] .topbar .nav a[aria-current="page"]::before {
+  view-transition-name: vt-nav-pill;
+}
+::view-transition-old(vt-topbar) {
+  display: none;
+}
+::view-transition-new(vt-topbar) {
+  animation: none;
+}
+::view-transition-group(vt-nav-pill) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--spring-soft);
+}
+/* card -> player, list title -> page title */
+::view-transition-group(vt-hero) {
+  animation-duration: 0.46s;
+  animation-timing-function: var(--spring-soft);
+}
+::view-transition-old(vt-hero),
+::view-transition-new(vt-hero) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  overflow: clip;
+  animation-duration: 0.28s;
+}
+html[data-vt="page"]::view-transition-old(vt-hero),
+html[data-vt="page"]::view-transition-new(vt-hero) {
+  object-fit: contain;
+  object-position: 0 50%;
+}
+/* where the browser blends pages, the old "new page rises" animation would play a second time */
+@supports (view-transition-name: none) {
+  html[data-motion="full"]:not(.app-enter) .page-fx {
+    animation: none;
+  }
+  html[data-motion="full"] .modal-backdrop:has(.ces),
+  html[data-motion="full"] .modal:has(.ces) {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ the system asks for reduced motion
+   data-motion is "off" then (nothing moves, no blends). Only the small "working" mark still turns, slowly and in
+   steps: without it a running job would look frozen. */
+html[data-calm] .spinner {
+  animation: spin 2.4s steps(8) infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,707 @@
+{
+  "nav": {
+    "index": "Home",
+    "features": "Features",
+    "download": "Download",
+    "faq": "FAQ",
+    "updates": "Updates",
+    "contact": "Contact"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "nav_label": "Main",
+    "lang_label": "Language",
+    "theme_toggle": "Switch between dark and light theme",
+    "close": "Close",
+    "langhint": "This page is also available in English.",
+    "langhint_go": "Read in English",
+    "og_alt": "ClipShift: the app turns a stream recording into vertical clips"
+  },
+  "footer": {
+    "label": "Footer",
+    "license": "Free and open source (MIT)",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "feedback": "Send feedback",
+    "source": "Source code on GitHub",
+    "offer": "Offer"
+  },
+  "common": {
+    "download_btn": "Download for Windows",
+    "download_sub": "Free · {size} MB · version {version}",
+    "new": "New",
+    "english_binding": "The full text below is in English, and the English text is the one that applies.",
+    "stars": "GitHub stars",
+    "downloads": "downloads",
+    "sha_link": "SHA-256 checksum",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "date": "{d} {m} {y}",
+    "dur_min": "about {m} min",
+    "dur_h": "about {h} h {m} min",
+    "dur_h0": "about {h} h",
+    "estimated": "{t} (estimated)"
+  },
+  "home": {
+    "title": "ClipShift: free stream highlights to Shorts, TikTok and Reels",
+    "desc": "ClipShift is a free app for streamers. It finds the best moments in your Twitch, YouTube or Kick stream and turns them into ready-to-post vertical clips, all on your own PC. No watermark, no limits.",
+    "kick": "Works with Kick",
+    "kick_more": "and Twitch, YouTube or any video file",
+    "h1": "Your stream in, ready-to-post clips out.",
+    "lead": "ClipShift finds the best moments in your stream recording and turns them into vertical clips for YouTube Shorts, TikTok and Instagram Reels. It all runs on your own PC.",
+    "promise_label": "What you get",
+    "promise": [
+      "100% free",
+      "No watermark",
+      "No limits",
+      "Runs on your PC"
+    ],
+    "see_features": "See what it does",
+    "hero_alt": "ClipShift: a stream with its ready clips, the best ones ticked, and one Share button",
+    "how_h": "How it works",
+    "how_lead": "Three steps. ClipShift does the editing work in between.",
+    "steps": [
+      {
+        "h": "Add your stream",
+        "p": "Drop a video file, or paste a Twitch, YouTube or Kick link. ClipShift can also take the newest recording from your OBS folder."
+      },
+      {
+        "h": "ClipShift makes the clips",
+        "p": "It finds the loud, funny and exciting moments, cuts them cleanly, adds subtitles, bleeps swear words and writes titles."
+      },
+      {
+        "h": "Check and share",
+        "p": "Watch the clips, change what you like, and share them to YouTube Shorts, TikTok and Instagram Reels."
+      }
+    ],
+    "demo_alt": "Video: ClipShift turns a stream recording into finished vertical clips and shares them",
+    "demo_cap": "From stream to clip: the stream on the left, the finished clip on the right. Muted, with captions.",
+    "captions": [
+      "Drop a stream recording, or paste a Twitch, YouTube or Kick link.",
+      "ClipShift finds the best moments and makes the clips by itself.",
+      "Left: the stream. Right: the finished clip, cut to 9:16, with subtitles.",
+      "The clip starts and ends with the words, so no sentence is cut in half.",
+      "Every clip gets a title and a score, so the best ones are on top.",
+      "YouTube in one click. TikTok and Instagram: ready to post."
+    ],
+    "gallery": [
+      {
+        "img": "easy-home",
+        "alt": "The ClipShift home screen with a big drop area for a video or a link",
+        "cap": "Start: drop a video or paste a link."
+      },
+      {
+        "img": "share",
+        "alt": "The Share window with YouTube, TikTok and Instagram and a caption for each",
+        "cap": "One click for YouTube, ready to post for the rest."
+      },
+      {
+        "img": "quick-pick",
+        "alt": "Quick pick: one clip full screen, playing as it will be shared",
+        "cap": "Quick pick: swipe through your clips."
+      }
+    ],
+    "feat_h": "Made for streamers",
+    "cards": [
+      {
+        "icon": "wave",
+        "h": "Finds the moments",
+        "p": "Loud reactions, laughter, chat explosions and in-game events become one ranked list of clips."
+      },
+      {
+        "icon": "mute",
+        "h": "Bleeps, checked",
+        "p": "Swear words are bleeped in 12 languages, and every finished clip is listened to again."
+      },
+      {
+        "icon": "share",
+        "h": "One Share button",
+        "p": "YouTube: one click. TikTok, Instagram, Facebook: the video, the cover and the text are ready, and the last step is yours. If you connect your own free Zernio account, Instagram and TikTok are posted automatically too."
+      },
+      {
+        "icon": "puzzle",
+        "h": "TikTok and Instagram helper",
+        "p": "A small browser extension for Edge, Chrome, Opera and Brave fills in your TikTok and Instagram upload. You check it and click Post yourself.",
+        "new": "1"
+      },
+      {
+        "icon": "game",
+        "h": "League of Legends match data",
+        "p": "Kills, multikills, aces, dragons and barons are noted while you play and become clips that start at the real moment.",
+        "new": "1"
+      },
+      {
+        "icon": "palette",
+        "h": "Themes and colours",
+        "p": "Three colour themes for the app (Classic, Ocean, High contrast), dark or light, and your own accent colour."
+      }
+    ],
+    "all_features": "All features",
+    "yt_h": "How ClipShift uses YouTube",
+    "yt_short": "Connecting YouTube is optional. If you connect it, ClipShift uses the official YouTube API Services only to upload and manage the clips you choose and to show you their results. Your YouTube data stays on your computer.",
+    "yt_show": "Show the permissions and how your YouTube data is used",
+    "yt_html": "<p>Uploading to YouTube is optional. If you connect your channel in <b>Settings → Accounts</b>, ClipShift uses the official YouTube API Services to do exactly these things, and only when you ask for them:</p><div class='tablewrap'><table><thead><tr><th scope='col'>Action</th><th scope='col'>Permission (scope)</th><th scope='col'>When</th></tr></thead><tbody><tr><td>Upload a clip you set up (title, description, tags, privacy, release time, playlist, thumbnail); change its details or release time, publish it early or delete it when you cancel it before it is public; show which channel is connected; read the views, likes and privacy status of videos uploaded <i>with ClipShift</i></td><td><code>youtube</code></td><td>When you press <b>Share</b> or schedule a clip (uploaded in advance while your PC is on), edit or cancel it in the Library, open Settings, and about every 6 hours while the app runs</td></tr><tr><td>Channel style (optional): read the titles, descriptions, tags, view counts, length, category and publish dates of the videos on <i>your own</i> channel, also the ones not uploaded with ClipShift, so that suggested titles sound like you. Read only</td><td><code>youtube</code></td><td>When you start the analysis in <b>Studio → Brand kit → Channel style</b>, then once a week while YouTube is connected</td></tr><tr><td>Live chat (optional, off by default): read the chat of <i>your own</i> live stream for “!clip” markers. Read only</td><td><code>youtube</code></td><td>Only after you turn it on, while you are live</td></tr></tbody></table></div><p>Nothing is shared until you press <b>Share</b> or turn on <b>Autopilot</b> yourself. Autopilot is off by default and shares to YouTube only.</p><p class='callout'>This data is stored only on your computer and is used only to show you your results, to improve the clip scores for <i>your</i> channel and, if you start Channel style, to suggest titles that sound like you. ClipShift has no server: the developers never receive, see or share your YouTube data, and nothing is used for ads. ClipShift never reads other people's channels, your comments, your subscribers or your watch history. It only changes or deletes videos that were uploaded with ClipShift, and only when you ask (for example when you edit or cancel a scheduled clip).</p><p>You can disconnect at any time in Settings → Accounts (this revokes the access token at Google), or remove the access in your <a href='https://myaccount.google.com/permissions'>Google account permissions</a>. By connecting you agree to the <a href='https://www.youtube.com/t/terms'>YouTube Terms of Service</a>; Google handles your data under the <a href='https://policies.google.com/privacy'>Google Privacy Policy</a>. Read our full <a href='{privacy}'>privacy policy</a> and <a href='{terms}'>terms of use</a>.</p>",
+    "oss_h": "Free, open source, private",
+    "oss_p": "ClipShift is MIT-licensed: no subscription, no credits, no watermark. There is no account and no tracking, and your videos stay on your PC unless you share them. The source code and every release are on <a href='{gh}'>GitHub</a>."
+  },
+  "results": {
+    "h": "Real results",
+    "lead": "Each pair shows a moment in the long stream and the same moment in the clip ClipShift made from it by itself: cut, turned to 9:16, with subtitles and a title.",
+    "before": "Stream",
+    "after": "Finished clip",
+    "before_alt": "A frame of the 16:9 stream recording at {time}",
+    "after_alt": "The same moment in the finished 9:16 clip: {title}",
+    "items": [
+      {
+        "time": "4:39",
+        "title": "One grenade, triple kill! What did I see? 🤯",
+        "why": "Picked for a loud reaction, a chat explosion (14 times more messages) and \"what the hell\". Score 93."
+      },
+      {
+        "time": "1:11",
+        "title": "One versus three? I pulled off a CLUTCH! 😱",
+        "why": "A 1 vs 3 comeback: a loud voice, the chat 12 times faster, \"no way\" and \"clutch\". Score 78."
+      },
+      {
+        "time": "5:28",
+        "title": "Did that last throw really just win the game?",
+        "why": "The winning moment: a short silence, then shouting, and \"let's go\". Score 85."
+      },
+      {
+        "time": "0:21",
+        "title": "Did you really see that double elimination happen?",
+        "why": "A double kill: \"oh my god\", a loud reaction and the chat 11 times faster. Score 82."
+      },
+      {
+        "time": "2:53",
+        "title": "Zero armor, reckless run, barely alive! 😱",
+        "why": "A panic run from the boss. The swear word is bleeped and hidden in the subtitles. Score 64."
+      },
+      {
+        "time": "3:51",
+        "title": "Practiced all week, then finally landed it",
+        "why": "A jump practised all week: \"yes!\" and \"LETS GOOO\" in the chat. Score 75."
+      }
+    ],
+    "note": "Made from our demo stream (a drawn game, a computer voice and a generated chat), so no real person, game or channel is shown. Nothing was edited by hand."
+  },
+  "compare": {
+    "h": "How ClipShift compares",
+    "lead": "Facts from each product's official website, checked on {date}. Prices are in US dollars, without tax. Plans change, so check their pages before you decide.",
+    "corner": "Feature",
+    "rows": [
+      [
+        "Price",
+        "Free (open source, MIT license)",
+        "A free trial; Premium from $24.99 a month or $179.99 a year",
+        "Free plan; paid plans from $15 a month",
+        "Free plan; paid plans from $15 a month or $150 a year"
+      ],
+      [
+        "Watermark",
+        "Never",
+        "On free exports",
+        "On the free plan",
+        "Only when a free clip uses paid features"
+      ],
+      [
+        "Clip limits",
+        "None",
+        "Free: preview the clips of a recent stream; Premium: unlimited AI clipping",
+        "Free: 60 processing minutes a month, files kept for 3 days",
+        "No minute limits; AI clipping of whole streams from the Creator plan ($27 a month); free exports in 720p"
+      ],
+      [
+        "Where your video is processed",
+        "On your PC: nothing is uploaded",
+        "Online: their AI editing runs in the cloud",
+        "Online: you upload a file or paste a link",
+        "Online: you upload a file or paste a link"
+      ],
+      [
+        "What you need",
+        "A Windows 10 or 11 PC with 8 GB RAM (macOS: less tested)",
+        "A browser and an account",
+        "A browser and an account",
+        "A browser and an account"
+      ],
+      [
+        "Game-aware detection",
+        "Reads the game screen in Delta Force and League of Legends; other games through voice, sound and chat",
+        "More than 3,000 games, tuned for each game category",
+        "Not stated",
+        "Not stated"
+      ],
+      [
+        "Kick",
+        "Kick videos with their chat replay",
+        "Imports Kick streams",
+        "Kick links are supported",
+        "Kick clips on the free plan; whole Kick streams from the Creator plan"
+      ],
+      [
+        "Swear-word bleeping",
+        "Automatic in 12 languages, and every clip is checked again",
+        "Not stated",
+        "From the Pro plan ($29 a month)",
+        "Automatic word censoring (plan not clearly stated)"
+      ],
+      [
+        "Languages",
+        "12 (app, speech recognition and subtitles)",
+        "Not stated for captions; voice commands in English",
+        "More than 25 for captions",
+        "More than 90 for captions"
+      ]
+    ],
+    "note": "\"Not stated\" means we did not find it on their official pages. Is something wrong or out of date? Tell us on the contact page and we will fix it.",
+    "sources": "Sources ({n} official pages)"
+  },
+  "features": {
+    "title": "Features: ClipShift, the free stream clipper",
+    "desc": "Everything ClipShift does: finds highlights, League of Legends match data, Quick pick, a match timeline, swear bleeps, subtitles, one Share for YouTube, TikTok and Reels, natural titles and 12 languages.",
+    "h1": "Everything ClipShift does",
+    "lead": "From a long stream to clips people watch to the end, on one simple screen.",
+    "sections": [
+      {
+        "id": "moments",
+        "eyebrow": "Highlights",
+        "h": "Finds the moments worth posting",
+        "p": "ClipShift listens and reads like an editor would.",
+        "items": [
+          "Loudness, laughter, shouting and reaction words",
+          "Chat explosions from the chat replay (Twitch, YouTube, Kick)",
+          "Clip edges snap to words, never in the middle of a sentence",
+          "A local AI gives each clip a score and writes titles"
+        ],
+        "img": "timeline",
+        "alt": "The match timeline under the video with kills, objectives and talk peaks"
+      },
+      {
+        "id": "games",
+        "eyebrow": "Games",
+        "h": "Knows your game",
+        "p": "For League of Legends it notes the match while you play. Delta Force and League of Legends are also read from the screen.",
+        "items": [
+          "Kills, multikills, aces, dragons and barons from the game's own data on your PC",
+          "A match timeline under your video: click a moment, get a clip",
+          "Titles that name your champion and what happened",
+          "13 more games in beta, such as Valorant, CS2 and Fortnite"
+        ],
+        "icon": "game",
+        "aside": "Other games work too: the moments then come from your voice, the sound and the chat."
+      },
+      {
+        "id": "editing",
+        "eyebrow": "Editing",
+        "h": "Clips that are ready to post",
+        "p": "9:16 video with your facecam on top and the game below.",
+        "items": [
+          "Word-by-word subtitles, also right-to-left",
+          "Swear words bleeped in 12 languages, and every clip checked again",
+          "Smart zoom, instant replay and chat bubbles",
+          "Edit by text: delete words to cut them"
+        ],
+        "icon": "mute",
+        "aside": "A clip with a swear word that is still audible is held back from automatic sharing until you listen to it."
+      },
+      {
+        "id": "simple",
+        "eyebrow": "One screen",
+        "h": "Drop, tick, share",
+        "p": "Drop a video and the best clips come ticked. Untick what you don't want and press Share.",
+        "items": [
+          "The best clips are ticked for you",
+          "Edit: live preview, three title ideas, slow-motion replay, a shorter or longer cut",
+          "Clips by themselves after a stream (OBS folder or your channel)",
+          "Mark moments while you play: Ctrl+Alt+C or say \"clip it\""
+        ],
+        "img": "easy-project",
+        "alt": "The project page with clip cards, the best ones ticked, and the Share button"
+      },
+      {
+        "id": "share",
+        "eyebrow": "Sharing",
+        "h": "One click for YouTube, ready to post for the rest",
+        "p": "YouTube: one click. TikTok, Instagram, Facebook: the video, the cover and the text are ready, and the last step is yours. If you connect your own free Zernio account, Instagram and TikTok are posted automatically too.",
+        "items": [
+          "A caption for each platform, with its limits checked",
+          "Share now or pick a time",
+          "YouTube uploads by itself once you connect it",
+          "A history of what you shared, so nothing is posted twice"
+        ],
+        "img": "share",
+        "alt": "The Share window with three platforms"
+      },
+      {
+        "id": "helper",
+        "eyebrow": "TikTok and Instagram",
+        "h": "The ClipShift Helper fills in your upload",
+        "new": "1",
+        "p": "A small browser extension. ClipShift opens the TikTok or Instagram upload page in your browser, and the Helper puts in the video and the caption.",
+        "items": [
+          "It stops before Post: you check and post yourself",
+          "Works in Microsoft Edge, Opera, Opera GX and Brave by itself; Google Chrome needs one setup step",
+          "Only runs on TikTok and Instagram pages",
+          "Only talks to ClipShift on your PC, nothing else"
+        ],
+        "icon": "puzzle",
+        "aside": "No password is ever stored or typed for you: you log in to TikTok yourself, once."
+      },
+      {
+        "id": "slideshow",
+        "eyebrow": "Photos",
+        "h": "Photo slideshow",
+        "p": "Turn up to 100 photos into a vertical video: perfect for before and after.",
+        "items": [
+          "Labels such as Before, Progress and Result in your language",
+          "A slow, smooth zoom on every photo and soft transitions",
+          "Your music, then the ClipShift logo at the end",
+          "Shared with the same Share button"
+        ],
+        "icon": "photos",
+        "aside": "Made for before-and-after videos: a room makeover, a drawing, a workout."
+      },
+      {
+        "id": "quickpick",
+        "eyebrow": "Picking",
+        "h": "Quick pick and \"Why this score?\"",
+        "new": "1",
+        "p": "Go through your clips one by one, full screen, exactly as they will be shared.",
+        "items": [
+          "Swipe right to pick, left to skip, up for title ideas",
+          "Undo with one key; skipped clips are never deleted",
+          "Tap a score to see what it is made of",
+          "A one-tap fix when a different cut really scores higher"
+        ],
+        "img": "quick-pick",
+        "alt": "Quick pick: one clip full screen with pick and skip buttons"
+      },
+      {
+        "id": "languages",
+        "eyebrow": "Languages",
+        "h": "12 languages",
+        "p": "The app, speech recognition, titles and subtitles.",
+        "items": [
+          "English, Türkçe, Español, Português (Brasil), Deutsch, Français, Magyar, Polski",
+          "Русский, العربية (right-to-left), 中文, 日本語",
+          "Titles can be in another language than the one spoken",
+          "Subtitles translated with their timing kept"
+        ],
+        "icon": "lang",
+        "aside": "Speech recognition (Whisper) and the AI run on your PC in every language."
+      },
+      {
+        "id": "lowend",
+        "eyebrow": "Any PC",
+        "h": "Works on normal PCs",
+        "p": "No gaming PC needed. ClipShift checks your hardware and picks the right setup.",
+        "items": [
+          "An NVIDIA GPU makes it much faster",
+          "Light mode for older PCs and laptops without a GPU",
+          "Silent mode pauses while you play or watch fullscreen",
+          "A closed app goes on where it stopped"
+        ],
+        "icon": "cpu",
+        "aside": "On a small 2-core laptop without a GPU, a 17-minute video takes about 16 minutes in Light mode."
+      },
+      {
+        "id": "private",
+        "eyebrow": "Privacy",
+        "h": "Private by design",
+        "p": "There is no ClipShift server.",
+        "items": [
+          "Speech recognition and the AI run on your PC",
+          "No account, no analytics, no ads",
+          "Your sign-ins are stored encrypted on your PC",
+          "Your videos only leave your PC when you share them"
+        ],
+        "icon": "lock",
+        "aside": "Read the full <a href='{privacy}'>privacy policy</a>."
+      }
+    ]
+  },
+  "download": {
+    "title": "Download ClipShift for Windows (free)",
+    "desc": "Download the free ClipShift installer for Windows 10 and 11, or install.sh for macOS. Detailed system requirements, processing times, SHA-256 checksums and help with the SmartScreen message.",
+    "h1": "Download ClipShift",
+    "lead": "One installer with everything inside. No administrator rights, no extra programs.",
+    "all_releases": "All versions",
+    "facts": [
+      "Version {version}",
+      "About {size} MB",
+      "Windows 10 / 11, 64-bit",
+      "Free, no account"
+    ],
+    "sha_label": "SHA-256 of {file}",
+    "sha_how_win": "To check your download, run {cmd} in PowerShell: the Hash must be exactly this number. The same number is in the <a href='{sha_url}'>.sha256 file</a> of the release.",
+    "sha_how_mac": "To check it, run {cmd} in Terminal: the result must be exactly this number. It is also in the <a href='{sha_url}'>.sha256 file</a> of the release.",
+    "steps_h": "Install in three steps",
+    "steps": [
+      {
+        "h": "Download",
+        "p": "Click the download button. The file is called ClipShift-Setup-{version}.exe."
+      },
+      {
+        "h": "Install",
+        "p": "Open it and click Next, then Install. It takes about a minute. Does Windows show a blue message? <a href='#smartscreen'>See below</a>."
+      },
+      {
+        "h": "First start",
+        "p": "ClipShift opens in its own window, asks for your language and checks your PC. Then it downloads the AI parts that fit your PC, once."
+      }
+    ],
+    "req_h": "System requirements",
+    "req_p": "ClipShift checks your hardware at every start and picks the fastest setup that works. It runs on normal PCs: a graphics card makes it faster, but it is not needed.",
+    "req_cols": [
+      "Part",
+      "Minimum",
+      "Recommended"
+    ],
+    "req_rows": [
+      [
+        "System",
+        "Windows 10 (1809 or newer) or Windows 11, 64-bit",
+        "Windows 11"
+      ],
+      [
+        "Processor",
+        "64-bit, 2 cores / 4 threads (for example Intel Core i3 11th gen)",
+        "6 cores / 12 threads or more (for example Intel Core i5 or AMD Ryzen 5, 2020 or newer)"
+      ],
+      [
+        "Memory",
+        "8 GB RAM (4 GB works in Light mode, slowly)",
+        "16 GB RAM"
+      ],
+      [
+        "Graphics card",
+        "Not needed: Light mode runs on the processor",
+        "NVIDIA GeForce RTX with 6 GB or more. AMD Radeon and Intel Arc: the AI can use them, speech recognition stays on the processor"
+      ],
+      [
+        "Disk",
+        "About 3 GB for the app and 2 to 10 GB for the AI models, plus room for your videos (a 1-hour 1080p recording is about 4 to 8 GB)",
+        "An SSD with 50 GB or more free"
+      ],
+      [
+        "Internet",
+        "For the first start, downloads and sharing",
+        "After that it works offline"
+      ]
+    ],
+    "time_h": "How long does it take?",
+    "time_p": "Measured on {date} with real 1080p stream recordings (talking and gameplay), from import to {clips} finished clips: speech recognition, finding the moments, AI titles and rendering.",
+    "time_cols": [
+      "Stream",
+      "With an NVIDIA graphics card",
+      "Light mode, processor only"
+    ],
+    "time_rows": [
+      "1-hour stream",
+      "3-hour stream"
+    ],
+    "time_notes": [
+      "Test PC: {cpu}, {ram} GB RAM, {gpu}. For Light mode the graphics card was not used (Settings → Performance → CPU only).",
+      "A slower processor takes longer: on a small 2-core laptop without a graphics card, a 17-minute video took about 16 minutes in Light mode.",
+      "ClipShift works in the background. In Silent mode it pauses while you play a game, and goes on when you stop."
+    ],
+    "time_est": "Times marked \"estimated\" are calculated from shorter real measurements (1 hour with the graphics card, 10 minutes in Light mode): the work grows with the length of the stream, and rendering is counted for {clips} clips.",
+    "smart_h": "\"Windows protected your PC\"?",
+    "smart_p": "The installer is not signed with a paid certificate yet, so Microsoft Defender SmartScreen may warn about a new download. This is normal for new free apps.",
+    "smart_steps": [
+      "Click <b>More info</b>.",
+      "Check that the app is ClipShift-Setup-{version}.exe.",
+      "Click <b>Run anyway</b>."
+    ],
+    "smart_note": "Want to be sure? Compare the SHA-256 of your file with the number <a href='#checksum'>at the top of this page</a>.",
+    "smart_alt": "The Windows SmartScreen message: first click More info, then Run anyway",
+    "smart_cap": "An illustration of the two clicks. Your screen may look a little different.",
+    "mac_h": "macOS and Linux",
+    "mac_p": "On a Mac, one command installs everything. macOS and Linux are tested less than Windows.",
+    "mac_steps": [
+      "Download <b>install.sh</b> with the button below.",
+      "Open <b>Terminal</b> and run <code>bash ~/Downloads/install.sh</code>. It shows what it will install (Homebrew, Python, FFmpeg and the AI parts) and asks for your Mac password if Homebrew is needed.",
+      "Open <b>ClipShift</b> from Applications."
+    ],
+    "mac_btn": "Download install.sh for macOS",
+    "linux_p": "Linux and developers: the manual install is in the <a href='{gh}#install'>install guide</a>.",
+    "more_h": "More",
+    "more": [
+      {
+        "h": "Updates",
+        "p": "Settings → Updates → Check for updates. ClipShift installs the new version when you are not using it. <a href='{updates}'>What's new</a>."
+      },
+      {
+        "h": "Uninstall",
+        "p": "Windows Settings → Apps → ClipShift → Uninstall. It asks if you also want to delete your settings; your videos are kept."
+      }
+    ]
+  },
+  "faq": {
+    "title": "FAQ: ClipShift questions and answers",
+    "desc": "Answers about ClipShift: privacy, connecting YouTube, the TikTok and Instagram helper, low-end PCs and more.",
+    "h1": "Questions and answers",
+    "lead": "Can't find your question? <a href='{contact}'>Ask us</a>.",
+    "items": [
+      {
+        "id": "free",
+        "q": "Is ClipShift really free?",
+        "a": "<p>Yes. It is open source (MIT license). There is no subscription, no credits, no watermark and no ads. The AI runs on your own PC, so there is nothing to pay for.</p>"
+      },
+      {
+        "id": "privacy",
+        "q": "Does ClipShift upload my videos anywhere?",
+        "a": "<p>No. Everything runs on your PC: speech recognition, the AI, finding moments and making clips. There is no ClipShift server and no tracking. Your videos only leave your PC when you share a clip to YouTube, TikTok or Instagram yourself. Details are in the <a href='{privacy}'>privacy policy</a>.</p>"
+      },
+      {
+        "id": "google",
+        "q": "How do I connect YouTube? What is the 100-user limit?",
+        "a": "<p>In ClipShift, open Settings and press <b>Connect</b> next to YouTube, sign in to Google and press Allow. After that, Share uploads to YouTube by itself.</p><p>ClipShift' Google sign-in is still waiting for Google's review. Until then, Google may show a warning screen first, and at most <b>100 people</b> can use the built-in sign-in, sharing YouTube's uploads for the day. If you hit a limit, connect your own free Google project instead (next question).</p>"
+      },
+      {
+        "id": "google-setup",
+        "q": "How do I connect my own Google project?",
+        "a": "<p>In ClipShift: Settings → YouTube → <b>Advanced: use your own Google project</b>. A guide opens the right Google pages for you:</p><ol class='howto'><li>Create a project (any name).</li><li>Turn on the YouTube Data API v3.</li><li>Set up the consent screen (External) and add yourself as a test user.</li><li>Create an OAuth client of the type Desktop app and download its file.</li><li>Drop that file into ClipShift and click Connect with Google.</li></ol><p>Google may say the app is not verified: that is your own project, so you can continue. While the project is in Testing, Google ends the sign-in after 7 days; set it to In production to stay signed in. <a href='{own_google}'>Full guide</a>.</p>"
+      },
+      {
+        "id": "helper",
+        "q": "How do I set up the TikTok helper extension?",
+        "a": "<p>The ClipShift Helper is a small browser extension. It fills in your TikTok (and, if you want, Instagram) upload page and stops before Post.</p><ul><li><b>Microsoft Edge, Opera, Opera GX, Brave:</b> nothing to do. ClipShift adds the Helper by itself when it opens the upload page.</li><li><b>Google Chrome:</b> one setup step. ClipShift shows a short guide: open chrome://extensions, turn on Developer mode, click Load unpacked and pick the folder ClipShift shows you.</li><li>The first time, log in to TikTok in that browser window yourself. ClipShift never sees your password.</li></ul><p>The Helper only runs on TikTok and Instagram pages and only talks to ClipShift on your PC. Without it, ClipShift copies the caption for you and you post by hand.</p>"
+      },
+      {
+        "id": "lowend",
+        "q": "Will it run on my PC? I don't have a gaming PC.",
+        "a": "<p>Yes. You need Windows 10 or 11 (64-bit) and 8 GB RAM. A GPU is not needed. On a PC without an NVIDIA GPU, ClipShift picks <b>Light mode</b> by itself: a smaller speech model and a smaller AI that run on the processor. It is slower, but it works: a 17-minute video takes about 16 minutes on a small 2-core laptop. With an NVIDIA GPU it is much faster. See the <a href='{download}#requirements'>system requirements</a>.</p>"
+      },
+      {
+        "id": "gaming",
+        "q": "Does it slow down my games?",
+        "a": "<p>No. In the default Silent mode ClipShift pauses its heavy work while you play or watch something fullscreen and gives the game its graphics memory back. It goes on when you stop.</p>"
+      },
+      {
+        "id": "smartscreen",
+        "q": "Windows says \"Windows protected your PC\". Is it safe?",
+        "a": "<p>That is SmartScreen warning about a new download that is not signed with a paid certificate yet. Click <b>More info</b>, then <b>Run anyway</b>. You can check the file with the .sha256 file of the release. <a href='{download}#smartscreen'>Step by step</a>.</p>"
+      },
+      {
+        "id": "sources",
+        "q": "Which videos can I use?",
+        "a": "<p>Twitch, YouTube and Kick recordings (with their chat replay), most other video sites, or any video file on your PC. Long streams of several hours are fine. Only use videos you own or have the right to use.</p>"
+      },
+      {
+        "id": "posting",
+        "q": "Does it post to TikTok and Instagram for me?",
+        "a": "<p>YouTube: one click. TikTok, Instagram, Facebook: the video, the cover and the text are ready, and the last step is yours. If you connect your own free Zernio account, Instagram and TikTok are posted automatically too.</p><p>Zernio is another company's service and optional: your first two accounts are free there, and the video passes through its server on the way.</p>"
+      },
+      {
+        "id": "mac",
+        "q": "Does it work on Mac or Linux?",
+        "a": "<p>Windows is the main platform, with a one-click installer. There is a one-command installer for macOS and a manual install for Linux and developers, but they are tested less. See the <a href='{gh}#install'>install guide</a>.</p>"
+      },
+      {
+        "id": "feedback",
+        "q": "How do I report a bug or suggest an idea?",
+        "a": "<p>In the app: Settings → About → <b>Send feedback</b>, or the same button in an error message. It opens a GitHub form with the app version and your system filled in, and nothing else. Or use the <a href='{contact}'>contact page</a>.</p>"
+      }
+    ],
+    "more_h": "Still stuck?",
+    "more_p": "Open a <a href='{bug}'>bug report</a> or see all <a href='{issues}'>questions on GitHub</a>."
+  },
+  "updates": {
+    "title": "Updates: what's new in ClipShift",
+    "desc": "The newest ClipShift versions and what changed in each one: new features, improvements and fixes.",
+    "h1": "What's new",
+    "lead": "ClipShift updates itself: Settings → Updates. Here is what changed in the latest versions.",
+    "version": "Version",
+    "show": "Show details",
+    "groups": {
+      "new": "New",
+      "improved": "Improved",
+      "fixed": "Fixed",
+      "other": "Changes"
+    },
+    "older": "Older versions and the installers of every version are on <a href='{releases}'>GitHub</a>."
+  },
+  "contact": {
+    "title": "Contact and feedback: ClipShift",
+    "desc": "Report a bug, suggest a feature or ask a question about ClipShift. Private security reports are welcome too.",
+    "h1": "Contact and feedback",
+    "lead": "ClipShift is made in the open, on GitHub. Every report helps.",
+    "cards": [
+      {
+        "icon": "bug",
+        "h": "Report a bug",
+        "p": "Something doesn't work? Tell us what you did and what happened.",
+        "btn": "Report a bug",
+        "href": "{bug}"
+      },
+      {
+        "icon": "bulb",
+        "h": "Suggest an idea",
+        "p": "A feature you miss, a game you play, a language we should improve.",
+        "btn": "Suggest an idea",
+        "href": "{idea}"
+      },
+      {
+        "icon": "shield",
+        "h": "Security problem",
+        "p": "Found a security problem? Please report it privately, not in a public issue.",
+        "btn": "Report privately",
+        "href": "{security}"
+      },
+      {
+        "icon": "mail",
+        "h": "This website and privacy",
+        "p": "Questions about this website, the privacy policy or the terms.",
+        "btn": "Ask about the website",
+        "href": "{site_issues}"
+      }
+    ],
+    "app_note": "<b>In the app:</b> Settings → About → <b>Send feedback</b> (also in every error message) fills in the app version and your system for you.",
+    "privacy_note": "GitHub issues are public. Please don't add private videos, links to private content, passwords or log files with personal data. You need a free GitHub account to post."
+  },
+  "privacy": {
+    "title": "Privacy policy: ClipShift",
+    "desc": "How ClipShift handles your data: everything stays on your computer, there is no server and no tracking. YouTube API data use explained.",
+    "h1": "Privacy policy",
+    "summary_h": "In short",
+    "summary": "<ul><li>ClipShift runs on your computer. It has no server, no account and no tracking.</li><li>Your videos, transcripts, clips and YouTube data stay on your computer. The people who make ClipShift never receive any of it.</li><li>The app only goes online for what you start: downloads, updates, and sharing to YouTube, TikTok or Instagram.</li><li>YouTube is optional. Disconnect in Settings, or remove access in your Google account.</li><li>Nothing is shared until you press <b>Share</b> or turn on <b>Autopilot</b> yourself. Autopilot is off by default and shares to YouTube only.</li></ul>",
+    "channel_h": "Channel style: what it reads from your YouTube channel",
+    "channel": "<ul><li><b>What:</b> the titles, descriptions, tags, view counts, length, category, publish date and visibility of the videos on your own channel (also videos you did not upload with ClipShift), plus your channel's name, id and number of videos. It does not read your comments, subscribers, watch history or other people's channels, and it changes nothing.</li><li><b>Why:</b> to learn how you write, so the titles, descriptions and tags that ClipShift suggests sound like you. Nothing else.</li><li><b>When:</b> only after you start the analysis yourself in Studio → Brand kit → Channel style. After that it is refreshed once a week while YouTube is connected.</li><li><b>Permission:</b> <code>youtube</code>, the only permission ClipShift asks Google for.</li><li><b>Where it is stored:</b> only on your computer, in your ClipShift settings folder. We never receive it.</li><li><b>When it is deleted:</b> at once when you disconnect YouTube; 7 days after Google ends the sign-in if you don't reconnect; and whenever it was not refreshed for 30 days. Everything made from it (the analysis, the summary and the example titles) is deleted with it. Only the notes and rules you typed yourself stay.</li></ul>",
+    "own_h": "Your own Zernio or Upload-Post key (optional)",
+    "own": "<p>You can let SharkyClips post to Instagram and TikTok through Zernio, and to a Facebook Page through Upload-Post. This is off until you open an account there and paste your own key in Settings → Accounts.</p><ul><li><b>What is sent:</b> only when you share there: the video, its cover picture, the text with its hashtags, your choices for that post and the account it goes to.</li><li><b>What is read:</b> which accounts you connected there, how many free posts are left, and whether your post is live.</li><li><b>Your YouTube data never goes this way.</b></li><li><b>The key</b> stays encrypted on your computer and goes only to its own service.</li><li><b>How to stop it:</b> press Disconnect on the card in Settings → Accounts. The key is deleted from your computer at once.</li><li><b>Their privacy policies:</b> <a href=\"https://zernio.com/privacy-policy\">Zernio</a>, <a href=\"https://www.upload-post.com/data-and-privacy-policy/\">Upload-Post</a></li></ul>"
+  },
+  "terms": {
+    "title": "Terms of use: ClipShift",
+    "desc": "The terms of use of the free, open-source ClipShift app (MIT license) and its optional YouTube connection.",
+    "h1": "Terms of use",
+    "summary_h": "In short",
+    "summary": "<ul><li>ClipShift is free, open-source software (MIT license).</li><li>Only use videos, music and logos you own or may use. You are responsible for what you post.</li><li>AI titles and texts are suggestions: check them before you post.</li><li>The app comes without any warranty. Keep backups of videos that matter to you.</li></ul>"
+  },
+  "notfound": {
+    "title": "Page not found: ClipShift",
+    "h1": "Page not found",
+    "p": "This page doesn't exist (any more).",
+    "back": "Home"
+  },
+  "offer": {
+    "title": "Public offer: ClipShift Pro",
+    "desc": "The public offer (license agreement) for ClipShift Pro: seller details, price, payment, key delivery and refund terms.",
+    "h1": "Public offer",
+    "summary_h": "In short",
+    "summary": "<ul><li>Seller: Yakovlev Aleksey Mikhailovich, self-employed (NPD), INN 781102320354, alexmijack@gmail.com.</li><li>ClipShift Pro gives unlimited renders, 4K, GPU export, batch CLI, Premiere/DaVinci XML and custom fonts for 30 days.</li><li>Price: 499 &#8381; (Russia, Robokassa) or $11 (rest of the world, Paddle). No auto-renewal.</li><li>The key arrives by email within 24 hours after payment (usually in minutes). Refunds: before the key is sent, or if it did not arrive or does not work. The binding full text is in Russian below.</li></ul>"
+  }
+}

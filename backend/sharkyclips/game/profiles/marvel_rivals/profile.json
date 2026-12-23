@@ -1,0 +1,318 @@
+{
+  "id": "marvel_rivals",
+  "name": "Marvel Rivals",
+  "status": "beta",
+  "engine": "banners",
+  "kind": "hero_shooter",
+  "aliases": [
+    "marvel rivals"
+  ],
+  "hints": [
+    "team-up",
+    "ulti",
+    "spider-man",
+    "iron man",
+    "hulk",
+    "loki",
+    "magneto",
+    "svp",
+    "convoy"
+  ],
+  "regions": {
+    "banner": {
+      "box": [
+        460,
+        140,
+        1000,
+        220
+      ],
+      "label": "Streak banner"
+    },
+    "center": {
+      "box": [
+        460,
+        330,
+        1000,
+        260
+      ],
+      "label": "Result screen"
+    }
+  },
+  "ocr": {
+    "banner": {
+      "mr_double": [
+        "double kill"
+      ],
+      "mr_triple": [
+        "triple kill"
+      ],
+      "mr_quad": [
+        "quad kill",
+        "quadruple"
+      ],
+      "mr_penta": [
+        "penta kill",
+        "pentakill"
+      ],
+      "mr_hexa": [
+        "hexa kill",
+        "hexakill"
+      ],
+      "mr_ace": [
+        "ace",
+        "-team ace"
+      ],
+      "mr_ko_streak": [
+        "player ko streak",
+        "ko streak",
+        "oyuncu ko serisi"
+      ]
+    },
+    "center": {
+      "mr_victory": [
+        "victory",
+        "zafer"
+      ],
+      "mr_defeat": [
+        "defeat",
+        "yenilgi"
+      ],
+      "mr_mvp": [
+        "mvp",
+        "svp"
+      ]
+    }
+  },
+  "events": {
+    "mr_double": {
+      "strength": 0.5,
+      "label": "Double",
+      "dedupe": 10,
+      "pre": 7,
+      "post": 3
+    },
+    "mr_triple": {
+      "strength": 0.7,
+      "label": "Triple",
+      "dedupe": 10,
+      "pre": 7,
+      "post": 3
+    },
+    "mr_quad": {
+      "strength": 0.85,
+      "label": "Quad",
+      "dedupe": 12,
+      "pre": 7,
+      "post": 3
+    },
+    "mr_penta": {
+      "strength": 0.95,
+      "label": "Penta",
+      "dedupe": 15,
+      "pre": 7,
+      "post": 3
+    },
+    "mr_hexa": {
+      "strength": 1.0,
+      "label": "Hexa",
+      "dedupe": 20,
+      "pre": 12,
+      "post": 3
+    },
+    "mr_victory": {
+      "strength": 0.55,
+      "label": "Victory",
+      "dedupe": 300,
+      "pre": 7,
+      "post": 3
+    },
+    "mr_defeat": {
+      "strength": 0.25,
+      "label": "Defeat",
+      "dedupe": 300,
+      "pre": 7,
+      "post": 3
+    },
+    "mr_mvp": {
+      "strength": 0.4,
+      "label": "MVP",
+      "dedupe": 300,
+      "pre": 7,
+      "post": 3
+    },
+    "mr_ace": {
+      "strength": 1.0,
+      "label": "Ace",
+      "dedupe": 20,
+      "pre": 10,
+      "post": 3
+    },
+    "mr_ko_streak": {
+      "strength": 0.7,
+      "label": "KO streak",
+      "dedupe": 10,
+      "pre": 8,
+      "post": 3
+    }
+  },
+  "audio_cues": [],
+  "vocabulary": {
+    "en": [
+      "team-up",
+      "hexa"
+    ],
+    "tr": [
+      "ohaa",
+      "yesss",
+      "lets go",
+      "kanka",
+      "nasil ya",
+      "yok artik",
+      "allahim",
+      "bitti bitti",
+      "inanmiyorum"
+    ]
+  },
+  "terms": [
+    "Spider-Man",
+    "Iron Man",
+    "Hulk",
+    "Loki",
+    "Magneto",
+    "Storm",
+    "Groot",
+    "Rocket Raccoon",
+    "Black Panther",
+    "Psylocke"
+  ],
+  "hashtags": {
+    "all": [
+      "#marvelrivals",
+      "#marvelrivalsclips",
+      "#marvel"
+    ],
+    "tr": [
+      "#marvelrivalstr"
+    ],
+    "es": [
+      "#marvelrivalsespañol"
+    ],
+    "pt": [
+      "#marvelrivalsbr"
+    ]
+  },
+  "title_style": {
+    "en": "Hero + streak: 'Psylocke HEXA KILL'.",
+    "tr": "Kahraman + seri: 'Psylocke HEXA KILL'."
+  },
+  "clip": {
+    "pre": 7,
+    "post": 3
+  },
+  "notes": "Real banners are 'ACE!' and 'N PLAYER KO STREAK!' (checked on real footage). The double / triple / hexa names are a guess and not seen yet; MVP / VICTORY screens are not checked yet.",
+  "tr_hud": "verify",
+  "checked": {
+    "events": [
+      "mr_ace",
+      "mr_ko_streak"
+    ],
+    "on": "2026-11-19, a public 1080p English-client compilation"
+  },
+  "graphics": {
+    "kills": [],
+    "events": {
+      "mr_double": {
+        "type": "banner",
+        "text": "DOUBLE KO",
+        "icon": "skull"
+      },
+      "mr_triple": {
+        "type": "banner",
+        "text": "TRIPLE KO",
+        "icon": "skull"
+      },
+      "mr_quad": {
+        "type": "banner",
+        "text": "QUAD KO",
+        "icon": "flame"
+      },
+      "mr_penta": {
+        "type": "banner",
+        "text": "PENTA KO",
+        "icon": "crown"
+      },
+      "mr_hexa": {
+        "type": "banner",
+        "text": "HEXA KO",
+        "icon": "crown"
+      },
+      "mr_victory": {
+        "type": "score",
+        "text": "VICTORY",
+        "icon": "trophy"
+      },
+      "mr_defeat": {
+        "type": "score",
+        "text": "DEFEAT",
+        "icon": "flag"
+      },
+      "mr_mvp": {
+        "type": "banner",
+        "text": "MVP",
+        "icon": "star"
+      },
+      "mr_ace": {
+        "type": "banner",
+        "text": "ACE",
+        "icon": "crown"
+      },
+      "mr_ko_streak": {
+        "type": "banner",
+        "text": "KO STREAK",
+        "icon": "flame"
+      }
+    }
+  },
+  "hud_areas": {
+    "kill_feed": {
+      "box": [
+        1420,
+        80,
+        480,
+        220
+      ],
+      "label": "Kill feed",
+      "guess": true
+    },
+    "objective": {
+      "box": [
+        680,
+        0,
+        560,
+        120
+      ],
+      "label": "Objective + score",
+      "guess": true
+    },
+    "abilities": {
+      "box": [
+        1380,
+        900,
+        520,
+        170
+      ],
+      "label": "Abilities",
+      "guess": true
+    },
+    "health": {
+      "box": [
+        30,
+        920,
+        460,
+        140
+      ],
+      "label": "Health",
+      "guess": true
+    }
+  }
+}

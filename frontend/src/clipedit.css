@@ -1,0 +1,609 @@
+/* 1.2.82 (phase 11): the clip timeline (components/ClipEditor.tsx) and the clip card's "..." menu.
+   Theme variables only (themes.css), logical properties for RTL. Prefixes: ce- (editor), sh-more (card menu). */
+.ce-wrap {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.ce-lede {
+  margin: 0;
+  max-width: 70ch;
+}
+.ce-top {
+  display: grid;
+  grid-template-columns: minmax(160px, 230px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.ce-phone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--media-bg);
+  box-shadow: 0 0 0 5px var(--surface-2), 0 0 0 6px var(--border);
+}
+.ce-phone canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* the source video feeds the canvas; it stays in the page (decoding) but out of sight */
+.ce-src {
+  position: absolute;
+  inline-size: 2px;
+  block-size: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ce-play {
+  position: absolute;
+  inset-inline-end: 10px;
+  inset-block-end: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: var(--on-media);
+  background: var(--scrim);
+  cursor: pointer;
+}
+.ce-play:hover {
+  background: var(--scrim-strong);
+}
+.ce-play:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.ce-side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.ce-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.ce-nums div {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 10px);
+  padding: 8px 10px;
+  min-width: 0;
+}
+.ce-nums dt {
+  font-size: var(--fs-sm, 0.85rem);
+  color: var(--muted);
+}
+.ce-nums dd {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--strong);
+  overflow-wrap: anywhere;
+}
+.ce-limit {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ce-note {
+  min-height: 1.6em;
+}
+.ce-note-in {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.ce-note-in.is-max {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--text);
+}
+
+/* the timeline */
+.ce-tl {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ce-tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ce-h {
+  font-size: var(--fs-sm, 0.85rem);
+  font-weight: 700;
+  color: var(--muted);
+}
+.ce-tl-zoom {
+  display: inline-flex;
+  gap: 4px;
+}
+.ce-over {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--track);
+  cursor: pointer;
+  overflow: hidden;
+}
+.ce-over-view {
+  position: absolute;
+  inset-block: 0;
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+.ce-over-sel {
+  position: absolute;
+  inset-block: 2px;
+  background: var(--gold);
+  border-radius: 999px;
+  min-width: 3px;
+}
+.ce-track {
+  position: relative;
+  height: 76px;
+  border-radius: var(--r-md, 10px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  touch-action: none;
+  cursor: text;
+  user-select: none;
+}
+.ce-hype {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  width: 100%;
+  height: 46px;
+  pointer-events: none;
+}
+.ce-hype polygon {
+  fill: var(--bar-cand);
+  opacity: 0.45;
+}
+.ce-tick {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--border);
+  pointer-events: none;
+}
+.ce-tick span {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 4px;
+  font-size: max(0.72rem, var(--fs-min, 0px));
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ce-found {
+  position: absolute;
+  inset-block: 20px 6px;
+  border: 1px dashed var(--muted);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.ce-sel {
+  position: absolute;
+  inset-block: 18px 4px;
+  background: var(--gold-soft);
+  border-block: 2px solid var(--gold);
+  cursor: grab;
+}
+.ce-sel:active {
+  cursor: grabbing;
+}
+.ce-sel.at-limit {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.ce-handle {
+  position: absolute;
+  inset-block: 12px 0;
+  width: 18px;
+  margin-inline-start: -9px;
+  cursor: ew-resize;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.ce-handle::before {
+  content: "";
+  width: 8px;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.ce-handle:focus-visible {
+  outline: none;
+}
+.ce-handle:focus-visible::before {
+  box-shadow: var(--focus);
+}
+.ce-now {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--text);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 720px) {
+  .ce-top {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .ce-phone {
+    max-width: 220px;
+  }
+  .ce-side {
+    width: 100%;
+  }
+}
+
+/* the clip card's "..." menu (Lengthen / shorten, Upload manually) */
+.sh-more {
+  position: relative;
+}
+.sh-more-pop {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + 6px);
+  z-index: 5;
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 10px);
+  box-shadow: var(--shadow-pop);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+}
+.sh-more-pop button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  text-align: start;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.sh-more-pop button:hover,
+.sh-more-pop button:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+
+/* 1.2.82: uploads that stopped (Library > Upload history): reason + one fix */
+.stuck-card {
+  display: grid;
+  gap: 10px;
+  margin-block-end: 18px;
+  border-color: var(--warn);
+}
+.stuck-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 1.1rem;
+}
+.stuck-lede {
+  margin: 0;
+}
+.stuck-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.stuck-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--r-md, 10px);
+  background: var(--surface-2);
+}
+.stuck-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.stuck-text b {
+  overflow-wrap: anywhere;
+}
+.stuck-why {
+  overflow-wrap: anywhere;
+}
+
+/* 1.2.85: the manual clip flow (typed times, "Start here / End here", Preview, the other clips, texts step) */
+.ce-time {
+  inline-size: 100%;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  color: var(--strong);
+}
+.ce-nums .is-bad {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.ce-len {
+  font-size: 1.35rem !important;
+}
+.ce-here {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.ce-now-at {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  margin-inline-end: 4px;
+}
+.ce-here kbd,
+.ce-keys kbd {
+  font-family: var(--font-mono, monospace);
+  font-size: max(0.72rem, var(--fs-min, 0px));
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+}
+.ce-keys {
+  margin: 0;
+  font-size: var(--fs-sm, 0.85rem);
+}
+.ce-overlap {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--fs-sm, 0.85rem);
+}
+.ce-other {
+  position: absolute;
+  inset-block: 24px 10px;
+  background: var(--border);
+  opacity: 0.55;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.ce-other.is-manual {
+  background: var(--border-strong);
+}
+.ce-over-other {
+  position: absolute;
+  inset-block: 3px;
+  background: var(--border-strong);
+  opacity: 0.6;
+  border-radius: 999px;
+  min-width: 2px;
+}
+.ce-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: max(0.78rem, var(--fs-min, 0px));
+  margin-inline-start: auto;
+  margin-inline-end: 8px;
+}
+.ce-legend-sw {
+  inline-size: 16px;
+  block-size: 8px;
+  border-radius: 3px;
+  background: var(--border);
+}
+.ce-texts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  margin-inline-end: auto;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.ce-texts label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+.ce-gone {
+  align-items: flex-start;
+}
+.ce-new-btn {
+  border-color: var(--gold);
+}
+.mc-texts {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ce-made {
+  margin: 0;
+}
+.mc-ai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.mc-ai > span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.mc-fields {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.mc-count {
+  font-variant-numeric: tabular-nums;
+}
+.sh-manual {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.sh-title.is-untitled {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* 1.2.102 the Edit sheet (components/ClipEditSheet.tsx): the live preview left, the clip's own choices right */
+.ces {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.ces-media {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ces-media > .lc,
+.ces-nofile {
+  aspect-ratio: 9 / 16;
+  height: auto;
+  max-height: min(58vh, 460px);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-inline: auto;
+}
+.ces-nofile {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.ces-play {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.ces-dur {
+  margin-inline-start: auto;
+}
+.ces-side {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.ces-sec {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ces-h {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-weight: 600;
+}
+.ces-name {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ces-score-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.ces-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--r-xs);
+  background: var(--gold);
+  color: var(--on-sign);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  border: 0;
+}
+.ces-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .ces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ces-media > .lc,
+  .ces-nofile {
+    max-height: 46vh;
+  }
+}
+.ces .toggle-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ces .toggle-line > span:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* 1.2.109 the question at the end (components/QuestionEdit.tsx) */
+.cq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.cq-row .input {
+  flex: 1 1 220px;
+  min-width: 0;
+}

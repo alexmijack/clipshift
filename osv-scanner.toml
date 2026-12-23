@@ -1,0 +1,13 @@
+# Known advisories we accept for a short, fixed time. Read by:
+#   - OSV-Scanner (CI job "OSV-Scanner" passes --config osv-scanner.toml; ignoreUntil = the
+#     ignore stops by itself on that day and the finding comes back)
+#   - pip-audit (scripts/audit_ignores.py pip-audit-args turns the entries that have not run out
+#     into --ignore-vuln, so both tools ignore exactly the same list for the same time)
+#   - scripts/audit_ignores.py check (CI: warns as soon as a fixed release is out)
+# Every entry needs a reason and an ignoreUntil of at most 30 days. When the fix is out:
+# raise the floor in the requirements, then delete the entry.
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"  # CVE-2026-137940, Pillow ImageMath INT32_MIN / -1 crash
+ignoreUntil = 2027-01-21T00:00:00Z
+reason = "SharkyClips Pillow ImageMath kullanmıyor; düzeltilmiş Pillow çıkınca kaldır. (SharkyClips does not use Pillow's ImageMath; remove once a fixed Pillow is released. test_no_imagemath.py keeps it that way.)"

@@ -1,0 +1,366 @@
+/* 1.2.109 the long video: its card on the project page (lv-) and its sheet (lvs-). Theme tokens only. */
+.lv-card {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.lv-card.is-on {
+  border-color: var(--gold-line);
+}
+.lv-poster {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--media-bg);
+  cursor: pointer;
+}
+.lv-poster:disabled {
+  cursor: default;
+}
+.lv-poster:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.lv-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lv-poster-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--on-media);
+  background: var(--scrim);
+}
+.lv-poster:hover .lv-poster-play {
+  background: var(--scrim-strong);
+}
+.lv-main {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.lv-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.lv-h {
+  margin: 0;
+  color: var(--strong);
+  font-size: var(--fs-lg);
+}
+.lv-from {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.lv-from b {
+  color: var(--gold-text);
+}
+.lv-name {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lv-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.lv-say {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lv-status.is-bad {
+  color: var(--danger);
+}
+.lv-side {
+  display: grid;
+  gap: 10px;
+  justify-items: stretch;
+}
+/* 1.2.113: "Share to YouTube" asks in one line, under the card */
+.lv-ask {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.lv-ask p {
+  flex: 1 1 260px;
+  margin: 0;
+  color: var(--strong);
+}
+.lv-tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lv-tick input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--gold);
+}
+
+/* the strip: what stays is full height, what was cut is a low line in the colour of its reason */
+.lv-strip {
+  position: relative;
+  height: 18px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.lv-strip > span {
+  position: absolute;
+  inset-block: 0;
+}
+.lv-strip > .lv-cut {
+  inset-block: auto 0;
+  height: 7px;
+}
+.lv-strip.is-live {
+  height: 40px;
+  cursor: pointer;
+}
+.lv-strip.is-live > .lv-cut {
+  height: 16px;
+}
+.lv-kept {
+  background: var(--gold);
+}
+.lv-quiet {
+  background: var(--accent-12);
+}
+.lv-death {
+  background: var(--accent-4);
+}
+.lv-outside {
+  background: var(--accent-10);
+}
+.lv-weak {
+  background: var(--accent-6);
+}
+.lv-yours {
+  background: var(--strong);
+}
+.lv-strip > .lv-range {
+  background: color-mix(in srgb, var(--danger) 55%, transparent);
+}
+.lv-strip > .lv-head {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--strong);
+  box-shadow: 0 0 0 1px var(--bg);
+}
+.lv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.lv-dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.lvs {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.lvs-media video,
+.lvs-wait img {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  background: var(--media-bg);
+}
+.lvs-wait {
+  display: grid;
+  gap: 8px;
+}
+.lvs-sec {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.lvs-h {
+  margin: 0;
+  color: var(--strong);
+  font-size: var(--fs-md);
+}
+.lvs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+.lvs-gap {
+  flex: 1;
+}
+.lvs-list > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lvs-list ul,
+.lvs-chapters {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lvs-list ul {
+  max-height: 260px;
+  overflow: auto;
+}
+.lvs-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.lvs-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.lvs-chapters .lvs-row {
+  width: 100%;
+}
+.lvs-chapters li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lvs-chapters li:has(.input) .lvs-row {
+  flex: none;
+  width: auto;
+}
+.lvs-chapters .input {
+  flex: 1;
+  min-width: 0;
+}
+.lvs-sec > p.ez-hint {
+  margin: 4px 0 0;
+}
+.lvs-rewrite {
+  justify-self: start;
+  margin-top: 10px;
+}
+.lvs-row:hover:not(:disabled),
+.lvs-row[aria-pressed="true"] {
+  background: var(--surface-2);
+}
+.lvs-row > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lvs-when {
+  max-width: 260px;
+}
+.lvs-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.lvs-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+.lvs-cover > div {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  min-width: 0;
+}
+.lvs-cover .field {
+  width: 100%;
+}
+
+@media (max-width: 820px) {
+  .lv-card {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .lv-side {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+@media (max-width: 520px) {
+  .lv-card,
+  .lvs-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* a switch with its one-line explanation under the name */
+.lv-switch {
+  justify-content: space-between;
+  gap: 16px;
+}
+.lv-switch > span:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}

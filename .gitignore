@@ -1,0 +1,74 @@
+# SharkyClips working data (videos, audio, transcripts)
+workspace/*
+!workspace/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Partial downloads
+*.part
+*.ytdl
+
+# Models and personal config (never commit)
+models/
+*.gguf
+*.safetensors
+*.pt
+*.ckpt
+*.onnx
+.sharkyclips/
+config.local.json
+.env
+.env.*
+
+# Installer state, release build output, capture temp files
+.install-state.json
+installer/dist/
+installer/build/
+docs/.video/
+.coverage
+
+# 1.2.52: Google OAuth clients and other secrets live only in ~/.sharkyclips, never in the repo
+.clipshift-license-private.json
+license_private_key.json
+
+# Merchant relay runtime: issuance log (buyer emails + keys) is secret, never commit
+merchant/merchant_data.json
+merchant/merchant_data.json.tmp
+backend/sharkyclips/integrity.json
+backend/sharkyclips/google_client.json
+google_client.json
+client_secret*.json
+*.enc
+api_token
+
+# 1.2.75 shared-pool Worker: local config, service-account keys (secrets live only in Cloudflare)
+workers/shared-pool/wrangler.toml
+workers/shared-pool/.wrangler/
+workers/**/*key*.json
+backend/sharkyclips/official_apps.json
+official_apps.json
+backend/sharkyclips/builtin_google_client.json
+builtin_google_client.json
+
+# 1.2.109 recordings of the real consent pages show the owner's email address: local only, never in the repo
+docs/platform-approval/videos/real/
+docs/platform-approval/videos/*-real*.mp4
+docs/platform-approval/videos/*-final.mp4
+# 1.2.117: the two small photo models that ship with the app (4 MB, MIT / Apache-2.0)
+!backend/sharkyclips/assets/vision/*.onnx

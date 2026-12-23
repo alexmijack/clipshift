@@ -1,0 +1,241 @@
+{
+ "common": {
+  "stars": "GitHub 星标",
+  "downloads": "次下载",
+  "sha_link": "SHA-256 校验值",
+  "months": [
+   "1月",
+   "2月",
+   "3月",
+   "4月",
+   "5月",
+   "6月",
+   "7月",
+   "8月",
+   "9月",
+   "10月",
+   "11月",
+   "12月"
+  ],
+  "date": "{y}年{m}{d}日",
+  "dur_min": "约 {m} 分钟",
+  "dur_h": "约 {h} 小时 {m} 分钟",
+  "dur_h0": "约 {h} 小时"
+ },
+ "home": {
+  "desc": "ClipShift 是一款面向主播的免费应用。它能找出你在 Twitch、YouTube 或 Kick 直播中的精彩时刻，并做成可直接发布的竖屏短视频，全部在你自己的电脑上完成。无水印，无限制。",
+  "kick": "支持 Kick",
+  "kick_more": "也支持 Twitch、YouTube 和任何视频文件",
+  "promise_label": "你能得到",
+  "promise": [
+   "100% 免费",
+   "无水印",
+   "无限制",
+   "在你的电脑上运行"
+  ],
+  "demo_alt": "视频：ClipShift 把直播录像做成完成的竖屏短视频并分享",
+  "demo_cap": "从直播到短视频：左边是直播，右边是做好的短视频。静音，带字幕。",
+  "captions": [
+   "拖入一段直播录像，或粘贴 Twitch、YouTube 或 Kick 链接。",
+   "ClipShift 自动找出精彩时刻并做成短视频。",
+   "左边是直播，右边是做好的短视频：9:16 画面，带字幕。",
+   "短视频跟着说话开始和结束，不会把一句话切成两半。",
+   "每个短视频都有标题和评分，最好的排在最上面。",
+   "一个分享按钮，发布到 YouTube Shorts、TikTok 和 Instagram Reels。"
+  ],
+  "card_palette": {
+   "h": "主题和颜色",
+   "p": "应用有四种颜色主题（经典、海洋、Shark Sign、高对比度），深色或浅色，还能设置你自己的强调色。"
+  },
+  "card_puzzle_p": "一个适用于 Edge、Chrome、Opera 和 Brave 的小浏览器扩展，会帮你填好 TikTok 上传页面。由你检查并亲自点击发布。",
+  "yt_short": "连接 YouTube 是可选的。连接后，ClipShift 只使用官方 YouTube API 服务来上传和管理你选择的短视频，并向你显示它们的数据。你的 YouTube 数据保存在你的电脑上。",
+  "yt_show": "查看权限以及你的 YouTube 数据如何被使用"
+ },
+ "results": {
+  "h": "真实效果",
+  "lead": "每一组显示长直播中的一个时刻，以及 ClipShift 自动用它做成的短视频中的同一时刻：已剪辑、转为 9:16、带字幕和标题。",
+  "before": "直播",
+  "after": "成品短视频",
+  "before_alt": "16:9 直播录像在 {time} 的画面",
+  "after_alt": "同一时刻在 9:16 成品短视频中的画面：{title}",
+  "note": "用我们的演示直播制作（手绘游戏画面、电脑合成语音和生成的聊天），没有出现任何真人、真实游戏或频道。没有任何手动剪辑。",
+  "items": [
+   {
+    "time": "4:39",
+    "title": "One grenade, triple kill! What did I see? 🤯",
+    "why": "入选原因：大声反应、聊天爆发（消息多 14 倍）以及 \"what the hell\"。评分 93。"
+   },
+   {
+    "time": "1:11",
+    "title": "One versus three? I pulled off a CLUTCH! 😱",
+    "why": "1 打 3 翻盘：声音很大，聊天快了 12 倍，还有 \"no way\" 和 \"clutch\"。评分 78。"
+   },
+   {
+    "time": "5:28",
+    "title": "Did that last throw really just win the game?",
+    "why": "获胜时刻：短暂安静后是欢呼和 \"let's go\"。评分 85。"
+   },
+   {
+    "time": "0:21",
+    "title": "Did you really see that double elimination happen?",
+    "why": "双杀：\"oh my god\"、大声反应，聊天快了 11 倍。评分 82。"
+   },
+   {
+    "time": "2:53",
+    "title": "Zero armor, reckless run, barely alive! 😱",
+    "why": "被 Boss 追着慌张逃跑。脏话已消音，并在字幕中隐藏。评分 64。"
+   },
+   {
+    "time": "3:51",
+    "title": "Practiced all week, then finally landed it",
+    "why": "练了一整周的跳跃：聊天里刷 \"yes!\" 和 \"LETS GOOO\"。评分 75。"
+   }
+  ]
+ },
+ "compare": {
+  "h": "ClipShift 对比",
+  "lead": "信息来自各产品的官方网站，核对日期：{date}。价格为美元，不含税。方案会变化，做决定前请查看它们的页面。",
+  "corner": "项目",
+  "rows": [
+   [
+    "价格",
+    "免费（开源，MIT 许可证）",
+    "免费试用；Premium 每月 24.99 美元起，或每年 179.99 美元",
+    "有免费方案；付费方案每月 15 美元起",
+    "有免费方案；付费方案每月 15 美元或每年 150 美元起"
+   ],
+   [
+    "水印",
+    "从不",
+    "免费导出带水印",
+    "免费方案带水印",
+    "仅当免费短视频使用付费功能时"
+   ],
+   [
+    "短视频数量限制",
+    "无",
+    "免费：预览一场近期直播的短视频；Premium：无限 AI 剪辑",
+    "免费：每月 60 分钟处理时长，文件保存 3 天",
+    "无分钟限制；整场直播的 AI 剪辑从 Creator 方案起（每月 27 美元）；免费导出为 720p"
+   ],
+   [
+    "视频在哪里处理",
+    "在你的电脑上：不上传任何内容",
+    "在线：AI 剪辑在云端运行",
+    "在线：上传文件或粘贴链接",
+    "在线：上传文件或粘贴链接"
+   ],
+   [
+    "你需要什么",
+    "一台 8 GB 内存的 Windows 10 或 11 电脑（macOS：测试较少）",
+    "浏览器和账号",
+    "浏览器和账号",
+    "浏览器和账号"
+   ],
+   [
+    "按游戏识别",
+    "读取《Delta Force》和《英雄联盟》的游戏画面；其他游戏通过语音、声音和聊天识别",
+    "支持 3000 多款游戏，按游戏类别调校",
+    "未说明",
+    "未说明"
+   ],
+   [
+    "Kick",
+    "Kick 视频及其聊天记录",
+    "可导入 Kick 直播",
+    "支持 Kick 链接",
+    "免费方案可导入 Kick 片段；整场 Kick 直播需 Creator 方案起"
+   ],
+   [
+    "脏话消音",
+    "11 种语言自动处理，并重新检查每个短视频",
+    "未说明",
+    "Pro 方案起（每月 29 美元）",
+    "自动屏蔽词语（未明确说明所属方案）"
+   ],
+   [
+    "语言",
+    "11 种（应用、语音识别和字幕）",
+    "字幕语言未说明；语音指令为英语",
+    "字幕支持 25 种以上",
+    "字幕支持 90 种以上"
+   ]
+  ],
+  "note": "“未说明”表示我们在其官方页面上没有找到。有错误或过时的信息？请通过联系页面告诉我们，我们会更正。",
+  "sources": "来源（{n} 个官方页面）"
+ },
+ "download": {
+  "desc": "免费下载适用于 Windows 10 和 11 的 ClipShift 安装程序，或适用于 macOS 的 install.sh。详细的系统要求、处理时间、SHA-256 校验值，以及 SmartScreen 提示的帮助。",
+  "sha_label": "{file} 的 SHA-256",
+  "sha_how_win": "要检查下载的文件，请在 PowerShell 中运行 {cmd}：Hash 必须与这个数字完全相同。同样的数字也在该版本的 <a href='{sha_url}'>.sha256 文件</a>中。",
+  "sha_how_mac": "要检查它，请在终端中运行 {cmd}：结果必须与这个数字完全相同。它也在该版本的 <a href='{sha_url}'>.sha256 文件</a>中。",
+  "req_p": "ClipShift 每次启动都会检查你的硬件，并选择能用的最快设置。普通电脑也能运行：有显卡会更快，但不是必须的。",
+  "req_rows": [
+   [
+    "系统",
+    "Windows 10（1809 或更新）或 Windows 11，64 位",
+    "Windows 11"
+   ],
+   [
+    "处理器",
+    "64 位，2 核 / 4 线程（例如第 11 代 Intel Core i3）",
+    "6 核 / 12 线程或更多（例如 2020 年或更新的 Intel Core i5 或 AMD Ryzen 5）"
+   ],
+   [
+    "内存",
+    "8 GB 内存（4 GB 可在轻量模式下缓慢运行）",
+    "16 GB 内存"
+   ],
+   [
+    "显卡",
+    "不需要：轻量模式在处理器上运行",
+    "6 GB 或以上显存的 NVIDIA GeForce RTX。AMD Radeon 和 Intel Arc：AI 可以使用它们，语音识别仍在处理器上运行"
+   ],
+   [
+    "磁盘",
+    "应用约 3 GB，AI 模型 2 到 10 GB，另需空间存放视频（1 小时 1080p 录像约 4 到 8 GB）",
+    "可用空间 50 GB 以上的 SSD"
+   ],
+   [
+    "网络",
+    "首次启动、下载和分享时需要",
+    "之后可离线使用"
+   ]
+  ],
+  "time_h": "需要多长时间？",
+  "time_p": "于 {date} 使用真实的 1080p 直播录像（说话和游戏）测得，从导入到 {clips} 个成品短视频：语音识别、找出精彩时刻、AI 标题和渲染。",
+  "time_cols": [
+   "直播",
+   "使用 NVIDIA 显卡",
+   "轻量模式，仅处理器"
+  ],
+  "time_rows": [
+   "1 小时直播",
+   "3 小时直播"
+  ],
+  "time_notes": [
+   "测试电脑：{cpu}，{ram} GB 内存，{gpu}。轻量模式下没有使用显卡（设置 → 性能 → 仅 CPU）。",
+   "处理器越慢，用时越长：在一台没有显卡的 2 核小笔记本上，一段 17 分钟的视频在轻量模式下用了约 16 分钟。",
+   "ClipShift 在后台工作。在静默模式下，你玩游戏时它会暂停，停下后再继续。"
+  ],
+  "smart_note": "想确认一下？把你文件的 SHA-256 与<a href='#checksum'>本页顶部</a>的数字比较。",
+  "smart_cap": "两次点击的示意图。你的屏幕可能看起来略有不同。",
+  "mac_h": "macOS 和 Linux",
+  "mac_p": "在 Mac 上，一条命令即可安装全部内容。macOS 和 Linux 的测试少于 Windows。",
+  "mac_steps": [
+   "用下面的按钮下载 <b>install.sh</b>。",
+   "打开<b>终端</b>并运行 <code>bash ~/Downloads/install.sh</code>。它会显示要安装的内容（Homebrew、Python、FFmpeg 和 AI 组件），如果需要 Homebrew，会询问你的 Mac 密码。",
+   "从“应用程序”中打开 <b>ClipShift</b>。"
+  ],
+  "mac_btn": "下载 macOS 版 install.sh",
+  "linux_p": "Linux 和开发者：手动安装方法见<a href='{gh}#install'>安装指南</a>。"
+ },
+ "features": {
+  "looks": {
+   "h": "主题和颜色",
+   "p": "为应用选择颜色主题：经典、海洋、Shark Sign 或高对比度。",
+   "alt": "显示应用四种颜色主题的设置页面"
+  },
+  "helper_item1": "在 Microsoft Edge、Opera、Opera GX 和 Brave 中自动可用；Google Chrome 需要一步设置"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_note": "1.2.95 (#37): public Kick / Twitch VODs checked every week by vod-check.yml (scripts/vod_check.py). A deleted VOD is replaced by the channel's newest one during the run.",
+ "vods": [
+  {
+   "platform": "kick",
+   "channel": "westcol",
+   "url": "https://kick.com/westcol/videos/01a23937-9268-78ad-8ebb-c9c0fdb2b52c"
+  },
+  {
+   "platform": "kick",
+   "channel": "kendinemuzisyen",
+   "url": "https://kick.com/kendinemuzisyen/videos/01a246d1-bc00-71ae-aa65-1fb4ef3f8e73"
+  },
+  {
+   "platform": "kick",
+   "channel": "jahrein",
+   "url": "https://kick.com/jahrein/videos/01a24bfd-f400-785e-bb4d-63c5f00198eb"
+  },
+  {
+   "platform": "kick",
+   "channel": "eray",
+   "url": "https://kick.com/eray/videos/01a1bc0d-4648-7cad-97f1-abe359676783"
+  },
+  {
+   "platform": "kick",
+   "channel": "wtcn",
+   "url": "https://kick.com/wtcn/videos/01a24c8e-58d8-7cf6-9bec-b7c65bd3ba3d"
+  },
+  {
+   "platform": "kick",
+   "channel": "spreen",
+   "url": "https://kick.com/spreen/videos/01a1b82d-1260-7ac9-acf5-319e92033e35"
+  },
+  {
+   "platform": "twitch",
+   "channel": "jynxzi",
+   "url": "https://www.twitch.tv/videos/2951696083"
+  },
+  {
+   "platform": "twitch",
+   "channel": "videoyun",
+   "url": "https://www.twitch.tv/videos/2947971244"
+  },
+  {
+   "platform": "twitch",
+   "channel": "papaplatte",
+   "url": "https://www.twitch.tv/videos/2947213506"
+  },
+  {
+   "platform": "twitch",
+   "channel": "zackrawrr",
+   "url": "https://www.twitch.tv/videos/2950214464"
+  },
+  {
+   "platform": "twitch",
+   "channel": "ibai",
+   "url": "https://www.twitch.tv/videos/2923514362"
+  },
+  {
+   "platform": "twitch",
+   "channel": "kaicenat",
+   "url": "https://www.twitch.tv/videos/2942754066"
+  }
+ ]
+}

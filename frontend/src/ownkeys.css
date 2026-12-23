@@ -1,0 +1,57 @@
+/* 1.2.119 components/OwnKeys.tsx: the user's own key at Zernio / Upload-Post. Letters >= 16 px, buttons >= 48 px. */
+.ok-card { display: grid; gap: 14px; min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font-size: 17px; line-height: 1.5; }
+.ok-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 22px; line-height: 1.3; color: var(--strong); }
+.ok-card h3 > span { flex: 1 1 240px; min-width: 0; }
+.ok-card p { margin: 0; max-width: 68ch; }
+.ok-card h4 { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: 19px; line-height: 1.35; color: var(--strong); }
+.ok-steps { list-style: none; display: grid; gap: 12px; margin: 14px 0 0; padding: 0; }
+.ok-step { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: start; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.ok-step-text { display: grid; gap: 10px; justify-items: start; min-width: 0; }
+.ok-num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--select); color: var(--bg); font-size: 17px; font-weight: 700; }
+.ok-pic { width: 132px; height: auto; border-radius: var(--r-sm); background: var(--surface-2); color: var(--muted); }
+.ok-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ok-thick { stroke-width: 4; stroke: var(--gold); }
+.ok-fill { fill: currentColor; }
+.ok-main { fill: var(--gold); }
+.ok-tick { fill: none; stroke: var(--bg); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ok-dots { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
+.btn.ok-btn { height: auto; min-height: 50px; padding: 10px 20px; font-size: 17px; white-space: normal; text-align: center; }
+.btn.ok-main-btn { min-height: 56px; font-size: 19px; font-weight: 700; }
+.ok-card > .ok-main-btn { justify-self: start; }
+.ok-how > summary, .ok-more > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; font-weight: 600; color: var(--strong); }
+.ok-how ol { margin: 4px 0 0; padding-inline-start: 26px; display: grid; gap: 8px; }
+.ok-more { border-top: 1px solid var(--border); padding-top: 8px; }
+.ok-more[open] { display: grid; gap: 12px; }
+.ok-form { display: grid; gap: 10px; width: 100%; justify-items: start; }
+.ok-form label { font-weight: 600; }
+.ok-field { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+.ok-field .input { flex: 1 1 220px; min-width: 0; min-height: 50px; font-size: 18px; }
+.ok-why { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--warn); border-radius: var(--r-sm); background: var(--surface); color: var(--strong); }
+.ok-how > summary { text-decoration: underline; text-underline-offset: 4px; }
+.ok-how[open] > summary svg, .ok-more[open] > summary > svg:last-child { transform: rotate(180deg); }
+.ok-why svg { flex: none; margin-top: 3px; }
+.ok-state { display: flex; align-items: center; gap: 10px; color: var(--strong); }
+.ok-connected { display: grid; gap: 12px; }
+.ok-connected ul { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; }
+.ok-connected li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); }
+.ok-connected li > div { display: grid; gap: 4px; flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.ok-pick { display: grid; gap: 6px; }
+.ok-pick .select { min-height: 48px; font-size: 17px; }
+.ok-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.ok-foot { font-size: 16px; }
+.ok-card a:not(.btn), .ok-tiktok a { color: var(--strong); text-decoration: underline; text-underline-offset: 3px; }
+.ok-tiktok { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 16px; line-height: 1.45; color: var(--text); }
+.ok-tiktok svg { flex: none; margin-top: 3px; }
+@media (max-width: 640px) {
+  .ok-card { padding: 14px; }
+  .ok-step { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .ok-step .btn, .ok-form .ok-main-btn { width: 100%; }
+}
+/* where the line and the reason stand on the share screens */
+.share-tiktok { margin: 0 0 12px; }
+.shs-st-why { flex: 1 1 100%; font-size: max(15px, var(--fs-min, 0px)); line-height: 1.45; color: var(--text); }
+.is-calm .shs-st-why { font-size: 18px; }
+.sl-choice { gap: 14px; }
+.sl-choice > .sl-card { width: 100%; }
+.sl-choice > .sl-card > svg { flex: none; color: var(--gold); }
+.sl-choice > .sl-btn { justify-self: end; }

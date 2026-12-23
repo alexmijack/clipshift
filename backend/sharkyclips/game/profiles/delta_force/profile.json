@@ -1,0 +1,142 @@
+{
+  "id": "delta_force",
+  "name": "Delta Force",
+  "status": "verified",
+  "engine": "builtin",
+  "kind": "extraction_shooter",
+  "aliases": [
+    "delta force",
+    "deltaforce"
+  ],
+  "hints": [],
+  "regions": {},
+  "ocr": {},
+  "events": {},
+  "audio_cues": [],
+  "vocabulary": {
+    "en": [
+      "extract",
+      "revive"
+    ],
+    "tr": [
+      "tahliye",
+      "kurtardim",
+      "ohaa",
+      "yesss",
+      "lets go",
+      "kanka",
+      "nasil ya",
+      "yok artik",
+      "allahim",
+      "bitti bitti",
+      "inanmiyorum"
+    ]
+  },
+  "terms": [],
+  "hashtags": {
+    "all": [
+      "#deltaforce",
+      "#deltaforcegame",
+      "#deltaforceclips"
+    ],
+    "tr": [
+      "#deltaforcetr"
+    ]
+  },
+  "title_style": {},
+  "clip": {
+    "pre": 7,
+    "post": 3
+  },
+  "notes": "Built-in scanner (skull / revive / assist icons, score lines). Tested on real footage.",
+  "tr_hud": "checked on a Turkish client",
+  "graphics": {
+    "kills": [
+      "df_kill"
+    ],
+    "events": {
+      "df_multikill": {
+        "type": "banner",
+        "text": "{n}x KILL",
+        "icon": "skull"
+      },
+      "df_revenge": {
+        "type": "banner",
+        "text": "REVENGE",
+        "icon": "flame"
+      },
+      "df_extracted": {
+        "type": "score",
+        "text": "EXTRACTED",
+        "icon": "flag"
+      },
+      "df_extract_failed": {
+        "type": "score",
+        "text": "EXTRACTION FAILED",
+        "icon": "flag"
+      }
+    }
+  },
+  "hud_areas": {
+    "kill_text": {
+      "box": [
+        700,
+        700,
+        520,
+        210
+      ],
+      "label": "Kill icons + score lines (Öldürme +100)",
+      "guess": false
+    },
+    "kill_feed": {
+      "box": [
+        1460,
+        90,
+        440,
+        240
+      ],
+      "label": "Kill feed",
+      "guess": true
+    },
+    "objective": {
+      "box": [
+        640,
+        0,
+        640,
+        90
+      ],
+      "label": "Objectives + compass",
+      "guess": true
+    },
+    "minimap": {
+      "box": [
+        24,
+        24,
+        300,
+        300
+      ],
+      "label": "Minimap",
+      "guess": true
+    },
+    "health": {
+      "box": [
+        30,
+        960,
+        460,
+        100
+      ],
+      "label": "Health + armour",
+      "guess": true
+    },
+    "ammo": {
+      "box": [
+        1500,
+        950,
+        400,
+        110
+      ],
+      "label": "Weapon + ammo",
+      "guess": true
+    }
+  }
+}

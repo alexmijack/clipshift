@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__THEME_HASH__' 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ClipShift Pro — checkout</title>
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
+<script>__THEME__</script>
+<style>
+:root{color-scheme:light;--bg:#f9fafc;--surface:#ffffff;--border:#e1e6ef;--text:#0e1a33;--muted:#55617a;--gold:#d4ae5c;--gold-text:#7a5a1f;--primary:#0e1a33;--primary-text:#ffffff;--chip:#eaf0fb;--chip-text:#1d3461;--ok:#1a724c;--err:#b3261e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1020;--surface:#121a2e;--border:#232e47;--text:#e6e9f2;--muted:#9aa7c0;--gold:#d4ae5c;--gold-text:#e6c87e;--primary:#d4ae5c;--primary-text:#0e1a33;--chip:#1b2440;--chip-text:#cdd8f0;--ok:#4cc38a;--err:#f28b82}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1020;--surface:#121a2e;--border:#232e47;--text:#e6e9f2;--muted:#9aa7c0;--gold:#d4ae5c;--gold-text:#e6c87e;--primary:#d4ae5c;--primary-text:#0e1a33;--chip:#1b2440;--chip-text:#cdd8f0;--ok:#4cc38a;--err:#f28b82}}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;min-height:100vh;display:flex;flex-direction:column}
+main{width:100%;max-width:60rem;margin:0 auto;padding:2rem 1.25rem;flex:1}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:.9rem;margin-bottom:1.5rem}
+.back:hover{color:var(--text)}
+header h1{font-size:1.9rem;margin:0 0 .35rem;letter-spacing:-.01em}
+header .sub{color:var(--muted);margin:0 0 2rem;max-width:34rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:.85rem}
+.card h2{font-size:1.05rem;margin:0;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.price{display:flex;align-items:baseline;gap:.4rem}
+.price span{font-size:2.1rem;font-weight:750;letter-spacing:-.02em}
+.price small{color:var(--muted);font-size:1rem}
+.ways{margin:0;color:var(--muted);font-size:.92rem}
+.card label{font-size:.9rem;color:var(--muted);margin-top:.25rem}
+.card input{font:inherit;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);width:100%}
+.card input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{font:inherit;font-weight:600;padding:.7rem 1.1rem;border-radius:10px;border:1px solid var(--border);background:var(--chip);color:var(--chip-text);cursor:pointer;text-align:center;margin-top:auto}
+.btn:hover{filter:brightness(1.04)}
+.btn.primary{background:var(--primary);color:var(--primary-text);border-color:var(--primary)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.msg{margin:1.25rem 0 0;padding:.75rem 1rem;border-radius:10px;background:var(--chip);color:var(--chip-text);font-size:.95rem}
+.agree{display:flex;gap:.6rem;align-items:flex-start;margin:1.25rem 0 0;font-size:.92rem;color:var(--muted);max-width:46rem;cursor:pointer}
+.agree input{margin:.25rem 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--gold)}
+.agree a{color:var(--text)}
+.note{margin:1.5rem 0 0;color:var(--muted);font-size:.9rem;max-width:38rem}
+footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+.lang{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:1px solid var(--border);border-radius:8px;padding:.3rem .7rem;cursor:pointer}
+.lang:hover{color:var(--text)}
+.gold{color:var(--gold-text)}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" id="back" href="../" data-i18n="back">&larr; Back to site</a>
+  <header>
+    <h1 data-i18n="title">ClipShift Pro</h1>
+    <p class="sub" data-i18n="sub">One subscription — unlimited clips, 4K, GPU rendering.</p>
+  </header>
+  <div class="cards">
+    <section class="card" aria-labelledby="rf-h">
+      <h2 id="rf-h" data-i18n="rf_head">For Russia</h2>
+      <div class="price"><span data-i18n="rf_price">499 ₽</span><small data-i18n="rf_per">/ month</small></div>
+      <p class="ways" data-i18n="rf_ways">SBP · card · QR · SberPay</p>
+      <label for="email" data-i18n="email_label">Email for your license key</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" data-i18n-ph="email_ph" placeholder="you@example.com">
+      <button id="pay-rf" type="button" class="btn primary" data-i18n="pay">Pay</button>
+    </section>
+    <section class="card" aria-labelledby="world-h">
+      <h2 id="world-h" data-i18n="world_head">Rest of the world</h2>
+      <div class="price"><span data-i18n="world_price">$11</span><small data-i18n="world_per">/ month</small></div>
+      <p class="ways" data-i18n="world_ways">Worldwide cards · Paddle</p>
+      <button id="buy-world" type="button" class="btn" data-i18n="buy">Buy with Paddle</button>
+    </section>
+  </div>
+  <label class="agree"><input id="agree" type="checkbox" required>
+    <span><span data-i18n="agree_pre">I accept the</span> <a id="lk-offer" href="../offer.html" data-i18n="offer">offer</a>, <a id="lk-privacy" href="../privacy.html" data-i18n="privacy">privacy policy</a> <span data-i18n="agree_and">and</span> <a id="lk-terms" href="../terms.html" data-i18n="terms">terms</a></span>
+  </label>
+  <p id="msg" class="msg" role="status" aria-live="polite" hidden></p>
+  <p class="note" data-i18n="note">The key arrives by email right after payment. Activate: ClipShift → Settings → License.</p>
+</main>
+<footer>
+  <button id="lang-toggle" type="button" class="lang">English</button>
+  <span data-i18n="foot">ClipShift is a free clipper with a paid Pro. Payments: Robokassa (RU) / Paddle (world).</span>
+  <span data-i18n="seller">Seller: Yakovlev Aleksey Mikhailovich, self-employed (NPD), INN 781102320354, alexmijack@gmail.com</span>
+</footer>
+<script>__SCRIPT__</script>
+</body>
+</html>

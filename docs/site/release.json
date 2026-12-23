@@ -1,0 +1,17 @@
+{
+ "version": "1.2.124",
+ "files": {
+  "setup": {
+   "name": "ClipShift-Setup-1.2.124.exe",
+   "url": "https://github.com/utkualsir/sharkyclips/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe",
+   "sha256": null,
+   "bytes": null
+  },
+  "install_sh": {
+   "name": "install.sh",
+   "url": "https://github.com/utkualsir/sharkyclips/releases/download/v1.2.124/install.sh",
+   "sha256": null,
+   "bytes": null
+  }
+ }
+}

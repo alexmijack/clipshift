@@ -1,0 +1,233 @@
+{
+  "id": "pubg",
+  "name": "PUBG: Battlegrounds",
+  "status": "beta",
+  "engine": "banners",
+  "kind": "battle_royale",
+  "aliases": [
+    "pubg",
+    "battlegrounds",
+    "pubg battlegrounds"
+  ],
+  "hints": [
+    "erangel",
+    "miramar",
+    "sanhok",
+    "vikendi",
+    "taego",
+    "chicken dinner",
+    "airdrop",
+    "blue zone",
+    "mavi alan",
+    "tava",
+    "kar98",
+    "awm",
+    "m416"
+  ],
+  "regions": {
+    "kills": {
+      "box": [
+        560,
+        680,
+        800,
+        140
+      ],
+      "label": "Kill message"
+    },
+    "banner": {
+      "box": [
+        40,
+        60,
+        1200,
+        240
+      ],
+      "label": "Result banner"
+    }
+  },
+  "ocr": {
+    "kills": {
+      "pubg_kill": [
+        "you killed",
+        "oldurdun"
+      ],
+      "pubg_knock": [
+        "you knocked out",
+        "bayilttin",
+        "yere serdin"
+      ]
+    },
+    "banner": {
+      "pubg_win": [
+        "winner winner chicken dinner",
+        "chicken dinner",
+        "kazanan kazanan"
+      ],
+      "pubg_lose": [
+        "better luck next time",
+        "bir dahaki sefere"
+      ]
+    }
+  },
+  "events": {
+    "pubg_kill": {
+      "strength": 0.35,
+      "label": "Kill",
+      "dedupe": 6,
+      "pre": 7,
+      "post": 3
+    },
+    "pubg_knock": {
+      "strength": 0.2,
+      "label": "Knock",
+      "dedupe": 8,
+      "pre": 7,
+      "post": 3
+    },
+    "pubg_win": {
+      "strength": 1.0,
+      "label": "Chicken dinner",
+      "dedupe": 300,
+      "pre": 12,
+      "post": 3
+    },
+    "pubg_lose": {
+      "strength": 0.15,
+      "label": "Game over",
+      "dedupe": 300,
+      "pre": 7,
+      "post": 3
+    }
+  },
+  "audio_cues": [
+    "sniper crack",
+    "vehicle"
+  ],
+  "vocabulary": {
+    "en": [
+      "chicken dinner",
+      "frying pan"
+    ],
+    "tr": [
+      "tavuk yedik",
+      "ohaa",
+      "yesss",
+      "lets go",
+      "kanka",
+      "nasil ya",
+      "yok artik",
+      "allahim",
+      "bitti bitti",
+      "inanmiyorum"
+    ]
+  },
+  "terms": [
+    "Erangel",
+    "Miramar",
+    "Sanhok",
+    "Vikendi",
+    "Taego",
+    "Chicken Dinner",
+    "AWM",
+    "Kar98k",
+    "M416"
+  ],
+  "hashtags": {
+    "all": [
+      "#pubg",
+      "#pubgclips",
+      "#chickendinner",
+      "#battlegrounds"
+    ],
+    "tr": [
+      "#pubgtr",
+      "#pubgtürkiye"
+    ],
+    "es": [
+      "#pubgespañol"
+    ],
+    "pt": [
+      "#pubgbr"
+    ]
+  },
+  "title_style": {
+    "en": "Use the classic: 'CHICKEN DINNER with a frying pan kill'.",
+    "tr": "Klasik: 'Tava ile kill, CHICKEN DINNER'."
+  },
+  "clip": {
+    "pre": 7,
+    "post": 3
+  },
+  "notes": "'YOU KILLED <name> with <weapon>' and 'YOU KNOCKED OUT' were read on real footage. The chicken dinner screen is not checked yet.",
+  "tr_hud": "verify",
+  "checked": {
+    "events": [
+      "pubg_kill",
+      "pubg_knock"
+    ],
+    "on": "2026-11-19, public 1080p English-client videos"
+  },
+  "graphics": {
+    "kills": [
+      "pubg_kill"
+    ],
+    "events": {
+      "pubg_win": {
+        "type": "score",
+        "text": "WINNER WINNER",
+        "icon": "trophy"
+      }
+    }
+  },
+  "hud_areas": {
+    "minimap": {
+      "box": [
+        1620,
+        780,
+        290,
+        290
+      ],
+      "label": "Minimap",
+      "guess": true
+    },
+    "score": {
+      "box": [
+        1700,
+        20,
+        200,
+        80
+      ],
+      "label": "Players alive + kills",
+      "guess": true
+    },
+    "kill_text": {
+      "box": [
+        560,
+        680,
+        800,
+        140
+      ],
+      "label": "Kill text",
+      "guess": true
+    },
+    "kill_feed": {
+      "box": [
+        1400,
+        100,
+        500,
+        200
+      ],
+      "label": "Kill feed",
+      "guess": true
+    },
+    "health": {
+      "box": [
+        700,
+        1000,
+        520,
+        70
+      ],
+      "label": "Health bar",
+      "guess": true
+    }
+  }
+}

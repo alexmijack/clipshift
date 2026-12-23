@@ -1,0 +1,296 @@
+{
+  "id": "overwatch",
+  "name": "Overwatch",
+  "status": "beta",
+  "engine": "banners",
+  "kind": "hero_shooter",
+  "aliases": [
+    "overwatch",
+    "overwatch 2"
+  ],
+  "hints": [
+    "payload",
+    "tank",
+    "support",
+    "ulti",
+    "genji",
+    "tracer",
+    "mercy",
+    "reinhardt",
+    "kiriko",
+    "potg",
+    "overtime"
+  ],
+  "regions": {
+    "banner": {
+      "box": [
+        460,
+        100,
+        1000,
+        220
+      ],
+      "label": "Top banner"
+    },
+    "elims": {
+      "box": [
+        760,
+        690,
+        400,
+        140
+      ],
+      "label": "Elimination text"
+    },
+    "center": {
+      "box": [
+        460,
+        330,
+        1000,
+        260
+      ],
+      "label": "Result screen"
+    }
+  },
+  "ocr": {
+    "banner": {
+      "ow_team_kill": [
+        "team kill",
+        "takim oldurmesi"
+      ],
+      "ow_potg": [
+        "play of the game",
+        "macin oyunu"
+      ],
+      "ow_overtime": [
+        "overtime",
+        "uzatma"
+      ]
+    },
+    "elims": {
+      "ow_elim": [
+        "eliminated",
+        "etkisiz",
+        "elendi",
+        "-were",
+        "-by"
+      ],
+      "ow_death": [
+        "you were eliminated",
+        "eliminated by",
+        "seni etkisiz"
+      ]
+    },
+    "center": {
+      "ow_victory": [
+        "victory",
+        "zafer"
+      ],
+      "ow_defeat": [
+        "defeat",
+        "yenilgi",
+        "bozgun"
+      ]
+    }
+  },
+  "events": {
+    "ow_team_kill": {
+      "strength": 0.85,
+      "label": "Team kill",
+      "dedupe": 20,
+      "pre": 9,
+      "post": 3
+    },
+    "ow_potg": {
+      "strength": 0.7,
+      "label": "Play of the game",
+      "dedupe": 300,
+      "pre": 7,
+      "post": 3
+    },
+    "ow_overtime": {
+      "strength": 0.3,
+      "label": "Overtime",
+      "dedupe": 60,
+      "pre": 7,
+      "post": 3
+    },
+    "ow_elim": {
+      "strength": 0.25,
+      "label": "Elimination",
+      "dedupe": 3,
+      "pre": 7,
+      "post": 3
+    },
+    "ow_victory": {
+      "strength": 0.6,
+      "label": "Victory",
+      "dedupe": 300,
+      "pre": 7,
+      "post": 3
+    },
+    "ow_defeat": {
+      "strength": 0.3,
+      "label": "Defeat",
+      "dedupe": 300,
+      "pre": 7,
+      "post": 3
+    },
+    "ow_death": {
+      "strength": 0.15,
+      "label": "Eliminated",
+      "dedupe": 10,
+      "pre": 7,
+      "post": 3
+    }
+  },
+  "audio_cues": [
+    "ult voice lines"
+  ],
+  "vocabulary": {
+    "en": [
+      "team kill",
+      "nano",
+      "potg"
+    ],
+    "tr": [
+      "ohaa",
+      "yesss",
+      "lets go",
+      "kanka",
+      "nasil ya",
+      "yok artik",
+      "allahim",
+      "bitti bitti",
+      "inanmiyorum"
+    ]
+  },
+  "terms": [
+    "Genji",
+    "Tracer",
+    "Mercy",
+    "Reinhardt",
+    "Ana",
+    "Kiriko",
+    "D.Va",
+    "Widowmaker",
+    "Lucio",
+    "Zarya"
+  ],
+  "hashtags": {
+    "all": [
+      "#overwatch",
+      "#overwatchclips",
+      "#potg",
+      "#blizzard"
+    ],
+    "tr": [
+      "#overwatchtr"
+    ],
+    "es": [
+      "#overwatchespañol"
+    ],
+    "pt": [
+      "#overwatchbr"
+    ]
+  },
+  "title_style": {
+    "en": "Hero + result: 'Genji TEAM KILL with Dragonblade'.",
+    "tr": "Kahraman + sonuç: 'Genji ile TEAM KILL'."
+  },
+  "clip": {
+    "pre": 7,
+    "post": 3
+  },
+  "notes": "Eliminations and VICTORY were read on real footage ('YOU WERE ELIMINATED BY' is a death, not a kill). Team kill / POTG are not checked yet.",
+  "tr_hud": "verify",
+  "checked": {
+    "events": [
+      "ow_elim",
+      "ow_victory"
+    ],
+    "on": "2026-11-19, public 1080p English-client videos"
+  },
+  "graphics": {
+    "kills": [
+      "ow_elim"
+    ],
+    "events": {
+      "ow_team_kill": {
+        "type": "banner",
+        "text": "TEAM KILL",
+        "icon": "skull"
+      },
+      "ow_potg": {
+        "type": "banner",
+        "text": "PLAY OF THE GAME",
+        "icon": "star"
+      },
+      "ow_overtime": {
+        "type": "banner",
+        "text": "OVERTIME",
+        "icon": "flame"
+      },
+      "ow_victory": {
+        "type": "score",
+        "text": "VICTORY",
+        "icon": "trophy"
+      },
+      "ow_defeat": {
+        "type": "score",
+        "text": "DEFEAT",
+        "icon": "flag"
+      }
+    }
+  },
+  "hud_areas": {
+    "kill_feed": {
+      "box": [
+        1440,
+        60,
+        460,
+        260
+      ],
+      "label": "Kill feed",
+      "guess": true
+    },
+    "objective": {
+      "box": [
+        700,
+        0,
+        520,
+        140
+      ],
+      "label": "Objective",
+      "guess": true
+    },
+    "kill_text": {
+      "box": [
+        760,
+        690,
+        400,
+        140
+      ],
+      "label": "Elimination text",
+      "guess": true
+    },
+    "health": {
+      "box": [
+        30,
+        900,
+        520,
+        160
+      ],
+      "label": "Health",
+      "guess": true
+    },
+    "abilities": {
+      "box": [
+        1360,
+        880,
+        540,
+        190
+      ],
+      "label": "Abilities + ultimate",
+      "guess": true
+    }
+  }
+}

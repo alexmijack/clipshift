@@ -1,0 +1,182 @@
+{
+  "id": "lol",
+  "name": "League of Legends",
+  "status": "verified",
+  "engine": "builtin",
+  "kind": "moba",
+  "aliases": [
+    "league of legends",
+    "lol"
+  ],
+  "hints": [],
+  "regions": {},
+  "ocr": {},
+  "events": {},
+  "audio_cues": [
+    "announcer: double kill ... pentakill",
+    "baron / dragon kill"
+  ],
+  "vocabulary": {
+    "en": [
+      "penta",
+      "outplay",
+      "steal"
+    ],
+    "tr": [
+      "pentaa",
+      "caldim",
+      "ohaa",
+      "yesss",
+      "lets go",
+      "kanka",
+      "nasil ya",
+      "yok artik",
+      "allahim",
+      "bitti bitti",
+      "inanmiyorum"
+    ]
+  },
+  "terms": [],
+  "hashtags": {
+    "all": [
+      "#leagueoflegends",
+      "#lol",
+      "#lolclips",
+      "#pentakill"
+    ],
+    "tr": [
+      "#loltr",
+      "#leagueoflegendstr"
+    ],
+    "es": [
+      "#lolespañol"
+    ],
+    "pt": [
+      "#lolbr"
+    ]
+  },
+  "title_style": {
+    "en": "Champion + feat: 'Yasuo PENTAKILL', 'Baron STEAL with Smite'.",
+    "tr": "Şampiyon + olay: 'Yasuo PENTAKILL', 'Smite ile BARON ÇALMA'."
+  },
+  "clip": {
+    "pre": 7,
+    "post": 3
+  },
+  "notes": "Built-in scanner (scoreboard K/D/A, announcer banners, champion portrait). Tested on real footage.",
+  "tr_hud": "checked on a Turkish client",
+  "graphics": {
+    "kills": [
+      "lol_kill"
+    ],
+    "events": {
+      "lol_doublekill": {
+        "type": "banner",
+        "text": "DOUBLE KILL",
+        "icon": "skull"
+      },
+      "lol_triplekill": {
+        "type": "banner",
+        "text": "TRIPLE KILL",
+        "icon": "skull"
+      },
+      "lol_quadrakill": {
+        "type": "banner",
+        "text": "QUADRA KILL",
+        "icon": "flame"
+      },
+      "lol_pentakill": {
+        "type": "banner",
+        "text": "PENTAKILL",
+        "icon": "crown"
+      },
+      "lol_first_blood": {
+        "type": "banner",
+        "text": "FIRST BLOOD",
+        "icon": "flame"
+      },
+      "lol_shutdown": {
+        "type": "banner",
+        "text": "SHUTDOWN",
+        "icon": "target"
+      },
+      "lol_ace": {
+        "type": "banner",
+        "text": "ACE",
+        "icon": "crown"
+      },
+      "lol_baron_steal": {
+        "type": "banner",
+        "text": "BARON STEAL",
+        "icon": "star"
+      },
+      "lol_dragon_steal": {
+        "type": "banner",
+        "text": "DRAGON STEAL",
+        "icon": "flame"
+      },
+      "lol_victory": {
+        "type": "score",
+        "text": "VICTORY",
+        "icon": "trophy"
+      },
+      "lol_defeat": {
+        "type": "score",
+        "text": "DEFEAT",
+        "icon": "flag"
+      }
+    }
+  },
+  "hud_areas": {
+    "score": {
+      "box": [
+        1520,
+        0,
+        400,
+        32
+      ],
+      "label": "Team score + K/D/A",
+      "guess": false
+    },
+    "kill_text": {
+      "box": [
+        560,
+        60,
+        800,
+        110
+      ],
+      "label": "Announcer banner",
+      "guess": false
+    },
+    "abilities": {
+      "box": [
+        705,
+        985,
+        345,
+        95
+      ],
+      "label": "Ability bar",
+      "guess": false
+    },
+    "minimap": {
+      "box": [
+        1640,
+        800,
+        280,
+        280
+      ],
+      "label": "Minimap",
+      "guess": true
+    },
+    "kill_feed": {
+      "box": [
+        1640,
+        250,
+        280,
+        300
+      ],
+      "label": "Kill feed",
+      "guess": true
+    }
+  }
+}

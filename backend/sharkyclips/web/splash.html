@@ -1,0 +1,285 @@
+<!doctype html>
+<!-- ClipShift start-up splash. The launcher writes a copy to ~/.sharkyclips/splash.html with the
+     app URL, language, theme and animation level filled in and opens it at once. It plays the
+     launch sequence while the server starts, then opens the app with ?splash=done: index.html
+     paints this page's last frame and the app flies the logo into its header.
+     Markup + CSS = frontend/src/components/Launch.tsx and the 1.2.2 block of styles.css (the CSS
+     between splash:begin/end is copied from styles.css by frontend/scripts/sync-splash.mjs, which npm run build runs). -->
+<html lang="en" dir="__DIR__" data-theme="__THEME__" data-motion="__MOTION__">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClipShift</title>
+<style>
+  /* Archivo (OFL) is inlined by welcome.write_splash from frontend/dist/fonts: no network. */
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(__FONT_ARCHIVO__) format("woff2"); }
+  :root { --font-ui: "Archivo", "Segoe UI", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-display: var(--font-ui); }
+  /* the colours of the user's theme, both modes (welcome.splash_theme_css, 1.2.69) */
+__THEME_CSS__
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--l-bg); font-family: var(--font-ui); }
+  .status { position: fixed; bottom: 52px; left: 0; right: 0; text-align: center; font-size: 13px;
+    color: var(--l-muted); opacity: 0; transition: opacity 0.4s; z-index: 101; }
+  .status.show { opacity: 1; }
+/* splash:begin */
+/* ------------------------------------------------------- launch sequence (1.2.88, CS mark 1.2.115)
+   Same CSS in backend/sharkyclips/web/splash.html (copied by sync-splash.mjs). One short story:
+     0.06-0.66 s  the gradient tile springs in (slight turn + overshoot), soft glow behind it
+     0.32-0.78 s  the white C, then S, settle into the tile
+     0.50-1.06 s  a thin ring pulses out once
+     0.60-1.16 s  a light sweeps across the tile
+     0.52-1.24 s  the letters of "ClipShift" close in (the tracking tightens) and settle
+     0.90-1.36 s  a short accent rule, then the slogan
+   Every moving part is its own layer (an HTML element or a whole <svg>) and only transform and
+   opacity animate, so the compositor keeps it at 60 fps while the app loads underneath. Launch.tsx
+   starts it after the app's first burst of work (.launch-wait), ends it when the app is ready
+   (faster when it is ready early), and lets the logo breathe when start-up takes longer
+   (.launch-breathe). Colours: the --mark-* tokens + --l-* backdrop tokens. */
+
+.launch {
+  --l-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --l-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: var(--l-bg); color: var(--l-text); cursor: default; overflow: hidden;
+  font-family: var(--font-ui, "Archivo", "Segoe UI", system-ui, sans-serif);
+}
+.launch-stage { display: grid; justify-items: center; gap: 18px; padding: 24px; text-align: center; max-width: 100vw; }
+.launch-mark-wrap { position: relative; width: 112px; height: 112px; }
+.launch-glow {
+  position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, var(--mark-b), transparent);
+  animation: l-glow-in 0.75s 0.45s ease-out both;
+}
+.launch-ring {
+  position: absolute; inset: -9px; border-radius: 24%; pointer-events: none; opacity: 0;
+  border: 2px solid var(--mark-c);
+  animation: l-ring 0.56s 0.5s var(--l-ease-io) both;
+}
+.launch-mark {
+  position: relative; width: 112px; height: 112px; display: block;
+  transform-origin: center; will-change: transform;
+  animation: l-settle 1.2s var(--l-ease) both;
+}
+.launch-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
+.launch-tile { opacity: 0; transform-origin: 50% 50%; animation: l-pop 0.6s 0.06s var(--l-ease) both; }
+.launch-mark-a { stop-color: var(--mark-a); }
+.launch-mark-b { stop-color: var(--mark-b); }
+.launch-mark-c { stop-color: var(--mark-c); }
+.launch-gloss-a { stop-color: var(--mark-ink); stop-opacity: 0.26; }
+.launch-gloss-b { stop-color: var(--mark-ink); stop-opacity: 0; }
+.launch-letter-c, .launch-letter-s {
+  fill: var(--mark-ink); opacity: 0; transform-box: fill-box; transform-origin: center;
+  animation: l-letter 0.46s 0.32s var(--l-ease) both;
+}
+.launch-letter-s { animation-delay: 0.44s; }
+.launch-sheen-box { position: absolute; inset: 3.1%; border-radius: 23.4%; overflow: hidden; pointer-events: none; }
+.launch-sheen {
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 34%; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--mark-ink), transparent);
+  animation: l-sheen 0.56s 0.6s var(--l-ease-io) both;
+}
+.launch-word { position: relative; line-height: 1; padding: 0 6px; }
+.launch-word-text {
+  display: inline-block; white-space: nowrap; font-family: var(--font-display, "Archivo", "Segoe UI", system-ui, sans-serif);
+  font-weight: 800; font-stretch: 125%; font-size: var(--fs-5xl, 44px); letter-spacing: -0.025em; color: var(--l-text);
+  transform-origin: center; will-change: transform;
+}
+/* each letter starts --dx away from its place (further out at the ends): the word closes in */
+.launch-word-text > span {
+  display: inline-block; opacity: 0;
+  animation: l-track 0.72s 0.52s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+.launch-word-text > :nth-child(1) { --dx: -0.8em; }
+.launch-word-text > :nth-child(2) { --dx: -0.6em; }
+.launch-word-text > :nth-child(3) { --dx: -0.4em; }
+.launch-word-text > :nth-child(4) { --dx: -0.2em; }
+.launch-word-text > :nth-child(5) { --dx: 0.0em; }
+.launch-word-text > :nth-child(6) { --dx: 0.2em; }
+.launch-word-text > :nth-child(7) { --dx: 0.4em; }
+.launch-word-text > :nth-child(8) { --dx: 0.6em; }
+.launch-word-text > :nth-child(9) { --dx: 0.8em; }
+.launch-rule {
+  width: 36px; height: 1px; margin: -6px 0 -4px; background: var(--l-cut); opacity: 0;
+  transform-origin: center;
+  animation: l-rule 0.3s 0.9s var(--l-ease) both;
+}
+.launch-slogan {
+  margin: 0; max-width: min(92vw, 34em); font-size: var(--fs-lg, 16px); line-height: 1.35; color: var(--l-muted);
+  letter-spacing: 0.01em; text-wrap: balance;
+  animation: l-up 0.38s 0.98s var(--l-ease) both;
+}
+.launch-hint {
+  position: fixed; bottom: 24px; inset-inline: 0; padding: 0 16px; text-align: center;
+  font-size: var(--fs-xs, 12px); color: var(--l-muted); opacity: 0;
+  animation: l-hint 0.4s 0.9s ease-out both;
+}
+
+@keyframes l-settle { from { transform: scale(0.965); } to { transform: none; } }
+@keyframes l-pop {
+  0% { opacity: 0; transform: scale(0.72) rotate(-9deg); }
+  62% { opacity: 1; transform: scale(1.045) rotate(1.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes l-letter {
+  from { opacity: 0; transform: translateY(3.2px) scale(0.86); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes l-ring {
+  0% { opacity: 0; transform: scale(0.84); }
+  30% { opacity: 0.55; }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+@keyframes l-sheen {
+  0% { opacity: 0; transform: translateX(-140%) skewX(-18deg); }
+  22% { opacity: 0.55; }
+  78% { opacity: 0.55; }
+  100% { opacity: 0; transform: translateX(360%) skewX(-18deg); }
+}
+@keyframes l-glow-in { from { opacity: 0; } to { opacity: 0.26; } }
+@keyframes l-track {
+  0% { opacity: 0; transform: translateX(var(--dx, 0)); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes l-rule { from { opacity: 0; transform: scaleX(0); } to { opacity: 0.9; transform: none; } }
+@keyframes l-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes l-hint { from { opacity: 0; } to { opacity: 0.6; } }
+@keyframes l-fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* start-up takes longer than the sequence: a slow, calm breath, never a spinner */
+@keyframes l-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.035); } }
+@keyframes l-glow-breathe { 0%, 100% { opacity: 0.26; } 50% { opacity: 0.42; } }
+
+/* waiting for the app's first burst of work to pass (Launch.tsx): dark, nothing moves yet */
+.launch-wait * { animation-play-state: paused !important; }
+/* Last frame right away: skipped, handed over from the launcher, or reduced motion */
+.launch-static *, [data-motion="reduced"] .launch *, [data-motion="off"] .launch * {
+  animation-delay: 0s !important; animation-duration: 0s !important;
+}
+[data-motion="reduced"] .launch-stage { animation: l-fade-in 0.25s ease-out both !important; }
+[data-motion="full"] .launch.launch-breathe .launch-mark-wrap {
+  animation: l-breathe 2.8s ease-in-out infinite !important;
+}
+[data-motion="full"] .launch.launch-breathe .launch-glow {
+  animation: l-glow-breathe 2.8s ease-in-out infinite !important;
+}
+
+/* splash:end */
+</style>
+</head>
+<body>
+  <div class="launch" id="launch" role="status" aria-live="polite" aria-label="ClipShift">
+    <div class="launch-stage">
+      <div class="launch-mark-wrap">
+        <div class="launch-glow" aria-hidden="true"></div>
+        <div class="launch-ring" aria-hidden="true"></div>
+        <div class="launch-mark" aria-hidden="true">
+          <svg class="launch-l launch-tile" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="mark-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="launch-mark-a" /><stop offset="0.5" class="launch-mark-b" /><stop offset="1" class="launch-mark-c" /></linearGradient>
+              <linearGradient id="mark-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="launch-gloss-a" /><stop offset="0.55" class="launch-gloss-b" /></linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#mark-mark)" />
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#mark-gloss)" />
+            <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="var(--mark-ink)" stroke-opacity="0.18" />
+            <path class="launch-letter-c" d="M19.76 44.94Q15.71 44.94 12.89 43.53Q10.06 42.13 8.6 39.25Q7.15 36.37 7.15 31.96Q7.15 25.48 10.41 22.25Q13.67 19.03 19.76 19.03Q23.14 19.03 25.77 20.17Q28.39 21.32 29.87 23.6Q31.34 25.88 31.34 29.27H24.97Q24.97 27.66 24.33 26.52Q23.69 25.37 22.54 24.75Q21.4 24.13 19.76 24.13Q17.71 24.13 16.4 24.97Q15.09 25.8 14.47 27.37Q13.85 28.94 13.85 31.16V32.8Q13.85 35.02 14.47 36.61Q15.09 38.2 16.38 39.02Q17.68 39.84 19.72 39.84Q21.47 39.84 22.69 39.25Q23.91 38.67 24.55 37.52Q25.19 36.37 25.19 34.77H31.34Q31.34 38.16 29.9 40.42Q28.47 42.68 25.86 43.81Q23.25 44.94 19.76 44.94Z" />
+            <path class="launch-letter-s" d="M46.03 44.94Q43.66 44.94 41.58 44.52Q39.51 44.1 37.92 43.15Q36.34 42.2 35.43 40.66Q34.51 39.11 34.51 36.85Q34.51 36.7 34.51 36.52Q34.51 36.34 34.55 36.23H40.86Q40.86 36.34 40.84 36.5Q40.82 36.66 40.82 36.77Q40.82 37.94 41.42 38.65Q42.02 39.36 43.12 39.67Q44.21 39.98 45.67 39.98Q46.47 39.98 47.16 39.91Q47.85 39.84 48.4 39.65Q48.95 39.47 49.37 39.2Q49.78 38.92 49.98 38.54Q50.19 38.16 50.19 37.65Q50.19 36.81 49.55 36.26Q48.91 35.72 47.83 35.35Q46.76 34.99 45.41 34.66Q44.06 34.33 42.6 33.97Q41.15 33.6 39.8 33.06Q38.45 32.51 37.38 31.67Q36.3 30.83 35.66 29.58Q35.02 28.32 35.02 26.53Q35.02 24.57 35.86 23.13Q36.7 21.69 38.18 20.78Q39.65 19.86 41.58 19.45Q43.52 19.03 45.7 19.03Q47.85 19.03 49.73 19.46Q51.61 19.9 53.06 20.83Q54.52 21.76 55.34 23.16Q56.16 24.57 56.2 26.53V26.97H49.93V26.72Q49.93 25.88 49.47 25.24Q49.02 24.6 48.11 24.22Q47.2 23.84 45.85 23.84Q44.5 23.84 43.57 24.09Q42.64 24.35 42.15 24.82Q41.66 25.29 41.66 25.95Q41.66 26.75 42.3 27.26Q42.93 27.77 44.03 28.14Q45.12 28.5 46.47 28.81Q47.82 29.12 49.26 29.47Q50.7 29.81 52.04 30.34Q53.39 30.87 54.49 31.69Q55.58 32.51 56.22 33.71Q56.85 34.92 56.85 36.63Q56.85 39.62 55.45 41.44Q54.05 43.26 51.59 44.1Q49.13 44.94 46.03 44.94Z" />
+          </svg>
+          <div class="launch-l launch-sheen-box"><div class="launch-sheen"></div></div>
+        </div>
+      </div>
+      
+      <div class="launch-word" dir="ltr"><span class="launch-word-text" role="img" aria-label="ClipShift"><span aria-hidden="true">C</span><span aria-hidden="true">l</span><span aria-hidden="true">i</span><span aria-hidden="true">p</span><span aria-hidden="true">S</span><span aria-hidden="true">h</span><span aria-hidden="true">i</span><span aria-hidden="true">f</span><span aria-hidden="true">t</span></span></div>
+      <div class="launch-rule" aria-hidden="true"></div>
+      <p class="launch-slogan" id="slogan"></p>
+    </div>
+    <span class="launch-hint" id="hint"></span>
+  </div>
+  <div class="status" id="status"></div>
+  <script>
+    (function () {
+      var APP = __APP_URL__;
+      var LANG = __LANG__;
+      var MOTION = document.documentElement.getAttribute("data-motion");
+      if (MOTION === "full" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        MOTION = "off";
+        document.documentElement.setAttribute("data-motion", MOTION);
+      }
+      var LOG = "~/.sharkyclips/logs/sharkyclips.log";
+      var T = {
+        tr: ["Uzun videolardan paylaşmaya hazır klipler.", "Başlatılıyor…", "ClipShift başlamadı. Günlük: " + LOG, "Geçmek için tıklayın veya bir tuşa basın"],
+        en: ["Ready-to-post clips from long videos.", "Starting…", "ClipShift didn't start. Log: " + LOG, "Click or press any key to skip"],
+        de: ["Fertige Clips zum Posten aus langen Videos.", "Wird gestartet…", "ClipShift ist nicht gestartet. Protokoll: " + LOG, "Klicken oder eine beliebige Taste drücken zum Überspringen"],
+        hu: ["Posztra kész klipek hosszú videókból.", "Indítás…", "A ClipShift nem indult el. Napló: " + LOG, "Kattints vagy nyomj meg egy gombot a kihagyáshoz"],
+        pl: ["Gotowe do publikacji klipy z długich filmów.", "Uruchamianie…", "ClipShift się nie uruchomił. Dziennik: " + LOG, "Kliknij lub naciśnij dowolny klawisz, aby pominąć"],
+        ru: ["Готовые клипы из длинных видео.", "Запуск…", "ClipShift не запустился. Журнал: " + LOG, "Нажмите любую клавишу или кликните, чтобы пропустить"],
+        ar: ["مقاطع جاهزة للنشر من الفيديوهات الطويلة.", "جارٍ التشغيل…", "لم يبدأ ClipShift. السجل: " + LOG, "انقر أو اضغط أي مفتاح للتخطي"],
+        zh: ["把长视频变成可直接发布的精彩片段。", "正在启动…", "ClipShift 未能启动。日志：" + LOG, "点击或按任意键跳过"],
+        es: ["Clips listos para publicar de videos largos.", "Iniciando…", "ClipShift no se inició. Registro: " + LOG, "Haz clic o pulsa cualquier tecla para saltar"],
+        pt: ["Clipes prontos para postar de vídeos longos.", "Iniciando…", "O ClipShift não iniciou. Registro: " + LOG, "Clique ou pressione qualquer tecla para pular"],
+        fr: ["Des clips prêts à publier depuis de longues vidéos.", "Démarrage…", "ClipShift n'a pas démarré. Journal : " + LOG, "Clique ou appuie sur une touche pour passer"],
+        ja: ["長い動画から、すぐ投稿できるクリップを。", "起動中…", "ClipShift を起動できませんでした。ログ: " + LOG, "クリックまたは任意のキーでスキップ"]
+      };
+      var t = T[LANG] || T.en;
+      document.documentElement.lang = LANG;
+      document.getElementById("slogan").textContent = t[0];
+      document.getElementById("hint").textContent = t[3];
+      var launch = document.getElementById("launch");
+      if (MOTION !== "full") launch.className += " launch-static";
+      var status = document.getElementById("status");
+      // 1.2.88: the sequence (1.4 s) plays while the server starts. It never adds waiting time:
+      // once the server answers it runs 1.5x faster to its end; when the server needs longer,
+      // the logo breathes (.launch-breathe) until it answers. Same rules as Launch.tsx.
+      var SEQ = MOTION === "full" ? 1400 : MOTION === "reduced" ? 250 : 0, HURRY = 1.5;
+      var rate = 1, v0 = 0, t0 = Date.now(), ended = false, ready = false, skipped = false, gone = false, endTimer = 0;
+      function virt() { return v0 + (Date.now() - t0) * rate; }
+      function go() {
+        if (gone) return;
+        gone = true;
+        location.replace(APP.replace(/\/$/, "") + "/?splash=done");
+      }
+      function showStatus() { if (!ready) { status.textContent = t[1]; status.className = "status show"; } }
+      function atEnd() {
+        ended = true;
+        if (ready) return go();
+        if (MOTION === "full") launch.className += " launch-breathe";
+        setTimeout(showStatus, 1200);
+      }
+      function schedule() {
+        clearTimeout(endTimer);
+        endTimer = setTimeout(atEnd, Math.max(0, (SEQ - virt()) / rate));
+      }
+      function onReady() {
+        ready = true;
+        if (ended || skipped) return go();
+        if (MOTION !== "full" || rate !== 1) return;
+        v0 = virt(); t0 = Date.now(); rate = HURRY;
+        if (document.getAnimations) document.getAnimations().forEach(function (a) { a.updatePlaybackRate(HURRY); });
+        schedule();
+      }
+      function ping() {
+        var img = new Image();
+        img.onload = onReady;
+        img.onerror = function () {
+          if (Date.now() - t0 > 120000) { status.textContent = t[2]; status.className = "status show"; return; }
+          setTimeout(ping, 250);
+        };
+        img.src = APP.replace(/\/$/, "") + "/favicon.svg?ping=" + Date.now();
+      }
+      function skip() {
+        if (skipped) return;
+        skipped = true;
+        if (launch.className.indexOf("launch-static") < 0) launch.className += " launch-static";
+        if (ready) return go();
+        showStatus();
+      }
+      schedule();
+      ping();
+      document.addEventListener("click", skip);
+      document.addEventListener("keydown", function (e) { if (!e.repeat) skip(); });
+    })();
+  </script>
+</body>
+</html>

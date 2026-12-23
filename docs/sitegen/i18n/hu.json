@@ -1,0 +1,707 @@
+{
+  "nav": {
+    "index": "Kezdőlap",
+    "features": "Funkciók",
+    "download": "Letöltés",
+    "faq": "GYIK",
+    "updates": "Újdonságok",
+    "contact": "Kapcsolat"
+  },
+  "ui": {
+    "skip": "Ugrás a tartalomra",
+    "nav_label": "Fő menü",
+    "lang_label": "Nyelv",
+    "theme_toggle": "Váltás sötét és világos téma között",
+    "close": "Bezárás",
+    "langhint": "Ez az oldal magyarul is elérhető.",
+    "langhint_go": "Olvasás magyarul",
+    "og_alt": "ClipShift: az app egy stream felvételéből függőleges klipeket készít"
+  },
+  "footer": {
+    "label": "Lábléc",
+    "license": "Ingyenes és nyílt forráskódú (MIT)",
+    "privacy": "Adatvédelem",
+    "terms": "Feltételek",
+    "feedback": "Visszajelzés küldése",
+    "source": "Forráskód a GitHubon",
+    "offer": "Ajánlat"
+  },
+  "common": {
+    "download_btn": "Letöltés Windowsra",
+    "download_sub": "Ingyenes · {size} MB · {version} verzió",
+    "new": "Új",
+    "english_binding": "Az alábbi teljes szöveg angol nyelvű, és az angol szöveg az irányadó.",
+    "stars": "GitHub-csillag",
+    "downloads": "letöltés",
+    "sha_link": "SHA-256 ellenőrzőösszeg",
+    "months": [
+      "január",
+      "február",
+      "március",
+      "április",
+      "május",
+      "június",
+      "július",
+      "augusztus",
+      "szeptember",
+      "október",
+      "november",
+      "december"
+    ],
+    "date": "{y}. {m} {d}.",
+    "dur_min": "kb. {m} perc",
+    "dur_h": "kb. {h} óra {m} perc",
+    "dur_h0": "kb. {h} óra",
+    "estimated": "{t} (becslés)"
+  },
+  "home": {
+    "title": "ClipShift: stream-pillanatok ingyen Shorts, TikTok és Reels videókká",
+    "desc": "A ClipShift ingyenes app streamereknek. Megtalálja a Twitch-, YouTube- vagy Kick-streamed legjobb pillanatait, és posztolásra kész, álló klipeket készít belőlük, mindezt a saját gépeden. Vízjel és korlátok nélkül.",
+    "kick": "Kickkel is működik",
+    "kick_more": "és Twitch-csel, YouTube-bal vagy bármilyen videófájllal",
+    "h1": "Bemegy a streamed, kijönnek a posztolásra kész klipek.",
+    "lead": "A ClipShift megtalálja a stream felvételed legjobb pillanatait, és függőleges klipeket készít belőlük YouTube Shortsra, TikTokra és Instagram Reelsre. Minden a saját gépeden fut.",
+    "promise_label": "Amit kapsz",
+    "promise": [
+      "100%-ban ingyenes",
+      "Nincs vízjel",
+      "Nincs korlát",
+      "A saját gépeden fut"
+    ],
+    "see_features": "Nézd meg, mit tud",
+    "hero_alt": "ClipShift: egy stream a kész klipjeivel, a legjobbak bepipálva, és egyetlen Megosztás gomb",
+    "how_h": "Hogyan működik",
+    "how_lead": "Három lépés. A vágást közben a ClipShift végzi.",
+    "steps": [
+      {
+        "h": "Add hozzá a streamed",
+        "p": "Húzz be egy videófájlt, vagy illessz be egy Twitch-, YouTube- vagy Kick-linket. A ClipShift az OBS-mappád legújabb felvételét is fel tudja venni."
+      },
+      {
+        "h": "A ClipShift elkészíti a klipeket",
+        "p": "Megtalálja a hangos, vicces és izgalmas pillanatokat, tisztán vágja őket, feliratot tesz rájuk, kisípolja a káromkodást és megírja a címeket."
+      },
+      {
+        "h": "Ellenőrizd és oszd meg",
+        "p": "Nézd meg a klipeket, változtass, amit akarsz, és oszd meg őket YouTube Shortson, TikTokon és Instagram Reelsen."
+      }
+    ],
+    "demo_alt": "Videó: a ClipShift egy streamfelvételből kész álló klipeket készít, és megosztja őket",
+    "demo_cap": "A streamtől a klipig: balra a stream, jobbra a kész klip. Hang nélkül, felirattal.",
+    "captions": [
+      "Húzz be egy streamfelvételt, vagy illessz be egy Twitch-, YouTube- vagy Kick-linket.",
+      "A ClipShift megtalálja a legjobb pillanatokat, és magától elkészíti a klipeket.",
+      "Balra a stream, jobbra a kész klip: 9:16-os, felirattal.",
+      "A klip a szavakkal kezdődik és ér véget, egy mondat sem marad félbe.",
+      "Minden klip címet és pontszámot kap, a legjobbak kerülnek felülre.",
+      "YouTube egy kattintással. TikTok és Instagram: posztolásra kész."
+    ],
+    "gallery": [
+      {
+        "img": "easy-home",
+        "alt": "A ClipShift kezdőképernyője egy nagy területtel, ahová videót vagy linket húzhatsz",
+        "cap": "Kezdés: húzz be egy videót vagy illessz be egy linket."
+      },
+      {
+        "img": "share",
+        "alt": "A Megosztás ablak YouTube-bal, TikTokkal és Instagrammal, mindegyikhez szöveggel",
+        "cap": "Egy kattintás a YouTube-ra, a többi posztolásra kész."
+      },
+      {
+        "img": "quick-pick",
+        "alt": "Gyors válogatás: egy klip teljes képernyőn, úgy, ahogy megosztásra kerül",
+        "cap": "Gyors válogatás: húzd végig a klipjeidet."
+      }
+    ],
+    "feat_h": "Streamereknek készült",
+    "cards": [
+      {
+        "icon": "wave",
+        "h": "Megtalálja a pillanatokat",
+        "p": "Hangos reakciókból, nevetésből, chatrobbanásokból és játékbeli eseményekből egy sorba rendezett kliplista lesz."
+      },
+      {
+        "icon": "mute",
+        "h": "Sípolás, ellenőrizve",
+        "p": "A káromkodást 12 nyelven kisípolja, és minden kész klipet újra meghallgat."
+      },
+      {
+        "icon": "share",
+        "h": "Egy Megosztás gomb",
+        "p": "YouTube: egy kattintás. TikTok, Instagram, Facebook: a videó, a borító és a szöveg készen áll, az utolsó lépés a tiéd. Ha bekötöd a saját ingyenes Zernio-fiókodat, az Instagramra és a TikTokra is automatikusan megy ki."
+      },
+      {
+        "icon": "puzzle",
+        "h": "TikTok- és Instagram-segéd",
+        "p": "Egy kis bővítmény Edge-hez, Chrome-hoz, Operához és Brave-hez kitölti a TikTok- és Instagram-feltöltésedet. Te ellenőrzöd, és te kattintasz a Közzétételre.",
+        "new": "1"
+      },
+      {
+        "icon": "game",
+        "h": "League of Legends meccsadatok",
+        "p": "A killeket, multikilleket, ace-eket, sárkányokat és bárókat játék közben feljegyzi, és a valódi pillanatnál kezdődő klipek lesznek belőlük.",
+        "new": "1"
+      },
+      {
+        "icon": "palette",
+        "h": "Témák és színek",
+        "p": "Három színtéma az alkalmazáshoz (Klasszikus, Óceán, Nagy kontraszt), sötét vagy világos, és saját kiemelőszín."
+      }
+    ],
+    "all_features": "Minden funkció",
+    "yt_h": "Hogyan használja a ClipShift a YouTube-ot",
+    "yt_short": "A YouTube csatlakoztatása nem kötelező. Ha csatlakoztatod, a ClipShift a hivatalos YouTube API-szolgáltatásokat csak arra használja, hogy feltöltse és kezelje az általad választott klipeket, és megmutassa az eredményeiket. A YouTube-adataid a gépeden maradnak.",
+    "yt_show": "Az engedélyek és a YouTube-adatok használatának megjelenítése",
+    "yt_html": "<p>A YouTube-ra feltöltés nem kötelező. Ha a <b>Beállítások → Fiókok</b> alatt összekapcsolod a csatornádat, a ClipShift a hivatalos YouTube API-szolgáltatásokat pontosan ezekre használja, és csak akkor, ha te kéred:</p><div class='tablewrap'><table><thead><tr><th scope='col'>Művelet</th><th scope='col'>Engedély (scope)</th><th scope='col'>Mikor</th></tr></thead><tbody><tr><td>Egy általad előkészített klip feltöltése (cím, leírás, címkék, láthatóság, közzététel ideje, lejátszási lista, bélyegkép); adatainak vagy idejének módosítása, korábbi közzététele vagy törlése, ha nyilvánossá válás előtt lemondod; a csatlakoztatott csatorna megjelenítése; a <i>ClipShiftszel</i> feltöltött videók megtekintéseinek, kedveléseinek és láthatóságának olvasása</td><td><code>youtube</code></td><td>Amikor megnyomod a <b>Megosztás</b> gombot vagy ütemezel egy klipet (előre feltöltve, amíg a géped be van kapcsolva), a Könyvtárban szerkeszted vagy lemondod, megnyitod a Beállításokat, és nagyjából 6 óránként, amíg az app fut</td></tr><tr><td>Csatornastílus (nem kötelező): a <i>saját</i> csatornádon lévő videók címeinek, leírásainak, címkéinek, megtekintésszámának, hosszának, kategóriájának és közzétételi dátumának olvasása, azoké is, amelyeket nem a ClipShiftszel töltöttél fel, hogy a javasolt címek rád hasonlítsanak. Csak olvasás</td><td><code>youtube</code></td><td>Amikor elindítod az elemzést a <b>Stúdió → Márkacsomag → Csatornastílus</b> alatt, utána hetente egyszer, amíg a YouTube csatlakoztatva van</td></tr><tr><td>Élő chat (nem kötelező, alapból ki van kapcsolva): a <i>saját</i> élő adásod chatjének olvasása a „!clip” jelölésekhez. Csak olvasás</td><td><code>youtube</code></td><td>Csak miután bekapcsoltad, amíg élőben vagy</td></tr></tbody></table></div><p>Semmi nem kerül megosztásra, amíg meg nem nyomod a <b>Megosztás</b> gombot, vagy te magad be nem kapcsolod a <b>Robotpilótát</b>. A Robotpilóta alapból ki van kapcsolva, és csak a YouTube-ra oszt meg.</p><p class='callout'>Ezek az adatok csak a te gépeden tárolódnak, és csak arra szolgálnak, hogy megmutassák az eredményeidet, javítsák a klipek pontszámát a <i>te</i> csatornádra, és ha elindítod a Csatornastílust, rád hasonlító címeket javasoljanak. A ClipShiftnek nincs szervere: a fejlesztők soha nem kapják meg, nem látják és nem osztják meg a YouTube-adataidat, és semmit nem használnak hirdetésre. A ClipShift soha nem olvassa mások csatornáit, a hozzászólásaidat, a feliratkozóidat vagy az előzményeidet. Csak a ClipShiftszel feltöltött videókat módosítja vagy törli, és csak akkor, ha kéred (például ha szerkesztesz vagy lemondasz egy ütemezett klipet).</p><p>A kapcsolatot bármikor bonthatod a Beállítások → Fiókok alatt (ez visszavonja a hozzáférési tokent a Google-nál), vagy eltávolíthatod a hozzáférést a <a href='https://myaccount.google.com/permissions'>Google-fiókod engedélyei</a> között. A csatlakozással elfogadod a <a href='https://www.youtube.com/t/terms'>YouTube Általános Szerződési Feltételeit</a>; a Google az adataidat a <a href='https://policies.google.com/privacy'>Google Adatvédelmi irányelvei</a> szerint kezeli. Olvasd el a teljes <a href='{privacy}'>adatvédelmi szabályzatunkat</a> és a <a href='{terms}'>felhasználási feltételeket</a>.</p>",
+    "oss_h": "Ingyenes, nyílt, privát",
+    "oss_p": "A ClipShift MIT-licences: nincs előfizetés, nincs kredit, nincs vízjel. Nincs fiók és nincs követés, a videóid pedig a gépeden maradnak, hacsak meg nem osztod őket. A forráskód és minden verzió a <a href='{gh}'>GitHubon</a> van."
+  },
+  "results": {
+    "h": "Valódi eredmények",
+    "lead": "Minden pár egy pillanatot mutat a hosszú streamből, és ugyanazt a pillanatot a klipben, amit a ClipShift magától készített belőle: vágva, 9:16-ra alakítva, felirattal és címmel.",
+    "before": "Stream",
+    "after": "Kész klip",
+    "before_alt": "Egy kép a 16:9-es streamfelvételből, {time}",
+    "after_alt": "Ugyanez a pillanat a kész 9:16-os klipben: {title}",
+    "items": [
+      {
+        "time": "4:39",
+        "title": "One grenade, triple kill! What did I see? 🤯",
+        "why": "Hangos reakció, chatrobbanás (14-szer több üzenet) és a \"what the hell\" miatt választotta. Pontszám: 93."
+      },
+      {
+        "time": "1:11",
+        "title": "One versus three? I pulled off a CLUTCH! 😱",
+        "why": "1 a 3 ellen fordítás: hangos hang, 12-szer gyorsabb chat, \"no way\" és \"clutch\". Pontszám: 78."
+      },
+      {
+        "time": "5:28",
+        "title": "Did that last throw really just win the game?",
+        "why": "A győzelem pillanata: rövid csend, aztán kiabálás és \"let's go\". Pontszám: 85."
+      },
+      {
+        "time": "0:21",
+        "title": "Did you really see that double elimination happen?",
+        "why": "Dupla kiütés: \"oh my god\", hangos reakció és 11-szer gyorsabb chat. Pontszám: 82."
+      },
+      {
+        "time": "2:53",
+        "title": "Zero armor, reckless run, barely alive! 😱",
+        "why": "Pánikszerű menekülés a boss elől. A káromkodás ki van sípolva és a feliratban is el van rejtve. Pontszám: 64."
+      },
+      {
+        "time": "3:51",
+        "title": "Practiced all week, then finally landed it",
+        "why": "Egész héten gyakorolt ugrás: \"yes!\" és \"LETS GOOO\" a chatben. Pontszám: 75."
+      }
+    ],
+    "note": "A demó streamünkből készült (egy rajzolt játék, gépi hang és generált chat), így nem látszik valódi személy, játék vagy csatorna. Kézzel semmit sem szerkesztettünk."
+  },
+  "compare": {
+    "h": "A ClipShift és a többiek",
+    "lead": "Adatok az egyes termékek hivatalos weboldaláról, ellenőrizve: {date}. Az árak amerikai dollárban, adó nélkül. A csomagok változnak, ezért döntés előtt nézd meg az oldalaikat.",
+    "corner": "Jellemző",
+    "rows": [
+      [
+        "Ár",
+        "Ingyenes (nyílt forráskód, MIT-licenc)",
+        "Ingyenes próba; Premium havi 24,99 $-tól vagy évi 179,99 $-tól",
+        "Ingyenes csomag; fizetős csomagok havi 15 $-tól",
+        "Ingyenes csomag; fizetős csomagok havi 15 $-tól vagy évi 150 $-tól"
+      ],
+      [
+        "Vízjel",
+        "Soha",
+        "Az ingyenes exportokon",
+        "Az ingyenes csomagban",
+        "Csak ha egy ingyenes klip fizetős funkciót használ"
+      ],
+      [
+        "Klipkorlát",
+        "Nincs",
+        "Ingyenes: egy friss stream klipjeinek előnézete; Premium: korlátlan MI-s klipkészítés",
+        "Ingyenes: havi 60 feldolgozási perc, a fájlokat 3 napig tárolják",
+        "Nincs perckorlát; egész streamek MI-s klipelése a Creator csomagtól (havi 27 $); ingyenes export 720p-ben"
+      ],
+      [
+        "Hol dolgozzák fel a videódat",
+        "A saját gépeden: semmi sem töltődik fel",
+        "Online: az MI-s szerkesztésük a felhőben fut",
+        "Online: feltöltesz egy fájlt vagy beillesztesz egy linket",
+        "Online: feltöltesz egy fájlt vagy beillesztesz egy linket"
+      ],
+      [
+        "Mi kell hozzá",
+        "Windows 10 vagy 11 rendszerű gép 8 GB RAM-mal (macOS: kevésbé tesztelt)",
+        "Böngésző és fiók",
+        "Böngésző és fiók",
+        "Böngésző és fiók"
+      ],
+      [
+        "Játékfelismerés",
+        "A Delta Force és a League of Legends játékképernyőjét olvassa; más játékoknál a hang, a beszéd és a chat alapján",
+        "Több mint 3000 játék, minden játékkategóriára hangolva",
+        "Nincs feltüntetve",
+        "Nincs feltüntetve"
+      ],
+      [
+        "Kick",
+        "Kick-videók a chatjükkel",
+        "Kick-streameket importál",
+        "Támogatja a Kick-linkeket",
+        "Kick-klipek az ingyenes csomagban; egész Kick-streamek a Creator csomagtól"
+      ],
+      [
+        "Káromkodások kisípolása",
+        "Automatikus 12 nyelven, és minden klipet újra ellenőriz",
+        "Nincs feltüntetve",
+        "A Pro csomagtól (havi 29 $)",
+        "Automatikus szócenzúra (a csomag nincs egyértelműen feltüntetve)"
+      ],
+      [
+        "Nyelvek",
+        "12 (app, beszédfelismerés és felirat)",
+        "Feliratokhoz nincs feltüntetve; hangutasítások angolul",
+        "Több mint 25 a feliratokhoz",
+        "Több mint 90 a feliratokhoz"
+      ]
+    ],
+    "note": "A „Nincs feltüntetve” azt jelenti, hogy nem találtuk a hivatalos oldalaikon. Valami hibás vagy elavult? Írj nekünk a kapcsolat oldalon, és javítjuk.",
+    "sources": "Források ({n} hivatalos oldal)"
+  },
+  "features": {
+    "title": "Funkciók: ClipShift, az ingyenes stream-klipkészítő",
+    "desc": "Minden, amit a ClipShift tud: a legjobb pillanatok megtalálása, League of Legends meccsadatok, Gyors válogatás, meccs-idővonal, kisípolt káromkodás, feliratok, egy Megosztás a YouTube-ra, TikTokra és Reelsre, természetes címek és 12 nyelv.",
+    "h1": "Minden, amit a ClipShift tud",
+    "lead": "Egy hosszú streamből olyan klipek, amelyeket végignéznek, egyetlen egyszerű képernyőn.",
+    "sections": [
+      {
+        "id": "moments",
+        "eyebrow": "Legjobb pillanatok",
+        "h": "Megtalálja a posztolásra érdemes pillanatokat",
+        "p": "A ClipShift úgy hallgat és olvas, mint egy vágó.",
+        "items": [
+          "Hangerő, nevetés, kiabálás és reakciószavak",
+          "Chatrobbanások a chat-visszajátszásból (Twitch, YouTube, Kick)",
+          "A vágások szavak közé esnek, sosem mondat közepére",
+          "Egy helyi MI minden klipet pontoz és címet ír"
+        ],
+        "img": "timeline",
+        "alt": "A meccs-idővonal a videó alatt killekkel, célokkal és beszédcsúcsokkal"
+      },
+      {
+        "id": "games",
+        "eyebrow": "Játékok",
+        "h": "Ismeri a játékodat",
+        "p": "League of Legendsben játék közben feljegyzi a meccset. A Delta Force és a League of Legends a képernyőről is olvasható.",
+        "items": [
+          "Killek, multikillek, ace-ek, sárkányok és bárók a játék saját adataiból a gépeden",
+          "Meccs-idővonal a videód alatt: kattints egy pillanatra, és kész a klip",
+          "Címek, amelyek megnevezik a championodat és azt, ami történt",
+          "További 13 játék béta állapotban, például Valorant, CS2 és Fortnite"
+        ],
+        "icon": "game",
+        "aside": "Más játékok is működnek: a pillanatok ilyenkor a hangodból, a játék hangjából és a chatből jönnek."
+      },
+      {
+        "id": "editing",
+        "eyebrow": "Vágás",
+        "h": "Posztolásra kész klipek",
+        "p": "9:16-os videó, fent a kamerád, lent a játék.",
+        "items": [
+          "Szóról szóra felirat, jobbról balra író nyelveken is",
+          "Káromkodás kisípolva 12 nyelven, és minden klip újraellenőrizve",
+          "Okos zoom, azonnali visszajátszás és chatbuborékok",
+          "Vágás szövegből: törölj szavakat, hogy kivágd őket"
+        ],
+        "icon": "mute",
+        "aside": "Az a klip, amelyben még hallható káromkodás van, nem kerül automatikus megosztásra, amíg meg nem hallgatod."
+      },
+      {
+        "id": "simple",
+        "eyebrow": "Egy képernyő",
+        "h": "Behúzod, bepipálod, megosztod",
+        "p": "Húzz be egy videót, és a legjobb klipek bepipálva érkeznek. Vedd ki a pipát abból, amit nem szeretnél, és nyomd meg a Megosztást.",
+        "items": [
+          "A legjobb klipeket bepipálja helyetted",
+          "Szerkesztés: élő előnézet, három címötlet, lassított visszajátszás, rövidebb vagy hosszabb vágás",
+          "Klipek maguktól egy stream után (OBS mappa vagy a csatornád)",
+          "Jelölj pillanatokat játék közben: Ctrl+Alt+C vagy mondd, hogy „clip it”"
+        ],
+        "img": "easy-project",
+        "alt": "A projektoldal a klipkártyákkal, a legjobbak bepipálva, és a Megosztás gomb"
+      },
+      {
+        "id": "share",
+        "eyebrow": "Megosztás",
+        "h": "Egy kattintás a YouTube-ra, a többi posztolásra kész",
+        "p": "YouTube: egy kattintás. TikTok, Instagram, Facebook: a videó, a borító és a szöveg készen áll, az utolsó lépés a tiéd. Ha bekötöd a saját ingyenes Zernio-fiókodat, az Instagramra és a TikTokra is automatikusan megy ki.",
+        "items": [
+          "Szöveg minden platformhoz, ellenőrzött korlátokkal",
+          "Megosztás most, vagy válassz időpontot",
+          "A YouTube-ra magától feltölt, miután bekötötted",
+          "Előzmények a megosztottakról, hogy semmi ne kerüljön ki kétszer"
+        ],
+        "img": "share",
+        "alt": "A Megosztás ablak három platformmal"
+      },
+      {
+        "id": "helper",
+        "eyebrow": "TikTok és Instagram",
+        "h": "A ClipShift Helper kitölti a feltöltést",
+        "new": "1",
+        "p": "Egy kis böngészőbővítmény. A ClipShift megnyitja a TikTok vagy az Instagram feltöltőoldalát a böngésződben, a Segéd pedig beírja a videót és a szöveget.",
+        "items": [
+          "A Közzététel előtt megáll: te ellenőrzöd és te teszed közzé",
+          "A Microsoft Edge-ben, az Operában, az Opera GX-ben és a Brave-ben magától működik; a Google Chrome egy beállítási lépést kér",
+          "Csak TikTok- és Instagram-oldalakon fut",
+          "Csak a gépeden lévő ClipShiftszel beszél, mással nem"
+        ],
+        "icon": "puzzle",
+        "aside": "Semmilyen jelszót nem tárol és nem ír be helyetted: a TikTokra egyszer magad jelentkezel be."
+      },
+      {
+        "id": "slideshow",
+        "eyebrow": "Fotók",
+        "h": "Fotó-diavetítés",
+        "p": "Akár 100 fotóból függőleges videó: tökéletes előtte-utánához.",
+        "items": [
+          "Feliratok, mint Előtte, Folyamat és Eredmény a te nyelveden",
+          "Lassú, finom zoom minden fotón és lágy áttűnések",
+          "A zenéd, a végén a ClipShift logóval",
+          "Ugyanazzal a Megosztás gombbal osztható meg"
+        ],
+        "icon": "photos",
+        "aside": "Előtte-utána videókhoz készült: egy felújítás, egy rajz, egy edzés."
+      },
+      {
+        "id": "quickpick",
+        "eyebrow": "Válogatás",
+        "h": "Gyors válogatás és „Miért ez a pontszám?”",
+        "new": "1",
+        "p": "Nézd végig a klipjeidet egyenként, teljes képernyőn, pontosan úgy, ahogy megosztásra kerülnek.",
+        "items": [
+          "Jobbra húzva kiválasztod, balra kihagyod, felfelé címötleteket kapsz",
+          "Visszavonás egy gombbal; a kihagyott klipek sosem törlődnek",
+          "Koppints egy pontszámra, és lásd, miből áll",
+          "Egykoppintásos javítás, ha egy másik vágás tényleg több pontot ér"
+        ],
+        "img": "quick-pick",
+        "alt": "Gyors válogatás: egy klip teljes képernyőn, kiválasztás és kihagyás gombokkal"
+      },
+      {
+        "id": "languages",
+        "eyebrow": "Nyelvek",
+        "h": "12 nyelv",
+        "p": "Az app, a beszédfelismerés, a címek és a feliratok.",
+        "items": [
+          "English, Türkçe, Español, Português (Brasil), Deutsch, Français, Magyar, Polski",
+          "Русский, العربية (jobbról balra), 中文, 日本語",
+          "A címek a beszélttől eltérő nyelven is lehetnek",
+          "Feliratok fordítva, az időzítés megtartásával"
+        ],
+        "icon": "lang",
+        "aside": "A beszédfelismerés (Whisper) és az MI minden nyelven a gépeden fut."
+      },
+      {
+        "id": "lowend",
+        "eyebrow": "Bármilyen gép",
+        "h": "Átlagos gépeken is fut",
+        "p": "Nem kell gamer gép. A ClipShift megnézi a hardveredet, és kiválasztja a megfelelő beállítást.",
+        "items": [
+          "Egy NVIDIA videokártya sokkal gyorsabbá teszi",
+          "Könnyű mód régebbi gépekhez és videokártya nélküli laptopokhoz",
+          "A Csendes mód szünetel, amíg játszol vagy teljes képernyőn nézel valamit",
+          "A bezárt app ott folytatja, ahol abbahagyta"
+        ],
+        "icon": "cpu",
+        "aside": "Egy kis, 2 magos, videokártya nélküli laptopon egy 17 perces videó Könnyű módban kb. 16 percig tart."
+      },
+      {
+        "id": "private",
+        "eyebrow": "Adatvédelem",
+        "h": "Eleve privát",
+        "p": "Nincs ClipShift szerver.",
+        "items": [
+          "A beszédfelismerés és az MI a gépeden fut",
+          "Nincs fiók, nincs elemzés, nincs hirdetés",
+          "A bejelentkezéseid titkosítva tárolódnak a gépeden",
+          "A videóid csak akkor hagyják el a gépedet, ha megosztod őket"
+        ],
+        "icon": "lock",
+        "aside": "Olvasd el a teljes <a href='{privacy}'>adatvédelmi szabályzatot</a>."
+      }
+    ]
+  },
+  "download": {
+    "title": "ClipShift letöltése Windowsra (ingyenes)",
+    "desc": "Töltsd le az ingyenes ClipShift telepítőt Windows 10-re és 11-re, vagy az install.sh fájlt macOS-re. Részletes rendszerkövetelmények, feldolgozási idők, SHA-256 ellenőrzőösszegek és segítség a SmartScreen-üzenethez.",
+    "h1": "ClipShift letöltése",
+    "lead": "Egy telepítő, benne minden. Nem kell rendszergazdai jog, nincsenek extra programok.",
+    "all_releases": "Minden verzió",
+    "facts": [
+      "{version} verzió",
+      "Kb. {size} MB",
+      "Windows 10 / 11, 64 bites",
+      "Ingyenes, fiók nélkül"
+    ],
+    "sha_label": "{file} SHA-256 értéke",
+    "sha_how_win": "A letöltés ellenőrzéséhez futtasd a {cmd} parancsot a PowerShellben: a Hash pontosan ez a szám kell legyen. Ugyanez a szám szerepel a kiadás <a href='{sha_url}'>.sha256 fájljában</a> is.",
+    "sha_how_mac": "Ellenőrzéshez futtasd a {cmd} parancsot a Terminálban: az eredmény pontosan ez a szám kell legyen. A kiadás <a href='{sha_url}'>.sha256 fájljában</a> is megtalálod.",
+    "steps_h": "Telepítés három lépésben",
+    "steps": [
+      {
+        "h": "Letöltés",
+        "p": "Kattints a letöltés gombra. A fájl neve ClipShift-Setup-{version}.exe."
+      },
+      {
+        "h": "Telepítés",
+        "p": "Nyisd meg, kattints a Tovább, majd a Telepítés gombra. Kb. egy percig tart. Kék üzenetet mutat a Windows? <a href='#smartscreen'>Lásd lent</a>."
+      },
+      {
+        "h": "Első indítás",
+        "p": "A ClipShift a saját ablakában nyílik meg, megkérdezi a nyelvet és ellenőrzi a gépedet. Utána egyszer letölti a gépedhez illő MI-részeket."
+      }
+    ],
+    "req_h": "Rendszerkövetelmények",
+    "req_p": "A ClipShift minden indításkor ellenőrzi a hardveredet, és a leggyorsabb működő beállítást választja. Átlagos gépeken is fut: a videókártya gyorsít rajta, de nem kötelező.",
+    "req_cols": [
+      "Rész",
+      "Minimum",
+      "Ajánlott"
+    ],
+    "req_rows": [
+      [
+        "Rendszer",
+        "Windows 10 (1809 vagy újabb) vagy Windows 11, 64 bites",
+        "Windows 11"
+      ],
+      [
+        "Processzor",
+        "64 bites, 2 mag / 4 szál (például 11. generációs Intel Core i3)",
+        "6 mag / 12 szál vagy több (például 2020-as vagy újabb Intel Core i5 vagy AMD Ryzen 5)"
+      ],
+      [
+        "Memória",
+        "8 GB RAM (4 GB-tal könnyített módban, lassan működik)",
+        "16 GB RAM"
+      ],
+      [
+        "Videókártya",
+        "Nem kell: a könnyített mód a processzoron fut",
+        "NVIDIA GeForce RTX 6 GB vagy több memóriával. AMD Radeon és Intel Arc: az MI használhatja őket, a beszédfelismerés a processzoron marad"
+      ],
+      [
+        "Tárhely",
+        "Kb. 3 GB az appnak és 2-10 GB az MI-modelleknek, plusz hely a videóidnak (egy 1 órás 1080p-s felvétel kb. 4-8 GB)",
+        "SSD legalább 50 GB szabad hellyel"
+      ],
+      [
+        "Internet",
+        "Az első indításhoz, a letöltésekhez és a megosztáshoz",
+        "Utána offline is működik"
+      ]
+    ],
+    "time_h": "Mennyi ideig tart?",
+    "time_p": "Mérve: {date}, valódi 1080p-s streamfelvételekkel (beszéd és játék), az importálástól {clips} kész klipig: beszédfelismerés, a pillanatok keresése, MI-s címek és renderelés.",
+    "time_cols": [
+      "Stream",
+      "NVIDIA videókártyával",
+      "Könnyített mód, csak processzor"
+    ],
+    "time_rows": [
+      "1 órás stream",
+      "3 órás stream"
+    ],
+    "time_notes": [
+      "Tesztgép: {cpu}, {ram} GB RAM, {gpu}. Könnyített módban a videókártya nem volt használva (Beállítások → Teljesítmény → Csak CPU).",
+      "Lassabb processzorral tovább tart: egy kis, 2 magos, videókártya nélküli laptopon egy 17 perces videó könnyített módban kb. 16 percig tartott.",
+      "A ClipShift a háttérben dolgozik. Csendes módban szünetel, amíg játszol, és folytatja, ha abbahagyod."
+    ],
+    "time_est": "A \"becslés\" jelölésű idők rövidebb valódi mérésekből számoltak (1 óra videókártyával, 10 perc könnyített módban): a munka a stream hosszával nő, a renderelést {clips} klipre számoltuk.",
+    "smart_h": "\"A Windows megvédte a számítógépet\"?",
+    "smart_p": "A telepítő még nincs fizetős tanúsítvánnyal aláírva, ezért a Microsoft Defender SmartScreen figyelmeztethet egy új letöltésre. Ez új ingyenes appoknál normális.",
+    "smart_steps": [
+      "Kattints a <b>További információ</b> linkre.",
+      "Ellenőrizd, hogy az app a ClipShift-Setup-{version}.exe.",
+      "Kattints a <b>Futtatás mindenképp</b> gombra."
+    ],
+    "smart_note": "Biztosra mennél? Hasonlítsd össze a fájlod SHA-256 értékét az <a href='#checksum'>oldal tetején lévő</a> számmal.",
+    "smart_alt": "A Windows SmartScreen üzenet: előbb a További információ, aztán a Futtatás mindenképp gombra kattints",
+    "smart_cap": "A két kattintás illusztrációja. A te képernyőd kicsit másképp nézhet ki.",
+    "mac_h": "macOS és Linux",
+    "mac_p": "Macen egyetlen parancs mindent telepít. A macOS és a Linux kevésbé tesztelt, mint a Windows.",
+    "mac_steps": [
+      "Töltsd le az <b>install.sh</b> fájlt a lenti gombbal.",
+      "Nyisd meg a <b>Terminált</b>, és futtasd: <code>bash ~/Downloads/install.sh</code>. Megmutatja, mit fog telepíteni (Homebrew, Python, FFmpeg és az MI-részek), és ha kell a Homebrew, elkéri a Mac jelszavadat.",
+      "Nyisd meg a <b>ClipShiftt</b> az Alkalmazások közül."
+    ],
+    "mac_btn": "install.sh letöltése macOS-re",
+    "linux_p": "Linux és fejlesztők: a kézi telepítés a <a href='{gh}#install'>telepítési útmutatóban</a> található.",
+    "more_h": "Továbbiak",
+    "more": [
+      {
+        "h": "Frissítések",
+        "p": "Beállítások → Frissítések → Frissítések keresése. A ClipShift akkor telepíti az új verziót, amikor nem használod. <a href='{updates}'>Újdonságok</a>."
+      },
+      {
+        "h": "Eltávolítás",
+        "p": "Windows Gépház → Alkalmazások → ClipShift → Eltávolítás. Megkérdezi, hogy a beállításaidat is törölje-e; a videóid megmaradnak."
+      }
+    ]
+  },
+  "faq": {
+    "title": "GYIK: kérdések és válaszok a ClipShiftről",
+    "desc": "Válaszok a ClipShiftről: adatvédelem, a YouTube bekötése, a TikTok- és Instagram-segéd, gyengébb gépek és még sok más.",
+    "h1": "Kérdések és válaszok",
+    "lead": "Nem találod a kérdésed? <a href='{contact}'>Kérdezz minket</a>.",
+    "items": [
+      {
+        "id": "free",
+        "q": "Tényleg ingyenes a ClipShift?",
+        "a": "<p>Igen. Nyílt forráskódú (MIT-licenc). Nincs előfizetés, kredit, vízjel és hirdetés. Az MI a saját gépeden fut, így nincs miért fizetni.</p>"
+      },
+      {
+        "id": "privacy",
+        "q": "Feltölti valahová a ClipShift a videóimat?",
+        "a": "<p>Nem. Minden a gépeden fut: a beszédfelismerés, az MI, a pillanatok keresése és a klipek készítése. Nincs ClipShift szerver és nincs követés. A videóid csak akkor hagyják el a gépedet, ha te magad osztasz meg egy klipet YouTube-on, TikTokon vagy Instagramon. A részletek az <a href='{privacy}'>adatvédelmi szabályzatban</a>.</p>"
+      },
+      {
+        "id": "google",
+        "q": "Hogyan kötöm be a YouTube-ot? Mi az a 100 felhasználós korlát?",
+        "a": "<p>A ClipShiftben nyisd meg a Beállításokat, nyomd meg a YouTube melletti <b>Csatlakoztatás</b> gombot, jelentkezz be a Google-be, és nyomd meg az Engedélyezést. Ezután a Megosztás magától feltölt a YouTube-ra.</p><p>A ClipShift Google-bejelentkezése még a Google ellenőrzésére vár. Addig a Google először figyelmeztető képernyőt mutathat, és a beépített bejelentkezést legfeljebb <b>100 ember</b> használhatja, akik osztoznak a YouTube napi feltöltési keretén. Ha elérsz egy korlátot, kösd be inkább a saját ingyenes Google-projektedet (következő kérdés).</p>"
+      },
+      {
+        "id": "google-setup",
+        "q": "Hogyan kapcsolom össze a saját Google-projektemet?",
+        "a": "<p>A ClipShiftben: Beállítások → YouTube → <b>Speciális: saját Google-projekt használata</b>. Egy útmutató megnyitja neked a megfelelő Google-oldalakat:</p><ol class='howto'><li>Hozz létre egy projektet (bármilyen névvel).</li><li>Kapcsold be a YouTube Data API v3-at.</li><li>Állítsd be a hozzájárulási képernyőt (Külső), és add hozzá magad tesztfelhasználóként.</li><li>Hozz létre egy Asztali alkalmazás típusú OAuth-klienst, és töltsd le a fájlját.</li><li>Húzd be ezt a fájlt a ClipShiftbe, és kattints a Kapcsolódás Google-lal gombra.</li></ol><p>A Google jelezheti, hogy az app nincs ellenőrizve: ez a saját projekted, nyugodtan folytathatod. Amíg a projekt Tesztelés állapotban van, a Google 7 nap után megszünteti a bejelentkezést; állítsd Éles üzemre, hogy bejelentkezve maradj. <a href='{own_google}'>Teljes útmutató</a>.</p>"
+      },
+      {
+        "id": "helper",
+        "q": "Hogyan állítom be a TikTok-segéd bővítményt?",
+        "a": "<p>A ClipShift Helper egy kis böngészőbővítmény. Kitölti a TikTok (és ha szeretnéd, az Instagram) feltöltési oldalát, és a Közzététel előtt megáll.</p><ul><li><b>Microsoft Edge, Opera, Opera GX, Brave:</b> nincs teendő. A ClipShift magától hozzáadja a Helpert, amikor megnyitja a feltöltési oldalt.</li><li><b>Google Chrome:</b> egy beállítási lépés. A ClipShift rövid útmutatót mutat: nyisd meg a chrome://extensions oldalt, kapcsold be a Fejlesztői módot, kattints a Kicsomagolt bővítmény betöltése gombra, és válaszd ki a mappát, amit a ClipShift mutat.</li><li>Először jelentkezz be te magad a TikTokra abban az ablakban. A ClipShift sosem látja a jelszavadat.</li></ul><p>A Helper csak TikTok- és Instagram-oldalakon fut, és csak a gépeden lévő ClipShiftszel beszél. Nélküle a ClipShift kimásolja neked a szöveget, és kézzel posztolsz.</p>"
+      },
+      {
+        "id": "lowend",
+        "q": "Futni fog a gépemen? Nincs gamer gépem.",
+        "a": "<p>Igen. Windows 10 vagy 11 (64 bites) és 8 GB RAM kell. Videokártya nem kell. NVIDIA videokártya nélküli gépen a ClipShift magától a <b>Könnyű módot</b> választja: kisebb beszédmodellt és kisebb MI-t, amelyek a processzoron futnak. Lassabb, de működik: egy 17 perces videó egy kis, 2 magos laptopon kb. 16 percig tart. NVIDIA videokártyával sokkal gyorsabb. Lásd a <a href='{download}#requirements'>rendszerkövetelményeket</a>.</p>"
+      },
+      {
+        "id": "gaming",
+        "q": "Lelassítja a játékaimat?",
+        "a": "<p>Nem. Az alapértelmezett Csendes módban a ClipShift szünetelteti a nehéz munkát, amíg játszol vagy teljes képernyőn nézel valamit, és visszaadja a videomemóriát a játéknak. Amikor abbahagyod, folytatja.</p>"
+      },
+      {
+        "id": "smartscreen",
+        "q": "A Windows azt írja: \"A Windows megvédte a számítógépet\". Biztonságos?",
+        "a": "<p>Ez a SmartScreen figyelmeztetése egy új letöltésre, amely még nincs fizetős tanúsítvánnyal aláírva. Kattints a <b>További információ</b>, majd a <b>Futtatás mindenképp</b> gombra. A fájlt a verzió .sha256 fájljával ellenőrizheted. <a href='{download}#smartscreen'>Lépésről lépésre</a>.</p>"
+      },
+      {
+        "id": "sources",
+        "q": "Milyen videókat használhatok?",
+        "a": "<p>Twitch-, YouTube- és Kick-felvételeket (a chat-visszajátszással), a legtöbb más videóoldalt vagy bármilyen videófájlt a gépedről. Több órás streamek sem gond. Csak olyan videót használj, amely a tiéd, vagy amelyhez jogod van.</p>"
+      },
+      {
+        "id": "posting",
+        "q": "Helyettem posztol TikTokra és Instagramra?",
+        "a": "<p>YouTube: egy kattintás. TikTok, Instagram, Facebook: a videó, a borító és a szöveg készen áll, az utolsó lépés a tiéd. Ha bekötöd a saját ingyenes Zernio-fiókodat, az Instagramra és a TikTokra is automatikusan megy ki.</p><p>A Zernio egy másik cég szolgáltatása, és nem kötelező: ott az első két fiók ingyenes, a videó pedig az ő szerverükön halad át.</p>"
+      },
+      {
+        "id": "mac",
+        "q": "Működik Macen vagy Linuxon?",
+        "a": "<p>A fő platform a Windows, egykattintásos telepítővel. macOS-re van egyparancsos telepítő, Linuxra és fejlesztőknek kézi telepítés, de ezek kevésbé teszteltek. Lásd a <a href='{gh}#install'>telepítési útmutatót</a>.</p>"
+      },
+      {
+        "id": "feedback",
+        "q": "Hogyan jelentek be hibát vagy javasolok ötletet?",
+        "a": "<p>Az appban: Beállítások → Névjegy → <b>Visszajelzés küldése</b>, vagy ugyanez a gomb egy hibaüzenetben. Megnyit egy GitHub-űrlapot, amelyben az app verziója és a rendszered ki van töltve, más semmi. Vagy használd a <a href='{contact}'>kapcsolati oldalt</a>.</p>"
+      }
+    ],
+    "more_h": "Még mindig elakadtál?",
+    "more_p": "Nyiss egy <a href='{bug}'>hibajelentést</a>, vagy nézd meg az összes <a href='{issues}'>kérdést a GitHubon</a>."
+  },
+  "updates": {
+    "title": "Újdonságok: mi új a ClipShiftben",
+    "desc": "A legújabb ClipShift-verziók, és mi változott mindegyikben: új funkciók, fejlesztések és javítások.",
+    "h1": "Újdonságok",
+    "lead": "A ClipShift magától frissül: Beállítások → Frissítések. Itt látod, mi változott a legutóbbi verziókban.",
+    "version": "Verzió",
+    "show": "Részletek",
+    "groups": {
+      "new": "Új",
+      "improved": "Fejlesztések",
+      "fixed": "Javítások",
+      "other": "Változások"
+    },
+    "older": "A régebbi verziók és minden verzió telepítője a <a href='{releases}'>GitHubon</a> van."
+  },
+  "contact": {
+    "title": "Kapcsolat és visszajelzés: ClipShift",
+    "desc": "Jelents be hibát, javasolj funkciót, vagy kérdezz a ClipShiftről. Bizalmas biztonsági bejelentéseket is szívesen fogadunk.",
+    "h1": "Kapcsolat és visszajelzés",
+    "lead": "A ClipShift nyíltan, a GitHubon készül. Minden bejelentés segít.",
+    "cards": [
+      {
+        "icon": "bug",
+        "h": "Hiba bejelentése",
+        "p": "Valami nem működik? Írd le, mit csináltál és mi történt.",
+        "btn": "Hiba bejelentése",
+        "href": "{bug}"
+      },
+      {
+        "icon": "bulb",
+        "h": "Ötlet javaslása",
+        "p": "Egy hiányzó funkció, egy játék, amivel játszol, egy nyelv, amit javítanunk kellene.",
+        "btn": "Ötlet javaslása",
+        "href": "{idea}"
+      },
+      {
+        "icon": "shield",
+        "h": "Biztonsági probléma",
+        "p": "Biztonsági problémát találtál? Kérjük, bizalmasan jelentsd, ne nyilvános hibajegyben.",
+        "btn": "Bizalmas bejelentés",
+        "href": "{security}"
+      },
+      {
+        "icon": "mail",
+        "h": "Ez a weboldal és az adatvédelem",
+        "p": "Kérdések erről a weboldalról, az adatvédelmi szabályzatról vagy a feltételekről.",
+        "btn": "Kérdés a weboldalról",
+        "href": "{site_issues}"
+      }
+    ],
+    "app_note": "<b>Az appban:</b> a Beállítások → Névjegy → <b>Visszajelzés küldése</b> (minden hibaüzenetben is) kitölti neked az app verzióját és a rendszeredet.",
+    "privacy_note": "A GitHub-hibajegyek nyilvánosak. Kérjük, ne tegyél bele privát videókat, privát tartalomra mutató linkeket, jelszavakat vagy személyes adatokat tartalmazó naplófájlokat. A posztoláshoz ingyenes GitHub-fiók kell."
+  },
+  "privacy": {
+    "title": "Adatvédelmi szabályzat: ClipShift",
+    "desc": "Hogyan kezeli a ClipShift az adataidat: minden a gépeden marad, nincs szerver és nincs követés. A YouTube API-adatok használata elmagyarázva.",
+    "h1": "Adatvédelmi szabályzat",
+    "summary_h": "Röviden",
+    "summary": "<ul><li>A ClipShift a gépeden fut. Nincs szervere, fiókja és követése.</li><li>A videóid, átirataid, klipjeid és YouTube-adataid a gépeden maradnak. A ClipShift készítői semmit sem kapnak meg ezekből.</li><li>Az app csak az általad indított dolgokhoz megy online: letöltések, frissítések és megosztás YouTube-ra, TikTokra vagy Instagramra.</li><li>A YouTube nem kötelező. Bontsd a kapcsolatot a Beállításokban, vagy vond vissza a hozzáférést a Google-fiókodban.</li><li>Semmi nem kerül megosztásra, amíg meg nem nyomod a <b>Megosztás</b> gombot, vagy te magad be nem kapcsolod a <b>Robotpilótát</b>. A Robotpilóta alapból ki van kapcsolva, és csak a YouTube-ra oszt meg.</li></ul>",
+    "channel_h": "Csatornastílus: mit olvas a YouTube-csatornádról",
+    "channel": "<ul><li><b>Mit:</b> a saját csatornádon lévő videók címét, leírását, címkéit, megtekintésszámát, hosszát, kategóriáját, közzétételi dátumát és láthatóságát (azokét is, amelyeket nem a ClipShiftszel töltöttél fel), valamint a csatornád nevét, azonosítóját és videóinak számát. Nem olvassa a hozzászólásaidat, a feliratkozóidat, az előzményeidet és mások csatornáit, és semmit nem változtat meg.</li><li><b>Miért:</b> hogy megtanulja, hogyan írsz, és a ClipShift által javasolt címek, leírások és címkék rád hasonlítsanak. Semmi másra.</li><li><b>Mikor:</b> csak miután te magad elindítottad az elemzést a Stúdió → Márkacsomag → Csatornastílus alatt. Utána hetente egyszer frissül, amíg a YouTube csatlakoztatva van.</li><li><b>Engedély:</b> <code>youtube</code>, ez az egyetlen engedély, amelyet a ClipShift a Google-tól kér.</li><li><b>Hol tárolódik:</b> csak a te gépeden, a ClipShift beállítási mappájában. Mi soha nem kapjuk meg.</li><li><b>Mikor törlődik:</b> azonnal, amikor bontod a YouTube-kapcsolatot; 7 nappal azután, hogy a Google megszüntette a bejelentkezést, ha nem csatlakozol újra; és mindig, ha 30 napig nem frissült. Minden, ami belőle készült (az elemzés, az összefoglaló és a példacímek), vele együtt törlődik. Csak a saját kezűleg beírt jegyzeteid és szabályaid maradnak meg.</li></ul>",
+    "own_h": "Saját Zernio- vagy Upload-Post-kulcs (nem kötelező)",
+    "own": "<p>Ha szeretné, a SharkyClips a Zernión át tesz közzé Instagramon és TikTokon, az Upload-Poston át pedig egy Facebook-oldalon. Ez ki van kapcsolva, amíg Ön fiókot nem nyit ott, és be nem illeszti a saját kulcsát itt: Beállítások → Fiókok.</p><ul><li><b>Mit küld el:</b> csak akkor, amikor oda oszt meg: a videót, a borítóképét, a szöveget a hashtagekkel, az adott bejegyzéshez választott beállításokat és azt, hogy melyik fiókra megy.</li><li><b>Mit olvas:</b> mely fiókokat kötötte össze ott, hány ingyenes közzététel maradt, és hogy fent van-e a bejegyzése.</li><li><b>A YouTube-adatai soha nem mennek ezen az úton.</b></li><li><b>A kulcs</b> titkosítva marad a számítógépén, és csak a saját szolgáltatásához jut el.</li><li><b>Kikapcsolás:</b> kattintson a Leválasztás gombra a Beállítások → Fiókok kártyáján. A kulcs azonnal törlődik a számítógépéről.</li><li><b>A szolgáltatások adatvédelmi szabályzatai:</b> <a href=\"https://zernio.com/privacy-policy\">Zernio</a>, <a href=\"https://www.upload-post.com/data-and-privacy-policy/\">Upload-Post</a></li></ul>"
+  },
+  "terms": {
+    "title": "Felhasználási feltételek: ClipShift",
+    "desc": "Az ingyenes, nyílt forráskódú ClipShift app (MIT-licenc) és az opcionális YouTube-kapcsolat felhasználási feltételei.",
+    "h1": "Felhasználási feltételek",
+    "summary_h": "Röviden",
+    "summary": "<ul><li>A ClipShift ingyenes, nyílt forráskódú szoftver (MIT-licenc).</li><li>Csak olyan videót, zenét és logót használj, amely a tiéd, vagy amelyet használhatsz. Te felelsz azért, amit posztolsz.</li><li>Az MI címei és szövegei javaslatok: posztolás előtt ellenőrizd őket.</li><li>Az app mindenféle garancia nélkül érhető el. Készíts mentést a számodra fontos videókról.</li></ul>"
+  },
+  "notfound": {
+    "title": "Az oldal nem található: ClipShift",
+    "h1": "Az oldal nem található",
+    "p": "Ez az oldal nem létezik (már).",
+    "back": "Kezdőlap"
+  },
+  "offer": {
+    "title": "Nyilvános ajánlat: ClipShift Pro",
+    "desc": "A ClipShift Pro nyilvános ajánlata (licencszerződése): eladói adatok, ár, fizetés, kulcsszolgáltatás és visszatérítési feltételek.",
+    "h1": "Nyilvános ajánlat",
+    "summary_h": "Röviden",
+    "summary": "<ul><li>Eladó: Yakovlev Aleksey Mikhailovich, self-employed (NPD), INN 781102320354, alexmijack@gmail.com (önálló, NPD).</li><li>A ClipShift Pro 30 napig korlátlan renderelést, 4K-t, GPU-exportot, kötegelt CLI-t, Premiere/DaVinci XML-t és egyéni betűtípusokat kínál.</li><li>Ár: 499 &#8381; (Oroszország, Robokassa) vagy $11 (a világ többi része, Paddle). Nincs automatikus hosszabbítás.</li><li>A licenckulcs fizetés után 24 órán belül (általában percek alatt) e-mailben megérkezik. Visszatérítés: a kulcs elküldése előtt, illetve ha a kulcs nem érkezik meg vagy nem működik. A kötelező érvényű teljes szöveg alább oroszul olvasható.</li></ul>"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "language": "pl",
+  "_note": "Style references for the title prompt. \"gaming\" is game-neutral (1.2.25 punchy style: 1-2 CAPS key words, one emoji at the end, formulas shock / question / nobody_expected / number / story / punchy); \"gaming.<game id>\" examples are shown only for that game. Edit freely; the LLM copies the tone, not the content.",
+  "gaming": [
+    {
+      "text": "CLUTCH 1v4 w ostatniej sekundzie, czat oszalał 😱",
+      "style": "shock"
+    },
+    {
+      "text": "Sam się nie spodziewałem tego ACE 💀",
+      "style": "nobody_expected"
+    },
+    {
+      "text": "Jak jedna kula ODWRÓCIŁA całą rundę?",
+      "style": "question"
+    },
+    {
+      "text": "3 kille w 3 sekundy, drużyna zamilkła",
+      "style": "number"
+    },
+    {
+      "text": "Wszyscy uciekli, ja zostałem i wtedy stało się to 👀",
+      "style": "story"
+    },
+    {
+      "text": "Dla takich CLUTCHY gram w tę grę 🔥",
+      "style": "punchy"
+    },
+    {
+      "text": "Czy to naprawdę była moja wina w tej rundzie?",
+      "style": "question"
+    },
+    {
+      "text": "Odwróciłem mecz w ostatnich 10 sekundach",
+      "style": "number"
+    },
+    {
+      "text": "Jeden mały błąd i cała gra się zmieniła",
+      "style": "story"
+    },
+    {
+      "text": "Czat dalej w to nie wierzy 🤯",
+      "style": "punchy"
+    }
+  ],
+  "study": [
+    {
+      "text": "Pochodne są naprawdę aż tak proste",
+      "style": "calm"
+    },
+    {
+      "text": "Dlaczego w szkole nie uczą tego w ten sposób?",
+      "style": "question"
+    },
+    {
+      "text": "Liczby pierwsze w minutę",
+      "style": "punchy"
+    },
+    {
+      "text": "Ten jeden wzór, który musisz znać przed egzaminem",
+      "style": "curiosity"
+    },
+    {
+      "text": "Jak to zapamiętać bez wkuwania",
+      "style": "calm"
+    },
+    {
+      "text": "W tym zadaniu myli się większość osób",
+      "style": "curiosity"
+    },
+    {
+      "text": "Najlepszy trik, jaki pokazał mi nauczyciel",
+      "style": "story"
+    },
+    {
+      "text": "Dlaczego niebo jest niebieskie, w skrócie",
+      "style": "calm"
+    },
+    {
+      "text": "Ułamki to dla ciebie koszmar? Zobacz to",
+      "style": "punchy"
+    },
+    {
+      "text": "Jaki jest największy błąd przy robieniu notatek?",
+      "style": "question"
+    }
+  ],
+  "music": [
+    {
+      "text": "Wszedł refren i dostałem ciarek",
+      "style": "story"
+    },
+    {
+      "text": "Ten fragment nie jest łatwy do zaśpiewania na żywo",
+      "style": "calm"
+    },
+    {
+      "text": "Publiczność zaśpiewała to przede mną",
+      "style": "story"
+    },
+    {
+      "text": "Melodia ze studia o 3 w nocy",
+      "style": "curiosity"
+    },
+    {
+      "text": "Tego dropu się nie spodziewałeś",
+      "style": "punchy"
+    },
+    {
+      "text": "Czy mój głos wyciągnie tę nutę?",
+      "style": "question"
+    },
+    {
+      "text": "Pierwszy raz gram tę piosenkę akustycznie",
+      "style": "calm"
+    },
+    {
+      "text": "Zaczęła się solówka na gitarze i wszyscy ucichli",
+      "style": "story"
+    },
+    {
+      "text": "Ten bit zrobiłem w 10 minut",
+      "style": "punchy"
+    },
+    {
+      "text": "Znasz historię tej piosenki?",
+      "style": "question"
+    }
+  ]
+}

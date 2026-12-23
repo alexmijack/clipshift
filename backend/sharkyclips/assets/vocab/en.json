@@ -1,0 +1,6 @@
+{
+ "_note": "1.2.78 built-in English caption vocabulary (vocab.py): stream slang Whisper often spells differently.",
+ "terms": ["GG", "EZ", "noob", "tryhard", "headshot", "clutch", "one tap", "pog", "poggers", "copium",
+           "OP", "nerf", "buff", "meta", "smurf", "carry", "flank", "rotate", "lobby", "chat", "stream"],
+ "fix": {"pogchamp": "PogChamp", "copeium": "copium"}
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — ClipShift</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .bg-mesh {
+            background: radial-gradient(circle at 15% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 35%),
+                        radial-gradient(circle at 85% 75%, rgba(236, 72, 153, 0.1) 0%, transparent 35%);
+        }
+        .glass {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .prose {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+        .prose h2 {
+            color: #ffffff;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        .prose p {
+            margin-bottom: 1em;
+        }
+        .prose ul {
+            margin-bottom: 1em;
+            padding-left: 1.2em;
+        }
+        .prose li {
+            margin-bottom: 0.4em;
+        }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-200 selection:bg-indigo-500 selection:text-white bg-mesh">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 border-b border-white/5 bg-[#0f172a]/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="landing.html" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <span class="text-white font-black text-sm">CS</span>
+                    </div>
+                    <span class="text-xl font-black text-white tracking-tighter">ClipShift</span>
+                </a>
+                <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+                    <a href="#features" class="hover:text-white transition">Возможности</a>
+                    <a href="#pricing" class="hover:text-white transition">Тарифы</a>
+                    <a href="#faq" class="hover:text-white transition">Вопросы</a>
+                    <a href="#" class="bg-white text-[#0f172a] px-4 py-2.5 rounded-lg font-semibold hover:bg-indigo-50 transition shadow-md">Купить Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <section class="pt-32 pb-24 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass p-8 sm:p-12 rounded-2xl mb-12">
+            <h1 class="text-3xl font-black text-white mb-6">Политика конфиденциальности ClipShift</h1>
+            <p class="text-slate-400 mb-6">Последнее обновление: 16 декабря 2026 г.</p>
+
+            <div class="prose">
+                <p>Мы уважаем вашу конфиденциальность. Эта политика объясняет, какая информация собирается при использовании ClipShift.</p>
+
+                <h2>1. Какие данные мы собираем</h2>
+                <ul>
+                    <li><strong>Видео и проекты:</strong> хранятся только на вашем компьютере. Мы не загружаем их на свои серверы.</li>
+                    <li><strong>Лицензия:</strong> при покупке Pro мы храним ваш email и статус подписки (через нашу платёжную систему).</li>
+                    <li><strong>Настройки приложения:</strong> язык, тема, пути к папкам — хранятся локально на вашем диске.</li>
+                </ul>
+
+                <h2>2. Что мы НЕ собираем</h2>
+                <ul>
+                    <li>Мы не смотрим ваши видео.</li>
+                    <li>Мы не передаём данные третьим лицам.</li>
+                    <li>Мы не показываем рекламу.</li>
+                    <li>Не требуется создавать аккаунт для использования бесплатной версии.</li>
+                </ul>
+
+                <h2>3. Платежи</h2>
+                <p>Оплата проходит через платёжную систему (Paddle или аналогичную). Мы не видим номера вашей банковской карты — они обрабатываются платёжным провайдером.</p>
+
+                <h2>4. Хранение данных</h2>
+                <p>Вся информация о проектах хранится в папке приложения на вашем компьютере (~/.sharkyclips). Вы можете удалить её в любое время.</p>
+
+                <h2>5. Контакты</h2>
+                <p>По вопросам конфиденциальности пишите на <a href="mailto:privacy@clipshift.app" class="text-indigo-400 hover:underline">privacy@clipshift.app</a>.</p>
+            </div>
+        </div>
+
+        <a href="landing.html" class="text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-2">
+            ← Назад на главную
+        </a>
+    </section>
+
+</body>
+</html>

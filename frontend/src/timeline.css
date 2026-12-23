@@ -1,0 +1,363 @@
+/* 1.2.93 Match timeline (components/MatchTimeline.tsx). Theme colours only (every preset, light + dark). */
+.mtl {
+  margin-top: 14px;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 14px);
+  background: var(--surface);
+  min-width: 0;
+}
+.mtl-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mtl-title {
+  margin: 0;
+  font-size: var(--fs-md, 15px);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+.mtl-tools {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.mtl-mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm, 13px);
+  margin-inline-end: 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+.mtl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.mtl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: max(12.5px, var(--fs-min, 0px));
+  line-height: 1.4;
+  cursor: pointer;
+}
+.mtl-chip[aria-pressed="false"] {
+  background: transparent;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.mtl-chip[aria-pressed="false"] .mtl-chip-dot {
+  opacity: 0.45;
+}
+.mtl-chip-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--k, var(--muted));
+  color: var(--on-k, var(--on-mark));
+  font-size: max(11px, var(--fs-min, 0px));
+  font-weight: 800;
+}
+.mtl-chip.k-clips .mtl-chip-dot {
+  border-radius: 4px;
+  height: 10px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+}
+
+/* the strip: axis + lanes, every mark placed with transform */
+.mtl-strip {
+  position: relative;
+  margin-top: 6px;
+  height: 128px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: pan-y;
+  contain: layout paint;
+}
+.mtl-axis {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.mtl-axis span {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  font-size: max(10.5px, var(--fs-min, 0px));
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  padding-inline-start: 3px;
+  border-inline-start: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+.mtl-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.lane-game {
+  top: 22px;
+  height: 30px;
+}
+.lane-clips {
+  top: 56px;
+  height: 14px;
+}
+.lane-marks {
+  top: 74px;
+  height: 24px;
+}
+.lane-voice {
+  top: 100px;
+  height: 24px;
+}
+.mtl-mark {
+  position: absolute;
+  top: 0;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  display: grid;
+  place-items: center;
+  background: var(--k, var(--muted));
+  color: var(--on-k, var(--on-mark));
+  cursor: pointer;
+  will-change: transform;
+}
+.lane-game .mtl-mark {
+  top: 3px;
+}
+.lane-marks .mtl-mark,
+.lane-voice .mtl-mark {
+  width: 20px;
+  height: 20px;
+  left: -10px;
+  top: 2px;
+}
+.mtl-mark svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mtl-mark.k-ace svg,
+.mtl-mark.k-baron svg,
+.mtl-mark.k-dragon svg,
+.mtl-mark.k-first_blood svg,
+.mtl-chip.k-ace svg,
+.mtl-chip.k-baron svg,
+.mtl-chip.k-dragon svg,
+.mtl-chip.k-first_blood svg {
+  fill: currentColor;
+  stroke-width: 1;
+}
+.mtl-chip svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mtl-n[data-n]::before {
+  content: attr(data-n);
+}
+.mtl-n {
+  font-size: max(11px, var(--fs-min, 0px));
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* each kind its own colour */
+.k-kill { --k: var(--chart-1); --on-k: var(--on-mark); }
+.k-death { --k: var(--strong); --on-k: var(--surface); }
+.k-multikill { --k: var(--gold); --on-k: var(--on-mark-dark); }
+.k-ace { --k: var(--chart-3); --on-k: var(--on-mark); }
+.k-baron { --k: var(--chart-2); --on-k: var(--on-mark); }
+.k-dragon { --k: var(--danger); --on-k: var(--on-danger); }
+.k-first_blood { --k: var(--danger-fill); --on-k: var(--on-danger); }
+.k-talk { --k: var(--accent-9); --on-k: var(--on-mark); }
+.k-laugh { --k: var(--success); --on-k: var(--on-mark); }
+.k-shout { --k: var(--warn); --on-k: var(--on-mark-dark); }
+.k-marker { --k: var(--text); --on-k: var(--surface); }
+
+/* yours: a ring and full colour; your team: softer; the enemy: hollow (outline only) */
+.mtl-mark.s-me {
+  box-shadow: 0 0 0 2px var(--surface-2), 0 0 0 4px var(--k);
+  z-index: 2;
+}
+.mtl-mark.s-enemy,
+.mtl-mark.s-other {
+  background: var(--surface);
+  color: var(--k);
+  border-color: var(--k);
+  border-style: dashed;
+}
+.mtl-mark.s-other {
+  border-style: solid;
+}
+.mtl-mark.is-group {
+  border-radius: 8px;
+  width: 26px;
+  left: -13px;
+  background: var(--surface-3);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  opacity: 1;
+}
+.mtl-mark.is-active {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  z-index: 3;
+}
+.mtl-mark:hover {
+  z-index: 4;
+}
+.mtl-mark:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  z-index: 4;
+}
+.mtl-clip {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  height: 12px;
+  padding: 0;
+  border-radius: 4px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  cursor: pointer;
+}
+.mtl-clip.is-manual {
+  background: var(--accent-4);
+  border-color: var(--accent-8);
+}
+.mtl-clip:hover {
+  background: var(--gold);
+}
+.mtl-head-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--focus);
+  pointer-events: none;
+  will-change: transform;
+  z-index: 5;
+}
+.mtl-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% 0;
+  margin-left: 0;
+  max-width: 260px;
+  padding: 1px 8px;
+  border-radius: 0 0 6px 6px;
+  line-height: 16px;
+  background: var(--tip-bg);
+  color: var(--on-media);
+  font-size: max(12px, var(--fs-min, 0px));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 6;
+}
+.mtl-scroll {
+  width: 100%;
+  margin: 6px 0 0;
+}
+.mtl-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.mtl-now {
+  margin: 0;
+  font-size: var(--fs-sm, 13px);
+  font-weight: 600;
+  color: var(--text);
+  min-height: 1.2em;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.mtl-hint {
+  font-size: max(12px, var(--fs-min, 0px));
+}
+.mtl-empty {
+  margin: 6px 0 0;
+  font-size: max(12.5px, var(--fs-min, 0px));
+}
+@media (max-width: 640px) {
+  .mtl-hint {
+    display: none;
+  }
+}
+
+/* Easy project page: the full video above the strip */
+.ez-match {
+  margin-top: 28px;
+}
+.ez-match-video {
+  margin-top: 10px !important;
+  display: block;
+  width: 100%;
+  max-width: 880px;
+  max-height: 46vh;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border-radius: var(--r-lg, 14px);
+  background: var(--media-bg);
+}
+/* 1.2.102: the full video + match timeline folded under the clips (one click opens it) */
+.ez-match-fold {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.ez-match-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  padding: 6px 2px;
+}
+.ez-match-fold > .ez-match {
+  margin-top: 12px;
+}

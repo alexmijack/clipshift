@@ -1,0 +1,707 @@
+{
+  "nav": {
+    "index": "Ana sayfa",
+    "features": "Özellikler",
+    "download": "İndir",
+    "faq": "SSS",
+    "updates": "Yenilikler",
+    "contact": "İletişim"
+  },
+  "ui": {
+    "skip": "İçeriğe geç",
+    "nav_label": "Ana menü",
+    "lang_label": "Dil",
+    "theme_toggle": "Koyu ve açık tema arasında geçiş yap",
+    "close": "Kapat",
+    "langhint": "Bu sayfa Türkçe olarak da var.",
+    "langhint_go": "Türkçe oku",
+    "og_alt": "ClipShift: uygulama bir yayın kaydını dikey kliplere çevirir"
+  },
+  "footer": {
+    "label": "Alt bilgi",
+    "license": "Ücretsiz ve açık kaynak (MIT)",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "feedback": "Geri bildirim gönder",
+    "source": "GitHub'da kaynak kodu",
+    "offer": "Teklif"
+  },
+  "common": {
+    "download_btn": "Windows için indir",
+    "download_sub": "Ücretsiz · {size} MB · sürüm {version}",
+    "new": "Yeni",
+    "english_binding": "Aşağıdaki tam metin İngilizcedir ve geçerli olan İngilizce metindir.",
+    "stars": "GitHub yıldızı",
+    "downloads": "indirme",
+    "sha_link": "SHA-256 sağlama değeri",
+    "months": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Nisan",
+      "Mayıs",
+      "Haziran",
+      "Temmuz",
+      "Ağustos",
+      "Eylül",
+      "Ekim",
+      "Kasım",
+      "Aralık"
+    ],
+    "date": "{d} {m} {y}",
+    "dur_min": "yaklaşık {m} dk",
+    "dur_h": "yaklaşık {h} sa {m} dk",
+    "dur_h0": "yaklaşık {h} sa",
+    "estimated": "{t} (tahmini)"
+  },
+  "home": {
+    "title": "ClipShift: yayın kesitlerini ücretsiz Shorts, TikTok ve Reels'e çevirin",
+    "desc": "ClipShift yayıncılar için ücretsiz bir uygulama. Twitch, YouTube veya Kick yayınındaki en iyi anları bulur ve paylaşmaya hazır dikey kliplere dönüştürür; hepsi kendi bilgisayarınızda. Filigran yok, sınır yok.",
+    "kick": "Kick ile çalışır",
+    "kick_more": "ayrıca Twitch, YouTube ve her video dosyası",
+    "h1": "Yayınınız girer, paylaşmaya hazır klipler çıksın.",
+    "lead": "ClipShift yayın kaydındaki en iyi anları bulur ve YouTube Shorts, TikTok ve Instagram Reels için dikey kliplere çevirir. Hepsi kendi bilgisayarınızda çalışır.",
+    "promise_label": "Neler var",
+    "promise": [
+      "%100 ücretsiz",
+      "Filigran yok",
+      "Sınır yok",
+      "Bilgisayarınızda çalışır"
+    ],
+    "see_features": "Neler yaptığını görün",
+    "hero_alt": "ClipShift: hazır klipleriyle bir yayın, en iyileri işaretli, ve tek bir Paylaş düğmesi",
+    "how_h": "Nasıl çalışır",
+    "how_lead": "Üç adım. Aradaki kurgu işini ClipShift yapar.",
+    "steps": [
+      {
+        "h": "Yayınını ekle",
+        "p": "Bir video dosyası bırakın ya da Twitch, YouTube veya Kick bağlantısı yapıştırın. ClipShift OBS klasöründeki en yeni kaydı da alabilir."
+      },
+      {
+        "h": "ClipShift klipleri yapar",
+        "p": "Gürültülü, komik ve heyecanlı anları bulur, temiz keser, altyazı ekler, küfürleri bipler ve başlıkları yazar."
+      },
+      {
+        "h": "Kontrol edin ve paylaşın",
+        "p": "Klipleri izleyin, istediğinizi değiştirin ve YouTube Shorts, TikTok ve Instagram Reels'e paylaşın."
+      }
+    ],
+    "demo_alt": "Video: ClipShift bir yayın kaydını hazır dikey kliplere dönüştürüp paylaşıyor",
+    "demo_cap": "Yayından klibe: solda yayın, sağda hazır klip. Sessiz, altyazılı.",
+    "captions": [
+      "Bir yayın kaydı bırakın ya da Twitch, YouTube veya Kick bağlantısı yapıştırın.",
+      "ClipShift en iyi anları bulur ve klipleri kendisi hazırlar.",
+      "Solda yayın, sağda hazır klip: 9:16 kesilmiş, altyazılı.",
+      "Klip cümleyle başlar ve biter, hiçbir cümle yarıda kesilmez.",
+      "Her klibe bir başlık ve puan verilir, en iyileri en üstte.",
+      "YouTube'a tek tık. TikTok ve Instagram: paylaşıma hazır."
+    ],
+    "gallery": [
+      {
+        "img": "easy-home",
+        "alt": "Video ya da bağlantı için büyük bir bırakma alanı olan ClipShift ana ekranı",
+        "cap": "Başlayın: bir video bırakın ya da bağlantı yapıştırın."
+      },
+      {
+        "img": "share",
+        "alt": "YouTube, TikTok ve Instagram ile her biri için açıklama içeren Paylaş penceresi",
+        "cap": "YouTube'a tek tık, diğerleri paylaşıma hazır."
+      },
+      {
+        "img": "quick-pick",
+        "alt": "Hızlı seç: tam ekran, paylaşılacağı gibi oynayan bir klip",
+        "cap": "Hızlı seç: kliplerinizi kaydırarak gezin."
+      }
+    ],
+    "feat_h": "Yayıncılar için yapıldı",
+    "cards": [
+      {
+        "icon": "wave",
+        "h": "Anları bulur",
+        "p": "Yüksek tepkiler, kahkahalar, sohbet patlamaları ve oyun içi olaylar sıralı tek bir klip listesine dönüşür."
+      },
+      {
+        "icon": "mute",
+        "h": "Bipler, kontrollü",
+        "p": "Küfürler 12 dilde biplenir ve her biten klip yeniden dinlenir."
+      },
+      {
+        "icon": "share",
+        "h": "Tek Paylaş düğmesi",
+        "p": "YouTube: tek tık. TikTok, Instagram, Facebook: video, kapak ve metin hazır, son adım sizde. Kendi ücretsiz Zernio hesabınızı bağlarsanız Instagram ve TikTok da otomatik paylaşılır."
+      },
+      {
+        "icon": "puzzle",
+        "h": "TikTok ve Instagram yardımcısı",
+        "p": "Edge, Chrome, Opera ve Brave için küçük bir tarayıcı eklentisi TikTok ve Instagram yüklemenizi doldurur. Siz kontrol edip Paylaş'a kendiniz basarsınız.",
+        "new": "1"
+      },
+      {
+        "icon": "game",
+        "h": "League of Legends maç verisi",
+        "p": "Kill'ler, çoklu kill'ler, ace'ler, ejderhalar ve baronlar siz oynarken not edilir ve tam o andan başlayan kliplere dönüşür.",
+        "new": "1"
+      },
+      {
+        "icon": "palette",
+        "h": "Temalar ve renkler",
+        "p": "Uygulama için üç renk teması (Klasik, Okyanus, Yüksek karşıtlık), koyu ya da açık, ve kendi vurgu renginiz."
+      }
+    ],
+    "all_features": "Tüm özellikler",
+    "yt_h": "ClipShift YouTube'u nasıl kullanır",
+    "yt_short": "YouTube'u bağlamak isteğe bağlıdır. Bağlarsanız ClipShift resmi YouTube API Hizmetlerini yalnızca seçtiğiniz klipleri yüklemek, yönetmek ve sonuçlarını size göstermek için kullanır. YouTube verileriniz bilgisayarınızda kalır.",
+    "yt_show": "İzinleri ve YouTube verilerinizin nasıl kullanıldığını göster",
+    "yt_html": "<p>YouTube'a yüklemek isteğe bağlıdır. Kanalınızı <b>Ayarlar → Hesaplar</b> bölümünden bağlarsanız ClipShift resmî YouTube API Hizmetleri'ni tam olarak şunlar için ve yalnızca siz istediğinizde kullanır:</p><div class='tablewrap'><table><thead><tr><th scope='col'>İşlem</th><th scope='col'>İzin (kapsam)</th><th scope='col'>Ne zaman</th></tr></thead><tbody><tr><td>Hazırladığınız bir klibi yüklemek (başlık, açıklama, etiketler, gizlilik, yayın zamanı, oynatma listesi, küçük resim); ayrıntılarını ya da yayın zamanını değiştirmek, erken yayınlamak veya herkese açık olmadan iptal ettiğinizde silmek; hangi kanalın bağlı olduğunu göstermek; <i>ClipShift ile</i> yüklenen videoların izlenme, beğeni ve gizlilik durumunu okumak</td><td><code>youtube</code></td><td><b>Paylaş</b>'a bastığınızda ya da bir klibi zamanladığınızda (bilgisayarınız açıkken önceden yüklenir), Kütüphanede düzenlediğinizde ya da iptal ettiğinizde, Ayarları açtığınızda ve uygulama çalışırken yaklaşık 6 saatte bir</td></tr><tr><td>Kanal Stili (isteğe bağlı): önerilen başlıklar size benzesin diye <i>kendi</i> kanalınızdaki videoların başlıklarını, açıklamalarını, etiketlerini, izlenme sayılarını, sürelerini, kategorilerini ve yayın tarihlerini okumak (ClipShift ile yüklenmeyenler dahil). Sadece okur</td><td><code>youtube</code></td><td><b>Stüdyo → Marka kiti → Kanal Stili</b> bölümünde analizi siz başlattığınızda, sonra YouTube bağlıyken haftada bir</td></tr><tr><td>Canlı sohbet (isteğe bağlı, varsayılan olarak kapalı): “!clip” işaretleri için <i>kendi</i> canlı yayınınızın sohbetini okumak. Sadece okur</td><td><code>youtube</code></td><td>Yalnızca siz açtıktan sonra, yayındayken</td></tr></tbody></table></div><p>Siz <b>Paylaş</b>'a basmadan ya da <b>Otopilot</b>'u kendiniz açmadan hiçbir şey paylaşılmaz. Otopilot varsayılan olarak kapalıdır ve yalnızca YouTube'a paylaşır.</p><p class='callout'>Bu veriler yalnızca sizin bilgisayarınızda saklanır ve yalnızca size sonuçlarını göstermek, <i>sizin</i> kanalınız için klip puanlarını iyileştirmek ve Kanal Stili'ni başlattıysanız size benzeyen başlıklar önermek için kullanılır. ClipShift'in sunucusu yoktur: geliştiriciler YouTube verilerinizi asla almaz, görmez ya da paylaşmaz ve hiçbir şey reklam için kullanılmaz. ClipShift başkalarının kanallarını, yorumlarını, abonelerini ya da izleme geçmişini asla okumaz. Yalnızca ClipShift ile yüklenen videoları ve yalnızca siz istediğinizde değiştirir ya da siler (örneğin zamanlanmış bir klibi düzenlediğinizde ya da iptal ettiğinizde).</p><p>Bağlantıyı istediğiniz zaman Ayarlar → Hesaplar bölümünden kesebilirsiniz (bu, Google'daki erişim jetonunu iptal eder) ya da erişimi <a href='https://myaccount.google.com/permissions'>Google hesap izinlerinden</a> kaldırabilirsiniz. Bağlanarak <a href='https://www.youtube.com/t/terms'>YouTube Hizmet Şartları</a>'nı kabul edersiniz; Google verilerini <a href='https://policies.google.com/privacy'>Google Gizlilik Politikası</a>'na göre işler. Tam <a href='{privacy}'>gizlilik politikamızı</a> ve <a href='{terms}'>kullanım koşullarımızı</a> okuyun.</p>",
+    "oss_h": "Ücretsiz, açık kaynak, gizli",
+    "oss_p": "ClipShift MIT lisanslıdır: abonelik yok, kredi yok, filigran yok. Hesap ve takip yok; videolarınız siz paylaşmadıkça bilgisayarınızda kalır. Kaynak kodu ve her sürüm <a href='{gh}'>GitHub</a>'da."
+  },
+  "results": {
+    "h": "Gerçek sonuçlar",
+    "lead": "Her çift, uzun yayından bir anı ve ClipShift'in o andan kendi başına yaptığı klipteki aynı anı gösterir: kesilmiş, 9:16'ya çevrilmiş, altyazılı ve başlıklı.",
+    "before": "Yayın",
+    "after": "Hazır klip",
+    "before_alt": "16:9 yayın kaydından bir kare, {time}",
+    "after_alt": "Hazır 9:16 klipteki aynı an: {title}",
+    "items": [
+      {
+        "time": "4:39",
+        "title": "One grenade, triple kill! What did I see? 🤯",
+        "why": "Yüksek sesli tepki, sohbet patlaması (14 kat fazla mesaj) ve \"what the hell\" yüzünden seçildi. Puan 93."
+      },
+      {
+        "time": "1:11",
+        "title": "One versus three? I pulled off a CLUTCH! 😱",
+        "why": "1'e 3 geri dönüş: yüksek ses, 12 kat hızlı sohbet, \"no way\" ve \"clutch\". Puan 78."
+      },
+      {
+        "time": "5:28",
+        "title": "Did that last throw really just win the game?",
+        "why": "Kazanma anı: kısa bir sessizlik, ardından bağırış ve \"let's go\". Puan 85."
+      },
+      {
+        "time": "0:21",
+        "title": "Did you really see that double elimination happen?",
+        "why": "Çifte leş: \"oh my god\", yüksek sesli tepki ve 11 kat hızlı sohbet. Puan 82."
+      },
+      {
+        "time": "2:53",
+        "title": "Zero armor, reckless run, barely alive! 😱",
+        "why": "Boss'tan panik kaçış. Küfür biplendi ve altyazıda gizlendi. Puan 64."
+      },
+      {
+        "time": "3:51",
+        "title": "Practiced all week, then finally landed it",
+        "why": "Bütün hafta çalışılan atlayış: sohbette \"yes!\" ve \"LETS GOOO\". Puan 75."
+      }
+    ],
+    "note": "Demo yayınımızdan yapıldı (çizilmiş bir oyun, bilgisayar sesi ve üretilmiş bir sohbet); gerçek bir kişi, oyun veya kanal yok. Elle hiçbir düzenleme yapılmadı."
+  },
+  "compare": {
+    "h": "ClipShift ve diğerleri",
+    "lead": "Bilgiler her ürünün resmi sitesinden, {date} tarihinde kontrol edildi. Fiyatlar ABD doları, vergi hariç. Planlar değişir; karar vermeden önce kendi sayfalarına bakın.",
+    "corner": "Özellik",
+    "rows": [
+      [
+        "Fiyat",
+        "Ücretsiz (açık kaynak, MIT lisansı)",
+        "Ücretsiz deneme; Premium ayda 24,99 $ veya yılda 179,99 $",
+        "Ücretsiz plan; ücretli planlar ayda 15 $'dan başlar",
+        "Ücretsiz plan; ücretli planlar ayda 15 $ veya yılda 150 $'dan başlar"
+      ],
+      [
+        "Filigran",
+        "Hiçbir zaman",
+        "Ücretsiz dışa aktarımlarda",
+        "Ücretsiz planda",
+        "Yalnızca ücretsiz bir klip ücretli özellik kullanırsa"
+      ],
+      [
+        "Klip sınırı",
+        "Yok",
+        "Ücretsiz: yakın tarihli bir yayının kliplerine önizleme; Premium: sınırsız yapay zekâ kliplemesi",
+        "Ücretsiz: ayda 60 işleme dakikası, dosyalar 3 gün saklanır",
+        "Dakika sınırı yok; tüm yayını yapay zekâyla klipleme Creator planından (ayda 27 $); ücretsiz dışa aktarım 720p"
+      ],
+      [
+        "Videonuz nerede işlenir",
+        "Bilgisayarınızda: hiçbir şey yüklenmez",
+        "Çevrim içi: yapay zekâ düzenlemesi bulutta çalışır",
+        "Çevrim içi: dosya yüklersiniz veya bağlantı yapıştırırsınız",
+        "Çevrim içi: dosya yüklersiniz veya bağlantı yapıştırırsınız"
+      ],
+      [
+        "Ne gerekir",
+        "8 GB RAM'li Windows 10 veya 11 bilgisayar (macOS: daha az test edildi)",
+        "Tarayıcı ve hesap",
+        "Tarayıcı ve hesap",
+        "Tarayıcı ve hesap"
+      ],
+      [
+        "Oyunu tanıyan algılama",
+        "Delta Force ve League of Legends'ta oyun ekranını okur; diğer oyunlarda ses, konuşma ve sohbetten",
+        "3.000'den fazla oyun, her oyun kategorisine göre ayarlı",
+        "Belirtilmemiş",
+        "Belirtilmemiş"
+      ],
+      [
+        "Kick",
+        "Kick videoları ve sohbet kayıtları",
+        "Kick yayınlarını içe aktarır",
+        "Kick bağlantıları desteklenir",
+        "Ücretsiz planda Kick klipleri; tüm Kick yayınları Creator planından"
+      ],
+      [
+        "Küfür bipleme",
+        "12 dilde otomatik, her klip yeniden kontrol edilir",
+        "Belirtilmemiş",
+        "Pro planından (ayda 29 $)",
+        "Otomatik kelime sansürü (plan açıkça belirtilmemiş)"
+      ],
+      [
+        "Diller",
+        "12 (uygulama, konuşma tanıma ve altyazı)",
+        "Altyazı için belirtilmemiş; sesli komutlar İngilizce",
+        "Altyazı için 25'ten fazla",
+        "Altyazı için 90'dan fazla"
+      ]
+    ],
+    "note": "\"Belirtilmemiş\", resmi sayfalarında bulamadığımız anlamına gelir. Yanlış veya eski bir bilgi mi var? İletişim sayfasından bize yazın, düzeltelim.",
+    "sources": "Kaynaklar ({n} resmi sayfa)"
+  },
+  "features": {
+    "title": "Özellikler: ClipShift, ücretsiz yayın klipleyici",
+    "desc": "ClipShift'in yaptığı her şey: öne çıkan anları bulma, League of Legends maç verisi, Hızlı seç, maç zaman çizelgesi, küfür bip'leme, altyazılar, YouTube, TikTok ve Reels için tek Paylaş, doğal başlıklar ve 12 dil.",
+    "h1": "ClipShift'in yaptığı her şey",
+    "lead": "Uzun bir yayından sonuna kadar izlenen kliplere, tek ve sade bir ekranda.",
+    "sections": [
+      {
+        "id": "moments",
+        "eyebrow": "En iyi anlar",
+        "h": "Paylaşmaya değer anları bulur",
+        "p": "ClipShift bir kurgucu gibi dinler ve okur.",
+        "items": [
+          "Ses yüksekliği, kahkaha, bağırma ve tepki kelimeleri",
+          "Sohbet tekrarındaki patlamalar (Twitch, YouTube, Kick)",
+          "Klip kenarları kelimelere oturur, asla cümle ortasında kesmez",
+          "Yerel bir yapay zekâ her klibe puan verir ve başlık yazar"
+        ],
+        "img": "timeline",
+        "alt": "Videonun altındaki maç zaman çizelgesi: kill'ler, hedefler ve konuşma anları"
+      },
+      {
+        "id": "games",
+        "eyebrow": "Oyunlar",
+        "h": "Oyununuzu tanır",
+        "p": "League of Legends'ta siz oynarken maçı not eder. Delta Force ve League of Legends ekrandan da okunur.",
+        "items": [
+          "Oyunun bilgisayarınızdaki kendi verisinden kill'ler, çoklu kill'ler, ace'ler, ejderhalar ve baronlar",
+          "Videonun altında maç zaman çizelgesi: bir ana tıklayın, klibini alın",
+          "Şampiyonunuzu ve ne olduğunu söyleyen başlıklar",
+          "Valorant, CS2 ve Fortnite gibi 13 oyun daha beta aşamasında"
+        ],
+        "icon": "game",
+        "aside": "Diğer oyunlar da çalışır: anlar o zaman sesinizden, oyun sesinden ve sohbetten gelir."
+      },
+      {
+        "id": "editing",
+        "eyebrow": "Kurgu",
+        "h": "Paylaşmaya hazır klipler",
+        "p": "Üstte yüz kameranız, altta oyun olan 9:16 video.",
+        "items": [
+          "Kelime kelime altyazı, sağdan sola diller de",
+          "Küfürler 12 dilde biplenir ve her klip yeniden kontrol edilir",
+          "Akıllı yakınlaştırma, anlık tekrar ve sohbet balonları",
+          "Metinden kurgu: kelimeleri silerek kesin"
+        ],
+        "icon": "mute",
+        "aside": "Hâlâ duyulan bir küfür içeren klip, siz dinleyene kadar otomatik paylaşımdan geri tutulur."
+      },
+      {
+        "id": "simple",
+        "eyebrow": "Tek ekran",
+        "h": "Bırak, işaretle, paylaş",
+        "p": "Bir video bırakın, en iyi klipler işaretli gelsin. İstemediklerinizin işaretini kaldırın ve Paylaş'a basın.",
+        "items": [
+          "En iyi klipler sizin için işaretlenir",
+          "Düzenle: canlı önizleme, üç başlık fikri, ağır çekim tekrar, daha kısa ya da daha uzun kesim",
+          "Yayından sonra kendiliğinden klipler (OBS klasörü ya da kanalınız)",
+          "Oynarken anları işaretleyin: Ctrl+Alt+C ya da \"klip al\" de"
+        ],
+        "img": "easy-project",
+        "alt": "Klip kartlarıyla proje sayfası, en iyileri işaretli, ve Paylaş düğmesi"
+      },
+      {
+        "id": "share",
+        "eyebrow": "Paylaşım",
+        "h": "YouTube'a tek tık, diğerleri paylaşıma hazır",
+        "p": "YouTube: tek tık. TikTok, Instagram, Facebook: video, kapak ve metin hazır, son adım sizde. Kendi ücretsiz Zernio hesabınızı bağlarsanız Instagram ve TikTok da otomatik paylaşılır.",
+        "items": [
+          "Her platform için sınırları kontrol edilmiş bir açıklama",
+          "Hemen paylaşın ya da bir zaman seçin",
+          "YouTube'u bir kez bağlayın, gerisini kendisi yükler",
+          "Paylaştıklarınızın geçmişi; hiçbir şey iki kez paylaşılmaz"
+        ],
+        "img": "share",
+        "alt": "Üç platformlu Paylaş penceresi"
+      },
+      {
+        "id": "helper",
+        "eyebrow": "TikTok ve Instagram",
+        "h": "ClipShift Yardımcısı yüklemenizi doldurur",
+        "new": "1",
+        "p": "Küçük bir tarayıcı eklentisi. ClipShift TikTok ya da Instagram yükleme sayfasını tarayıcınızda açar, Yardımcı da videoyu ve açıklamayı yerine koyar.",
+        "items": [
+          "Paylaş'tan önce durur: kontrol eder ve kendiniz paylaşırsınız",
+          "Microsoft Edge, Opera, Opera GX ve Brave'de kendiliğinden çalışır; Google Chrome bir kurulum adımı ister",
+          "Yalnızca TikTok ve Instagram sayfalarında çalışır",
+          "Yalnızca bilgisayarınızdaki ClipShift ile konuşur, başka hiçbir şeyle"
+        ],
+        "icon": "puzzle",
+        "aside": "Hiçbir şifre saklanmaz ya da sizin yerine yazılmaz: TikTok'a bir kez kendiniz giriş yaparsınız."
+      },
+      {
+        "id": "slideshow",
+        "eyebrow": "Fotoğraflar",
+        "h": "Fotoğraf slayt gösterisi",
+        "p": "100 fotoğrafa kadarını dikey bir videoya çevirin: önce-sonra için birebir.",
+        "items": [
+          "Önce, Süreç, Sonuç gibi etiketler kendi dilinizde",
+          "Her fotoğrafta yavaş, yumuşak bir yakınlaştırma ve yumuşak geçişler",
+          "Kendi müziğiniz, sonunda ClipShift logosu",
+          "Aynı Paylaş düğmesiyle paylaşılır"
+        ],
+        "icon": "photos",
+        "aside": "Önce ve sonra videoları için: oda yenileme, bir çizim, bir antrenman."
+      },
+      {
+        "id": "quickpick",
+        "eyebrow": "Seçim",
+        "h": "Hızlı seç ve \"Neden bu puan?\"",
+        "new": "1",
+        "p": "Kliplerinizi tek tek, tam ekranda, tam da paylaşılacakları gibi gezin.",
+        "items": [
+          "Seçmek için sağa, geçmek için sola, başlık fikirleri için yukarı kaydırın",
+          "Tek tuşla geri alın; geçilen klipler asla silinmez",
+          "Bir puana dokunun, neyden oluştuğunu görün",
+          "Başka bir kesim gerçekten daha yüksek puan alıyorsa tek dokunuşla düzeltme"
+        ],
+        "img": "quick-pick",
+        "alt": "Hızlı seç: tam ekran bir klip, Seç ve Geç düğmeleri"
+      },
+      {
+        "id": "languages",
+        "eyebrow": "Diller",
+        "h": "12 dil",
+        "p": "Uygulama, konuşma tanıma, başlıklar ve altyazılar.",
+        "items": [
+          "English, Türkçe, Español, Português (Brasil), Deutsch, Français, Magyar, Polski",
+          "Русский, العربية (sağdan sola), 中文, 日本語",
+          "Başlıklar konuşulandan farklı bir dilde olabilir",
+          "Altyazılar zamanlamaları korunarak çevrilir"
+        ],
+        "icon": "lang",
+        "aside": "Konuşma tanıma (Whisper) ve yapay zekâ her dilde sizin bilgisayarınızda çalışır."
+      },
+      {
+        "id": "lowend",
+        "eyebrow": "Her bilgisayar",
+        "h": "Normal bilgisayarlarda çalışır",
+        "p": "Oyuncu bilgisayarı gerekmez. ClipShift donanımınızı kontrol eder ve doğru kurulumu seçer.",
+        "items": [
+          "NVIDIA ekran kartı çok hızlandırır",
+          "Eski bilgisayarlar ve ekran kartsız dizüstüler için Hafif mod",
+          "Sessiz mod siz oynarken ya da tam ekran izlerken bekler",
+          "Kapanan uygulama kaldığı yerden devam eder"
+        ],
+        "icon": "cpu",
+        "aside": "Ekran kartı olmayan küçük, 2 çekirdekli bir dizüstünde 17 dakikalık bir video Hafif modda yaklaşık 16 dakika sürer."
+      },
+      {
+        "id": "private",
+        "eyebrow": "Gizlilik",
+        "h": "Baştan gizli",
+        "p": "ClipShift sunucusu yok.",
+        "items": [
+          "Konuşma tanıma ve yapay zekâ bilgisayarınızda çalışır",
+          "Hesap yok, analiz yok, reklam yok",
+          "Girişleriniz bilgisayarınızda şifreli saklanır",
+          "Videolarınız yalnızca siz paylaşınca bilgisayarınızdan çıkar"
+        ],
+        "icon": "lock",
+        "aside": "Tam <a href='{privacy}'>gizlilik politikasını</a> okuyun."
+      }
+    ]
+  },
+  "download": {
+    "title": "ClipShift'i Windows için indir (ücretsiz)",
+    "desc": "Windows 10 ve 11 için ücretsiz ClipShift kurulum dosyası veya macOS için install.sh. Ayrıntılı sistem gereksinimleri, işlem süreleri, SHA-256 sağlama değerleri ve SmartScreen mesajı için yardım.",
+    "h1": "ClipShift'i indir",
+    "lead": "İçinde her şey olan tek bir kurulum. Yönetici izni yok, ek program yok.",
+    "all_releases": "Tüm sürümler",
+    "facts": [
+      "Sürüm {version}",
+      "Yaklaşık {size} MB",
+      "Windows 10 / 11, 64 bit",
+      "Ücretsiz, hesap yok"
+    ],
+    "sha_label": "{file} için SHA-256",
+    "sha_how_win": "İndirdiğiniz dosyayı kontrol etmek için PowerShell'de {cmd} komutunu çalıştırın: Hash tam olarak bu sayı olmalı. Aynı sayı sürümün <a href='{sha_url}'>.sha256 dosyasında</a> da var.",
+    "sha_how_mac": "Kontrol etmek için Terminal'de {cmd} komutunu çalıştırın: sonuç tam olarak bu sayı olmalı. Sürümün <a href='{sha_url}'>.sha256 dosyasında</a> da var.",
+    "steps_h": "Üç adımda kur",
+    "steps": [
+      {
+        "h": "İndir",
+        "p": "İndir düğmesine tıklayın. Dosyanın adı ClipShift-Setup-{version}.exe."
+      },
+      {
+        "h": "Kur",
+        "p": "Açın ve İleri'ye, sonra Kur'a tıklayın. Yaklaşık bir dakika sürer. Windows mavi bir mesaj mı gösteriyor? <a href='#smartscreen'>Aşağıya bakın</a>."
+      },
+      {
+        "h": "İlk açılış",
+        "p": "ClipShift kendi penceresinde açılır, dilinizi sorar ve bilgisayarınızı kontrol eder. Sonra bilgisayarınıza uygun yapay zekâ parçalarını bir kez indirir."
+      }
+    ],
+    "req_h": "Sistem gereksinimleri",
+    "req_p": "ClipShift her açılışta donanımınızı kontrol eder ve çalışan en hızlı ayarı seçer. Normal bilgisayarlarda çalışır: ekran kartı hızlandırır ama gerekli değildir.",
+    "req_cols": [
+      "Parça",
+      "En az",
+      "Önerilen"
+    ],
+    "req_rows": [
+      [
+        "Sistem",
+        "Windows 10 (1809 veya daha yeni) ya da Windows 11, 64 bit",
+        "Windows 11"
+      ],
+      [
+        "İşlemci",
+        "64 bit, 2 çekirdek / 4 iş parçacığı (örneğin Intel Core i3 11. nesil)",
+        "6 çekirdek / 12 iş parçacığı veya daha fazlası (örneğin 2020 veya sonrası Intel Core i5 ya da AMD Ryzen 5)"
+      ],
+      [
+        "Bellek",
+        "8 GB RAM (4 GB, Hafif modda yavaş çalışır)",
+        "16 GB RAM"
+      ],
+      [
+        "Ekran kartı",
+        "Gerekmez: Hafif mod işlemcide çalışır",
+        "6 GB veya daha fazla belleğe sahip NVIDIA GeForce RTX. AMD Radeon ve Intel Arc: yapay zekâ bunları kullanabilir, konuşma tanıma işlemcide kalır"
+      ],
+      [
+        "Disk",
+        "Uygulama için yaklaşık 3 GB, yapay zekâ modelleri için 2-10 GB, ayrıca videolarınız için yer (1 saatlik 1080p kayıt yaklaşık 4-8 GB)",
+        "50 GB veya daha fazla boş alanı olan bir SSD"
+      ],
+      [
+        "İnternet",
+        "İlk açılış, indirmeler ve paylaşım için",
+        "Sonrasında çevrim dışı çalışır"
+      ]
+    ],
+    "time_h": "Ne kadar sürer?",
+    "time_p": "{date} tarihinde gerçek 1080p yayın kayıtlarıyla (konuşma ve oyun) ölçüldü; içe aktarmadan {clips} hazır klibe kadar: konuşma tanıma, anları bulma, yapay zekâ başlıkları ve dışa aktarma.",
+    "time_cols": [
+      "Yayın",
+      "NVIDIA ekran kartıyla",
+      "Hafif mod, yalnızca işlemci"
+    ],
+    "time_rows": [
+      "1 saatlik yayın",
+      "3 saatlik yayın"
+    ],
+    "time_notes": [
+      "Test bilgisayarı: {cpu}, {ram} GB RAM, {gpu}. Hafif modda ekran kartı kullanılmadı (Ayarlar → Performans → Sadece CPU).",
+      "Daha yavaş bir işlemci daha uzun sürer: ekran kartı olmayan küçük, 2 çekirdekli bir dizüstünde 17 dakikalık bir video Hafif modda yaklaşık 16 dakika sürdü.",
+      "ClipShift arka planda çalışır. Sessiz modda siz oyun oynarken durur, bıraktığınızda devam eder."
+    ],
+    "time_est": "\"Tahmini\" yazan süreler daha kısa gerçek ölçümlerden hesaplandı (ekran kartıyla 1 saat, Hafif modda 10 dakika): iş yayının uzunluğuyla artar, dışa aktarma {clips} klip için hesaplandı.",
+    "smart_h": "\"Windows bilgisayarınızı korudu\" mu?",
+    "smart_p": "Kurulum henüz ücretli bir sertifikayla imzalı değil, bu yüzden Microsoft Defender SmartScreen yeni bir indirme için uyarabilir. Yeni ücretsiz uygulamalarda bu normaldir.",
+    "smart_steps": [
+      "<b>Ek bilgi</b>'ye tıklayın.",
+      "Uygulamanın ClipShift-Setup-{version}.exe olduğunu kontrol edin.",
+      "<b>Yine de çalıştır</b>'a tıklayın."
+    ],
+    "smart_note": "Emin olmak mı istiyorsunuz? Dosyanın SHA-256 değerini <a href='#checksum'>bu sayfanın üstündeki</a> sayıyla karşılaştırın.",
+    "smart_alt": "Windows SmartScreen mesajı: önce Ek bilgi'ye, sonra Yine de çalıştır'a tıklayın",
+    "smart_cap": "İki tıklamanın çizimi. Sizin ekranınız biraz farklı görünebilir.",
+    "mac_h": "macOS ve Linux",
+    "mac_p": "Mac'te tek bir komut her şeyi kurar. macOS ve Linux, Windows'tan daha az test edildi.",
+    "mac_steps": [
+      "Aşağıdaki düğmeyle <b>install.sh</b> dosyasını indirin.",
+      "<b>Terminal</b>'i açın ve <code>bash ~/Downloads/install.sh</code> komutunu çalıştırın. Neleri kuracağını gösterir (Homebrew, Python, FFmpeg ve yapay zekâ parçaları) ve Homebrew gerekirse Mac parolanızı sorar.",
+      "<b>ClipShift</b>'i Uygulamalar'dan açın."
+    ],
+    "mac_btn": "macOS için install.sh indir",
+    "linux_p": "Linux ve geliştiriciler: elle kurulum <a href='{gh}#install'>kurulum rehberinde</a>.",
+    "more_h": "Daha fazlası",
+    "more": [
+      {
+        "h": "Güncellemeler",
+        "p": "Ayarlar → Güncellemeler → Güncellemeleri denetle. ClipShift yeni sürümü siz kullanmıyorken kurar. <a href='{updates}'>Yenilikler</a>."
+      },
+      {
+        "h": "Kaldırma",
+        "p": "Windows Ayarlar → Uygulamalar → ClipShift → Kaldır. Ayarlarınızı da silmek isteyip istemediğinizi sorar; videolarınız korunur."
+      }
+    ]
+  },
+  "faq": {
+    "title": "SSS: ClipShift soruları ve cevapları",
+    "desc": "ClipShift hakkında cevaplar: gizlilik, YouTube'u bağlama, TikTok ve Instagram yardımcısı, zayıf bilgisayarlar ve dahası.",
+    "h1": "Sorular ve cevaplar",
+    "lead": "Sorunuzu bulamadınız mı? <a href='{contact}'>Bize sorun</a>.",
+    "items": [
+      {
+        "id": "free",
+        "q": "ClipShift gerçekten ücretsiz mi?",
+        "a": "<p>Evet. Açık kaynaktır (MIT lisansı). Abonelik, kredi, filigran ve reklam yok. Yapay zekâ kendi bilgisayarınızda çalışır, bu yüzden ödenecek bir şey yok.</p>"
+      },
+      {
+        "id": "privacy",
+        "q": "ClipShift videolarımı bir yere yükler mi?",
+        "a": "<p>Hayır. Her şey bilgisayarınızda çalışır: konuşma tanıma, yapay zekâ, anları bulma ve klip yapma. ClipShift sunucusu ve takip yok. Videolarınız yalnızca bir klibi YouTube, TikTok ya da Instagram'a kendiniz paylaştığınızda bilgisayarınızdan çıkar. Ayrıntılar <a href='{privacy}'>gizlilik politikasında</a>.</p>"
+      },
+      {
+        "id": "google",
+        "q": "YouTube'u nasıl bağlarım? 100 kullanıcı sınırı nedir?",
+        "a": "<p>ClipShift'te Ayarlar'ı açın, YouTube'un yanındaki <b>Bağla</b>'ya basın, Google'a giriş yapın ve İzin ver'e basın. Bundan sonra Paylaş, YouTube'a kendiliğinden yükler.</p><p>ClipShift'in Google girişi hâlâ Google'ın incelemesini bekliyor. O zamana kadar Google önce bir uyarı ekranı gösterebilir ve yerleşik girişi en fazla <b>100 kişi</b> kullanabilir; bu kişiler YouTube'un günlük yükleme hakkını paylaşır. Bir sınıra takılırsanız bunun yerine kendi ücretsiz Google projenizi bağlayın (sonraki soru).</p>"
+      },
+      {
+        "id": "google-setup",
+        "q": "Kendi Google projemi nasıl bağlarım?",
+        "a": "<p>ClipShift'te: Ayarlar → YouTube → <b>Gelişmiş: kendi Google projenizi kullanın</b>. Bir rehber doğru Google sayfalarını sizin için açar:</p><ol class='howto'><li>Bir proje oluşturun (herhangi bir ad).</li><li>YouTube Data API v3'ü açın.</li><li>İzin ekranını (Harici) ayarlayın ve kendinizi test kullanıcısı olarak ekleyin.</li><li>Masaüstü uygulaması türünde bir OAuth istemcisi oluşturun ve dosyasını indirin.</li><li>O dosyayı ClipShift'e bırakın ve Google ile bağlan'a tıklayın.</li></ol><p>Google uygulamanın doğrulanmadığını söyleyebilir: o sizin kendi projeniz, devam edebilirsiniz. Proje Test aşamasındayken Google girişi 7 gün sonra bitirir; girişli kalmak için Üretim'e alın. <a href='{own_google}'>Tam rehber</a>.</p>"
+      },
+      {
+        "id": "helper",
+        "q": "TikTok yardımcı eklentisini nasıl kurarım?",
+        "a": "<p>ClipShift Yardımcısı küçük bir tarayıcı eklentisidir. TikTok (isterseniz Instagram) yükleme sayfanızı doldurur ve Paylaş'tan önce durur.</p><ul><li><b>Microsoft Edge, Opera, Opera GX, Brave:</b> yapacak bir şey yok. ClipShift yükleme sayfasını açarken Yardımcıyı kendisi ekler.</li><li><b>Google Chrome:</b> tek bir kurulum adımı. ClipShift kısa bir rehber gösterir: chrome://extensions'ı açın, Geliştirici modunu açın, Paketlenmemiş öğe yükle'ye tıklayın ve ClipShift'in gösterdiği klasörü seçin.</li><li>İlk seferde o tarayıcı penceresinde TikTok'a kendiniz giriş yapın. ClipShift şifrenizi asla görmez.</li></ul><p>Yardımcı yalnızca TikTok ve Instagram sayfalarında çalışır ve yalnızca bilgisayarınızdaki ClipShift ile konuşur. O olmadan ClipShift açıklamayı sizin için kopyalar ve elle paylaşırsınız.</p>"
+      },
+      {
+        "id": "lowend",
+        "q": "Bilgisayarımda çalışır mı? Oyuncu bilgisayarım yok.",
+        "a": "<p>Evet. Windows 10 ya da 11 (64 bit) ve 8 GB RAM gerekir. Ekran kartı gerekmez. NVIDIA ekran kartı olmayan bir bilgisayarda ClipShift <b>Hafif modu</b> kendiliğinden seçer: işlemcide çalışan daha küçük bir konuşma modeli ve daha küçük bir yapay zekâ. Daha yavaştır ama çalışır: küçük, 2 çekirdekli bir dizüstünde 17 dakikalık bir video yaklaşık 16 dakika sürer. NVIDIA ekran kartıyla çok daha hızlıdır. <a href='{download}#requirements'>Sistem gereksinimlerine</a> bakın.</p>"
+      },
+      {
+        "id": "gaming",
+        "q": "Oyunlarımı yavaşlatır mı?",
+        "a": "<p>Hayır. Varsayılan Sessiz modda ClipShift siz oynarken ya da tam ekran bir şey izlerken ağır işini duraklatır ve ekran kartı belleğini oyuna geri verir. Bıraktığınızda devam eder.</p>"
+      },
+      {
+        "id": "smartscreen",
+        "q": "Windows \"Windows bilgisayarınızı korudu\" diyor. Güvenli mi?",
+        "a": "<p>Bu, henüz ücretli bir sertifikayla imzalanmamış yeni bir indirme için SmartScreen uyarısıdır. <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a tıklayın. Dosyayı sürümün .sha256 dosyasıyla kontrol edebilirsiniz. <a href='{download}#smartscreen'>Adım adım</a>.</p>"
+      },
+      {
+        "id": "sources",
+        "q": "Hangi videoları kullanabilirim?",
+        "a": "<p>Twitch, YouTube ve Kick kayıtları (sohbet tekrarlarıyla), çoğu başka video sitesi ya da bilgisayarınızdaki herhangi bir video dosyası. Saatlerce süren uzun yayınlar sorun değil. Yalnızca sahibi olduğunuz ya da kullanma hakkınız olan videoları kullanın.</p>"
+      },
+      {
+        "id": "posting",
+        "q": "TikTok ve Instagram'a benim yerime paylaşır mı?",
+        "a": "<p>YouTube: tek tık. TikTok, Instagram, Facebook: video, kapak ve metin hazır, son adım sizde. Kendi ücretsiz Zernio hesabınızı bağlarsanız Instagram ve TikTok da otomatik paylaşılır.</p><p>Zernio başka bir şirketin hizmetidir ve isteğe bağlıdır: ilk iki hesabınız orada ücretsizdir, videonuz paylaşılırken onun sunucusundan geçer.</p>"
+      },
+      {
+        "id": "mac",
+        "q": "Mac ya da Linux'ta çalışır mı?",
+        "a": "<p>Ana platform tek tıkla kurulumlu Windows. macOS için tek komutluk bir kurulum, Linux ve geliştiriciler için elle kurulum var ama daha az test edildiler. <a href='{gh}#install'>Kurulum rehberine</a> bakın.</p>"
+      },
+      {
+        "id": "feedback",
+        "q": "Bir hatayı nasıl bildiririm ya da fikir öneririm?",
+        "a": "<p>Uygulamada: Ayarlar → Hakkında → <b>Geri bildirim gönder</b> ya da bir hata mesajındaki aynı düğme. Uygulama sürümü ve sisteminiz doldurulmuş, başka hiçbir şey içermeyen bir GitHub formu açar. Ya da <a href='{contact}'>iletişim sayfasını</a> kullanın.</p>"
+      }
+    ],
+    "more_h": "Hâlâ takıldınız mı?",
+    "more_p": "Bir <a href='{bug}'>hata bildirimi</a> açın ya da <a href='{issues}'>GitHub'daki tüm sorulara</a> bakın."
+  },
+  "updates": {
+    "title": "Yenilikler: ClipShift'te neler yeni",
+    "desc": "En yeni ClipShift sürümleri ve her birinde neyin değiştiği: yeni özellikler, iyileştirmeler ve düzeltmeler.",
+    "h1": "Neler yeni",
+    "lead": "ClipShift kendini günceller: Ayarlar → Güncellemeler. Son sürümlerde değişenler burada.",
+    "version": "Sürüm",
+    "show": "Ayrıntıları göster",
+    "groups": {
+      "new": "Yeni",
+      "improved": "İyileştirmeler",
+      "fixed": "Düzeltmeler",
+      "other": "Değişiklikler"
+    },
+    "older": "Eski sürümler ve her sürümün kurulumları <a href='{releases}'>GitHub</a>'da."
+  },
+  "contact": {
+    "title": "İletişim ve geri bildirim: ClipShift",
+    "desc": "ClipShift hakkında hata bildir, özellik öner ya da soru sorun. Gizli güvenlik bildirimleri de memnuniyetle karşılanır.",
+    "h1": "İletişim ve geri bildirim",
+    "lead": "ClipShift açık olarak, GitHub'da geliştiriliyor. Her bildirim işe yarar.",
+    "cards": [
+      {
+        "icon": "bug",
+        "h": "Hata bildir",
+        "p": "Bir şey çalışmıyor mu? Ne yaptığınızı ve ne olduğunu anlatın.",
+        "btn": "Hata bildir",
+        "href": "{bug}"
+      },
+      {
+        "icon": "bulb",
+        "h": "Fikir öner",
+        "p": "Eksik bulduğunuz bir özellik, oynadığınız bir oyun, iyileştirmemiz gereken bir dil.",
+        "btn": "Fikir öner",
+        "href": "{idea}"
+      },
+      {
+        "icon": "shield",
+        "h": "Güvenlik sorunu",
+        "p": "Bir güvenlik sorunu mu buldunuz? Lütfen herkese açık bir konuda değil, gizli olarak bildirin.",
+        "btn": "Gizli bildir",
+        "href": "{security}"
+      },
+      {
+        "icon": "mail",
+        "h": "Bu site ve gizlilik",
+        "p": "Bu site, gizlilik politikası ya da koşullar hakkında sorular.",
+        "btn": "Site hakkında sor",
+        "href": "{site_issues}"
+      }
+    ],
+    "app_note": "<b>Uygulamada:</b> Ayarlar → Hakkında → <b>Geri bildirim gönder</b> (her hata mesajında da var) uygulama sürümünü ve sisteminizi sizin için doldurur.",
+    "privacy_note": "GitHub konuları herkese açıktır. Lütfen özel videolar, özel içerik bağlantıları, şifreler ya da kişisel veri içeren kayıt dosyaları ekleme. Paylaşmak için ücretsiz bir GitHub hesabı gerekir."
+  },
+  "privacy": {
+    "title": "Gizlilik politikası: ClipShift",
+    "desc": "ClipShift verilerinizi nasıl ele alır: her şey bilgisayarınızda kalır, sunucu ve takip yok. YouTube API veri kullanımı açıklandı.",
+    "h1": "Gizlilik politikası",
+    "summary_h": "Kısaca",
+    "summary": "<ul><li>ClipShift sizin bilgisayarınızda çalışır. Sunucusu, hesabı ve takibi yok.</li><li>Videolarınız, dökümleriniz, klipleriniz ve YouTube verileriniz bilgisayarınızda kalır. ClipShift'i yapanlar bunların hiçbirini almaz.</li><li>Uygulama yalnızca sizin başlattığınız şeyler için internete çıkar: indirmeler, güncellemeler ve YouTube, TikTok ya da Instagram'a paylaşım.</li><li>YouTube isteğe bağlı. Ayarlardan bağlantıyı kesin ya da Google hesabınızdan erişimi kaldırın.</li><li>Siz <b>Paylaş</b>'a basmadan ya da <b>Otopilot</b>'u kendiniz açmadan hiçbir şey paylaşılmaz. Otopilot varsayılan olarak kapalıdır ve yalnızca YouTube'a paylaşır.</li></ul>",
+    "channel_h": "Kanal Stili: YouTube kanalınızdan ne okur",
+    "channel": "<ul><li><b>Ne okur:</b> kendi kanalınızdaki videoların başlıkları, açıklamaları, etiketleri, izlenme sayıları, süreleri, kategorileri, yayın tarihleri ve görünürlükleri (ClipShift ile yüklemediğiniz videolar dahil), ayrıca kanalınızın adı, kimliği ve video sayısı. Yorumlarınızı, abonelerinizi, izleme geçmişinizi ve başkalarının kanallarını okumaz; hiçbir şeyi değiştirmez.</li><li><b>Neden:</b> sizin nasıl yazdığınızı öğrenmek için; böylece ClipShift'in önerdiği başlıklar, açıklamalar ve etiketler size benzer. Başka bir amaçla kullanılmaz.</li><li><b>Ne zaman:</b> yalnızca Stüdyo → Marka kiti → Kanal Stili bölümünde analizi siz başlattıktan sonra. Ardından YouTube bağlı kaldıkça haftada bir yenilenir.</li><li><b>İzin:</b> <code>youtube</code>. ClipShift'in Google'dan istediği tek izin budur.</li><li><b>Nerede saklanır:</b> yalnızca sizin bilgisayarınızda, ClipShift ayar klasöründe. Bize hiçbir zaman ulaşmaz.</li><li><b>Ne zaman silinir:</b> YouTube bağlantısını kestiğinizde hemen; Google oturumu sonlandırırsa ve yeniden bağlanmazsanız 7 gün sonra; 30 gün boyunca yenilenmediğinde de kendiliğinden. Ondan üretilen her şey (analiz, özet ve örnek başlıklar) birlikte silinir. Yalnızca kendi yazdığınız notlar ve kurallar kalır.</li></ul>",
+    "own_h": "Kendi Zernio veya Upload-Post anahtarınız (isteğe bağlı)",
+    "own": "<p>SharkyClips isterseniz Instagram ve TikTok'a Zernio, Facebook Sayfanıza Upload-Post üzerinden paylaşır. Siz orada hesap açıp kendi anahtarınızı Ayarlar → Hesaplar bölümüne yapıştırana kadar bu yol kapalıdır.</p><ul><li><b>Ne gönderilir:</b> yalnızca oraya paylaştığınızda: video, kapak resmi, açıklama ve hashtag'ler, o paylaşım için seçtikleriniz ve hangi hesaba gideceği.</li><li><b>Ne okunur:</b> orada hangi hesapları bağladığınız, kaç ücretsiz paylaşım kaldığı ve paylaşımınızın yayında olup olmadığı.</li><li><b>YouTube verileriniz bu yoldan asla geçmez.</b></li><li><b>Anahtar</b> bilgisayarınızda şifreli durur ve yalnızca kendi servisine gönderilir.</li><li><b>Nasıl kapatılır:</b> Ayarlar → Hesaplar bölümündeki kartta Bağlantıyı kes'e basın. Anahtar bilgisayarınızdan hemen silinir.</li><li><b>Servislerin gizlilik politikaları:</b> <a href=\"https://zernio.com/privacy-policy\">Zernio</a>, <a href=\"https://www.upload-post.com/data-and-privacy-policy/\">Upload-Post</a></li></ul>"
+  },
+  "terms": {
+    "title": "Kullanım koşulları: ClipShift",
+    "desc": "Ücretsiz, açık kaynak ClipShift uygulamasının (MIT lisansı) ve isteğe bağlı YouTube bağlantısının kullanım koşulları.",
+    "h1": "Kullanım koşulları",
+    "summary_h": "Kısaca",
+    "summary": "<ul><li>ClipShift ücretsiz, açık kaynak bir yazılımdır (MIT lisansı).</li><li>Yalnızca sahibi olduğunuz ya da kullanabileceğiniz videoları, müzikleri ve logoları kullanın. Paylaştıklarınızdan siz sorumlusunuz.</li><li>Yapay zekâ başlıkları ve metinleri öneridir: paylaşmadan önce kontrol edin.</li><li>Uygulama hiçbir garanti olmadan sunulur. Önemli videolarınızın yedeğini alın.</li></ul>"
+  },
+  "notfound": {
+    "title": "Sayfa bulunamadı: ClipShift",
+    "h1": "Sayfa bulunamadı",
+    "p": "Bu sayfa yok (artık yok).",
+    "back": "Ana sayfa"
+  },
+  "offer": {
+    "title": "Kamu teklifi: ClipShift Pro",
+    "desc": "ClipShift Pro için kamu teklifi (lisans sözleşmesi): satıcı bilgileri, fiyat, ödeme, lisans anahtarının teslimi ve iade koşulları.",
+    "h1": "Kamu teklifi",
+    "summary_h": "Kısaca",
+    "summary": "<ul><li>Satıcı: Yakovlev Aleksey Mikhailovich, self-employed (NPD), INN 781102320354, alexmijack@gmail.com (serbest meslek, NPD).</li><li>ClipShift Pro 30 gün boyunca sınırsız render, 4K, GPU dışa aktarma, toplu CLI, Premiere/DaVinci XML ve özel yazı tipleri sunar.</li><li>Fiyat: 499 &#8381; (Rusya, Robokassa) veya $11 (dünyanın geri kalanı, Paddle). Otomatik yenileme yok.</li><li>Lisans anahtarı ödemeden sonra 24 saat içinde (genellikle dakikalar içinde) e-posta ile gelir. İade: anahtar gönderilmeden önce veya anahtar gelmezse ya da çalışmazsa. Bağlayıcı tam metin aşağıda Rusçadır.</li></ul>"
+  }
+}

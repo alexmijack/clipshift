@@ -1,0 +1,32 @@
+# 1.2.52: security and version updates for the Python packages, the UI's npm packages and the
+# pinned GitHub Actions (their commit SHAs). Grouped so a week's updates come as one PR each.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # 1.2.83 (PR #33): OpenCV 5 removed CascadeClassifier and the bundled face model that the
+      # facecam / cover detection uses. Stay on 4.x until that code moves to another detector.
+      - dependency-name: opencv-python-headless
+        versions: [">=5"]
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]  # also the composite actions (golden-path, fixture-server)
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

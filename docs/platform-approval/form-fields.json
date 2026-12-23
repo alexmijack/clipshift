@@ -1,0 +1,111 @@
+{
+  "_note": "Texts for the TikTok and Meta developer forms (filled in by Claude in Chrome). Source of truth: tiktok.md / meta.md / google.md; keep both in step. Fields marked FILL_BY_HAND need the owner.",
+  "tiktok": {
+    "portal": "https://developers.tiktok.com/apps/",
+    "app": {
+      "app_name": "ClipShift",
+      "category": "Video & Photo",
+      "platform": "Desktop",
+      "description": "Free desktop app that turns your own stream recordings into short clips and posts them to your TikTok.",
+      "long_description": "ClipShift is a free, open-source desktop app for streamers. It finds the best moments in the user's own stream recording on their own computer, cuts them into vertical short clips with captions, and lets the user share a clip to TikTok, YouTube Shorts and Instagram Reels from one share screen. Everything runs locally; there is no ClipShift server. TikTok is used only to post the clips the user chooses to share and to show which account a clip goes to.",
+      "website_url": "https://utkualsir.github.io/sharkyclips-site/",
+      "terms_url": "https://utkualsir.github.io/sharkyclips-site/terms.html",
+      "privacy_url": "https://utkualsir.github.io/sharkyclips-site/privacy.html",
+      "icon": "ClipShift logo 1024x1024 PNG (installer/make_icons.py)"
+    },
+    "products": [
+      "Login Kit",
+      "Content Posting API (Direct Post, FILE_UPLOAD)"
+    ],
+    "login_kit": {
+      "platform": "Desktop",
+      "redirect_uri": "http://127.0.0.1:*/api/platforms/tiktok/callback"
+    },
+    "scopes": {
+      "user.info.basic": "To show the user which TikTok account is connected (name and profile picture in Settings) and which account a clip will be posted to (shown on the share screen before posting), as TikTok's posting guidelines require.",
+      "video.upload": "TikTok adds video.upload automatically together with the Content Posting API; it can't be removed in the developer portal. ClipShift makes no draft or inbox uploads and doesn't send drafts to the user's TikTok inbox. Sharing uses video.publish: every clip goes out as a Direct Post, only after the user presses Share. The app uses no feature of its own for video.upload; TikTok's status check (/v2/post/publish/status/fetch/), which the app calls after Share to show that the clip is live or why it failed, accepts either of the two permissions.",
+      "video.publish": "To read the creator's posting options (creator_info) and to post the short clip the user chose to share directly to their own TikTok account, with the privacy level, interaction and disclosure settings the user picks on the share screen. Nothing is shared until the user presses Share or turns on Autopilot themselves. Autopilot is off by default and shares to YouTube only, so nothing is ever posted to TikTok without the user pressing Share."
+    },
+    "audit": {
+      "how_the_api_is_used": "ClipShift is a free desktop app for streamers (Windows, macOS, Linux). The user imports their own stream recording; the app finds highlights on the user's computer and makes vertical clips. When the user opens the share screen for a clip with TikTok switched on, ClipShift reads creator_info and shows TikTok's posting questions on that screen, above the Share button: the creator's username, nickname and profile picture, \"Who can view this video\" with no preselected value (only the options creator_info returns), checkboxes for comments, duet and stitch (all off at first, and disabled when the creator turned them off in TikTok), the commercial content disclosure (off at first; \"Your brand\" / \"Branded content\" with the matching labels), a preview of the clip, the editable caption, and TikTok's Music Usage Confirmation (plus the Branded Content Policy for branded content), which the user has to tick. Nothing is sent to TikTok before the user presses Share. The app's optional Autopilot is off by default and shares to YouTube only, never to TikTok. After Share there are 10 seconds to undo. The clip is uploaded with Direct Post (FILE_UPLOAD, chunked). The app says that TikTok can take a few minutes to process the video, checks the status with /v2/post/publish/status/fetch/ and shows when the post is live or why it failed. The app adds no watermark or promotional text of its own. The user can disconnect at any time, which revokes the token and deletes it and the profile picture from the computer. The app reads no views, likes or lists of videos from TikTok.",
+      "expected_volume": "Under 1,000 users, about 1-5 posts per user per day",
+      "content_source": "Only content the user created (clips from their own stream recordings). The app does not copy or re-upload other people's TikTok posts, and nothing is posted to TikTok without the user pressing Share.",
+      "demo_video": "docs/platform-approval/videos/sharkyclips-tiktok-demo.mp4 (upload as the file of the Content Posting API audit's demo video field; storyboard: screencast.md, TikTok part) (prefer videos/real/sharkyclips-tiktok-demo.mp4, made by record_real.py with the platform's own consent screen; see real-consent.md)"
+    }
+  },
+  "meta": {
+    "step_0_appeal_first": {
+      "where": "https://business.facebook.com/accountquality > restricted asset > Request review",
+      "appeal_text": "Hello, our business account was restricted on 16 November 2026 for automation. ClipShift is a free, open-source desktop app that helps streamers post short clips of their own streams. We have since switched off every automatic post to Instagram, and the app makes no calls to Meta's APIs. Today it opens Instagram's normal upload page in the user's own browser; if the user added our browser helper, the video and caption are filled in. The app never presses Share: the person checks the post and shares it themselves. In the future we want to use only the official Instagram API after a normal App Review, with clear consent, a public privacy policy (https://utkualsir.github.io/sharkyclips-site/privacy.html) and posting only when the user presses Share. We are sorry for the earlier setup and ask you to review and lift the restriction so we can go through App Review the official way. Thank you."
+    },
+    "portal": "https://developers.facebook.com/apps/",
+    "app": {
+      "app_name": "ClipShift",
+      "contact_email": "FILL_BY_HAND",
+      "use_case": "Manage messaging & content on Instagram (Instagram API with Unified Login)",
+      "business_portfolio": "FILL_BY_HAND (the restored / verified portfolio)"
+    },
+    "basic_settings": {
+      "display_name": "ClipShift",
+      "app_domains": "utkualsir.github.io",
+      "privacy_policy_url": "https://utkualsir.github.io/sharkyclips-site/privacy.html",
+      "terms_of_service_url": "https://utkualsir.github.io/sharkyclips-site/terms.html",
+      "data_deletion_instructions_url": "https://utkualsir.github.io/sharkyclips-site/privacy.html#instagram",
+      "category": "Entertainment",
+      "website_platform_url": "https://utkualsir.github.io/sharkyclips-site/"
+    },
+    "unified_login": {
+      "where": "Use cases > Manage messaging & content on Instagram > Customize > API setup with Unified login",
+      "config_id": "2405857586618657",
+      "configuration_assets": "Instagram account only (no ad account)",
+      "permissions": [
+        "instagram_basic",
+        "instagram_content_publish",
+        "instagram_manage_insights"
+      ],
+      "permission_forced_by_meta_not_used": "instagram_manage_messages",
+      "oauth_redirect_uri": "https://utkualsir.github.io/sharkyclips-site/connect/instagram.html"
+    },
+    "permission_reasons": {
+      "instagram_basic": "ClipShift is a desktop app that helps streamers share short clips of their own streams. We use instagram_basic to show the user which Instagram account they connected (username and profile picture, in Settings and on the share screen), so they always know where a clip will be posted, and to check that it is a professional account. We also read the link and the like count of the Reels posted with ClipShift, and, only when a post ended with an unclear error, the caption, time and link of the user's latest posts to make sure a clip is not posted twice. Nothing else is read.",
+      "instagram_content_publish": "When the user presses Share on a clip they made from their own stream recording, ClipShift posts that one clip as a Reel to the user's own Instagram professional account, with the caption the user sees and can edit on the share screen. We create a media container, upload the video, wait until it is processed and publish it, then show the user the link. If the user picked a later time on the share screen, the clip is posted at that time. We also read how many posts Instagram still allows that day. Nothing is shared until the user presses Share or turns on Autopilot themselves. Autopilot is off by default and shares to YouTube only, so nothing is ever posted to Instagram without the user pressing Share.",
+      "instagram_manage_insights": "After a clip is posted, ClipShift shows the user how many views that Reel got, next to the clip in the app, so they can see which moments their audience likes. We only read the views of Reels the user posted with ClipShift. The numbers stay on the user's computer and are deleted after 30 days without a refresh and at once when the user disconnects."
+    },
+    "page_permission_reasons": {
+      "pages_show_list": "If the user also picks a Facebook Page in Meta's sign-in, pages_show_list finds that Page and shows its name and picture in Settings, so the user knows where a clip goes.",
+      "pages_read_engagement": "ClipShift reads the state and the link of the video it posted to the user's Page, and, only when a post ended with an unclear error, the Page's latest videos to make sure a clip is not posted twice. It reads no comments, messages or followers.",
+      "pages_manage_posts": "When the user presses Share, ClipShift uploads that clip with the text the user sees and publishes it as a Reel on the user's own Facebook Page."
+    },
+    "unused_permission_note": "ClipShift does not use instagram_manage_messages and does not want it. Meta's Unified Login setup makes this permission a fixed part of every configuration, so we could not take it out. The app has no messaging feature: it never reads, sends or stores Instagram messages, calls no messaging endpoint and receives no webhooks. If this permission can be left out of our configuration, please remove it, or tell us how. We only ask for Advanced Access to instagram_basic, instagram_content_publish and instagram_manage_insights.",
+    "reviewer_instructions": "ClipShift is a desktop app for Windows. 0) Install ClipShift from https://utkualsir.github.io/sharkyclips-site/download.html and start it. 1) Open Settings > Accounts and press Connect next to Instagram. Meta's login page opens in your browser: log in with the test Instagram professional account or with Facebook (no Facebook Page is needed), choose the business portfolio, choose the Instagram professional account and confirm. The browser then shows \"Instagram is connected\". Settings now shows the account's username and profile picture. 2) Import any video of your own that is a few minutes long (drop the file on the home screen) and wait until clips appear. The built-in sample project is for trying the editor only and cannot be shared. 3) Tick one clip and press Share; switch Instagram on; the share screen shows the account it posts to; check the caption and press Share. 4) The clip appears as a Reel on the test account; the app shows the link and later the views. 5) Settings > Accounts > Disconnect removes the access. The screencast shows the same steps.",
+    "screencast": "docs/platform-approval/videos/sharkyclips-instagram-demo.mp4 (upload once per permission in App Review > each of instagram_basic, instagram_content_publish, instagram_manage_insights; storyboard: screencast.md, Instagram part) (prefer videos/real/sharkyclips-instagram-demo.mp4, made by record_real.py with the platform's own consent screen; see real-consent.md)"
+  },
+  "google": {
+    "portal": "https://console.cloud.google.com/auth/verification (Google Auth Platform > Verification center)",
+    "scopes": [
+      "https://www.googleapis.com/auth/youtube"
+    ],
+    "scope_justification": "ClipShift is a free, open-source desktop app for streamers (Windows, macOS, Linux). The user imports their own stream recording; the app finds the best moments on the user's computer and makes short vertical clips. Connecting YouTube is optional. When the user presses Share on a clip, ClipShift uploads that clip to the user's own YouTube channel with the title, description and tags the user sees and can edit there: public right away, or private until the release time the user picked.\n\nWe need the youtube scope because the features around those uploads need more than youtube.upload: (1) scheduled publishing: the clip is uploaded as private with a release time, and the user can later change that time or the title (videos.update) or cancel it (videos.delete); (2) adding the clip to a playlist the user picks (playlists.list, playlistItems.insert) and setting its thumbnail (thumbnails.set); (3) showing which channel is connected (channels.list: name and picture) and how the uploaded clips are doing (videos.list: views, likes and privacy status); (4) \"Channel style\", only after the user starts it: reading the titles, descriptions, tags, view counts, length, category, publish date and visibility of the videos on the user's own channel, including videos that were not uploaded with ClipShift (channels.list, playlistItems.list, videos.list, read-only, refreshed weekly), so the titles the app suggests sound like the creator; (5) only if the user turns it on: reading the chat of the user's own live stream (liveBroadcasts.list, liveChatMessages.list, read-only), so the streamer and their moderators can type \"!clip\" to mark a moment. The user can also upload the full recording next to its clips, after a confirm screen. youtube.upload cannot change or delete a video, add it to a playlist or read its numbers, and youtube.readonly cannot upload, so youtube is the narrowest single scope that covers these features.\n\nClipShift does not read video comments, subscribers, watch history or other people's channels, and it only changes videos that were uploaded with it. Nothing is shared until the user presses Share or turns on Autopilot themselves; Autopilot is off by default and, once on, uploads new clips to the user's own YouTube channel. The app deletes a video only when the user cancels a scheduled clip or ticks \"also delete the posts\" while deleting a clip. All data stays on the user's computer: the token is stored encrypted there, the app talks straight to googleapis.com, and there is no ClipShift server. Disconnect in Settings > Accounts revokes the token and deletes the numbers and the Channel style data at once; data that was not refreshed for 30 days is deleted too. The user can also remove the app in their Google Account at any time.",
+    "demo_video": "docs/platform-approval/videos/sharkyclips-google-demo.mp4 (Google asks for a YouTube link: upload it to the ClipShift channel as Unlisted, paste the link into the verification form's 'YouTube video link' field) (prefer videos/real/sharkyclips-google-demo.mp4, made by record_real.py with the platform's own consent screen; see real-consent.md)",
+    "privacy_url": "https://utkualsir.github.io/sharkyclips-site/privacy.html#youtube",
+    "home_url": "https://utkualsir.github.io/sharkyclips-site/",
+    "terms_url": "https://utkualsir.github.io/sharkyclips-site/terms.html",
+    "support_email": "FILL_BY_HAND",
+    "scope_justification_short": "ClipShift is a free desktop app that turns a streamer's own recordings into short clips and uploads them to the user's own YouTube channel. Nothing is shared until the user presses Share or turns on Autopilot themselves (off by default). Besides uploading (videos.insert), the user can schedule a clip and change or cancel it (videos.update, videos.delete), add it to a playlist, set its thumbnail, see the connected channel (channels.list) and the views of clips uploaded with ClipShift (videos.list). Optional, started by the user, read-only: titles, descriptions, tags and views of their own channel's videos, so suggested titles match their style; and their own live chat for \"!clip\" markers. youtube.upload can't do the edits or reads, and youtube.readonly can't upload. Data stays on the user's computer and is deleted on Disconnect; there is no ClipShift server."
+  },
+  "videos": {
+    "_note": "Made by record_demos.py from the real app with the synthetic sample stream and local fake platform servers (the consent pages are tagged stand-ins). MP4, H.264, 1920x1080, no sound.",
+    "tiktok": {
+      "file": "docs/platform-approval/videos/sharkyclips-tiktok-demo.mp4",
+      "form": "TikTok for Developers > the ClipShift app > Content Posting API > Audit (demo video upload)"
+    },
+    "instagram": {
+      "file": "docs/platform-approval/videos/sharkyclips-instagram-demo.mp4",
+      "form": "Meta for Developers > ClipShift > App Review > Permissions and features: the screencast of each of the 3 Instagram permissions"
+    },
+    "google": {
+      "file": "docs/platform-approval/videos/sharkyclips-google-demo.mp4",
+      "form": "Google Cloud > Google Auth Platform > Verification center > OAuth verification: 'YouTube video link' (upload as Unlisted first)"
+    }
+  }
+}

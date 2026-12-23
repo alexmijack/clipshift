@@ -1,0 +1,78 @@
+name: SharkyClips fixture server
+description: >
+  1.2.75 (docs/test-speed.md): the shared setup of the browser jobs. Python + Node (pip / npm cached),
+  ffmpeg, Playwright with its browsers cached, the synthetic layout project and a SharkyClips server
+  on port 8799. Sets LAYOUT_PID for the next steps.
+inputs:
+  browsers:
+    description: Playwright browsers to install (space separated)
+    default: chromium
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.12"
+        cache: pip
+        cache-dependency-path: backend/requirements*.txt
+    - name: Install backend dependencies
+      shell: bash
+      run: |
+        grep -v nvidia backend/requirements.txt > "$RUNNER_TEMP/requirements-ci.txt"
+        python -m pip install --upgrade pip
+        python -m pip install -r "$RUNNER_TEMP/requirements-ci.txt"
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: frontend/package-lock.json
+    - name: Install ffmpeg (the fixture's playable test video for the preview check)
+      shell: bash
+      # 1.2.97: the runners' EC2 Ubuntu mirror crawled (one package per 20 s) and timed out 5 jobs twice:
+      # fewer packages, a time limit, then the Azure / main Ubuntu archive as a second try
+      run: |
+        get() { sudo apt-get update -q && timeout 6m sudo apt-get install -y -q --no-install-recommends ffmpeg; }
+        get || {
+          echo "::warning::ffmpeg install slow or failed, retrying from the Azure / main Ubuntu archive"
+          # the runners read their mirrors from a mirror list (mirror+file:), not from the source lists
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' http://azure.archive.ubuntu.com/ubuntu/ http://archive.ubuntu.com/ubuntu/ | sudo tee /etc/apt/apt-mirrors.txt
+          fi
+          get
+        }
+        ffmpeg -hide_banner -version | head -1
+    - name: npm ci
+      shell: bash
+      working-directory: frontend
+      run: npm ci
+    - name: Cache Playwright browsers
+      id: pwcache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}-${{ inputs.browsers }}
+    - name: Install Playwright browsers (download skipped when cached)
+      shell: bash
+      working-directory: frontend
+      # 1.2.83: a slow Ubuntu mirror once kept install-deps busy for 24 min and the job hit its time
+      # limit (1.2.82 main). Each try is capped at 9 min; one retry after a fresh apt-get update.
+      run: |
+        install() {
+          if [ "${{ steps.pwcache.outputs.cache-hit }}" = "true" ]; then
+            timeout 9m npx playwright install-deps ${{ inputs.browsers }}
+          else
+            timeout 9m npx playwright install --with-deps ${{ inputs.browsers }}
+          fi
+        }
+        install || { echo "::warning::Playwright install timed out or failed, retrying once"; sudo apt-get update -q; install; }
+    - name: Start SharkyClips on a synthetic project
+      shell: bash
+      run: |
+        PID=$(python frontend/scripts/layout-fixture.py "$RUNNER_TEMP/layout")
+        echo "LAYOUT_PID=$PID" >> "$GITHUB_ENV"
+        SHARKYCLIPS_HOME="$RUNNER_TEMP/layout/home" SHARKYCLIPS_NO_MIGRATE=1 SHARKYCLIPS_NO_BROWSER=1 \
+          SHARKYCLIPS_PUBLISH_LOOP=0 SHARKYCLIPS_LIVE_LOOP=0 SHARKYCLIPS_YTDLP_AUTOUPDATE=0 SHARKYCLIPS_SHARED_CLIENT="$RUNNER_TEMP/none.json" \
+          SHARKYCLIPS_DOWNLOADS="$RUNNER_TEMP/layout/downloads" SHARKYCLIPS_QUEUE_HOME="$RUNNER_TEMP/layout/queue" \
+          nohup python backend/cli.py serve --port 8799 --no-browser > "$RUNNER_TEMP/server.log" 2>&1 &
+        for i in $(seq 1 60); do curl -sf http://127.0.0.1:8799/api/meta > /dev/null && exit 0; sleep 1; done
+        cat "$RUNNER_TEMP/server.log"; exit 1

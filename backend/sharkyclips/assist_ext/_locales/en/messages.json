@@ -1,0 +1,47 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "dir": {
+    "message": "ltr"
+  },
+  "name": {
+    "message": "ClipShift Helper"
+  },
+  "description": {
+    "message": "Fills in your TikTok and Instagram upload for the free ClipShift app. You check it and click Post yourself."
+  },
+  "pair_howto": {
+    "message": "In ClipShift, open Settings, then the Helper guide, and click \"Show connection code\". Type the code here."
+  },
+  "pair_label": {
+    "message": "Connection code"
+  },
+  "pair_button": {
+    "message": "Connect"
+  },
+  "pair_wrong": {
+    "message": "That code didn't work. Show a new code in ClipShift and try again."
+  },
+  "state_ok": {
+    "message": "Connected to ClipShift on this PC."
+  },
+  "state_no_app": {
+    "message": "ClipShift isn't running on this PC. Start it and try again."
+  },
+  "state_off": {
+    "message": "Not connected to ClipShift yet."
+  },
+  "state_checking": {
+    "message": "Checking..."
+  },
+  "about": {
+    "message": "The Helper only runs on TikTok and Instagram pages and only talks to ClipShift on this PC. It never clicks Post."
+  },
+  "pair_banner": {
+    "message": "Connect the ClipShift Helper first."
+  },
+  "pair_banner_sub": {
+    "message": "Click the Helper's icon in the toolbar and type the code ClipShift shows you."
+  }
+}

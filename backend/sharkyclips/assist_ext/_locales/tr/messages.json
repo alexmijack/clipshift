@@ -1,0 +1,47 @@
+{
+  "lang": {
+    "message": "tr"
+  },
+  "dir": {
+    "message": "ltr"
+  },
+  "name": {
+    "message": "ClipShift Yardımcısı"
+  },
+  "description": {
+    "message": "Ücretsiz ClipShift uygulaması için TikTok ve Instagram yüklemeni doldurur. Kontrol eder, Paylaş'a kendin tıklarsın."
+  },
+  "pair_howto": {
+    "message": "ClipShift'te Ayarlar'ı, sonra Yardımcı rehberini aç ve \"Bağlantı kodunu göster\"e tıkla. Kodu buraya yaz."
+  },
+  "pair_label": {
+    "message": "Bağlantı kodu"
+  },
+  "pair_button": {
+    "message": "Bağlan"
+  },
+  "pair_wrong": {
+    "message": "Bu kod işe yaramadı. ClipShift'te yeni bir kod göster ve tekrar dene."
+  },
+  "state_ok": {
+    "message": "Bu bilgisayardaki ClipShift'e bağlı."
+  },
+  "state_no_app": {
+    "message": "ClipShift bu bilgisayarda çalışmıyor. Başlat ve tekrar dene."
+  },
+  "state_off": {
+    "message": "Henüz ClipShift'e bağlı değil."
+  },
+  "state_checking": {
+    "message": "Kontrol ediliyor..."
+  },
+  "about": {
+    "message": "Yardımcı yalnızca TikTok ve Instagram sayfalarında çalışır ve yalnızca bu bilgisayardaki ClipShift ile konuşur. Paylaş'a asla tıklamaz."
+  },
+  "pair_banner": {
+    "message": "Önce ClipShift Yardımcısını bağla."
+  },
+  "pair_banner_sub": {
+    "message": "Araç çubuğundaki Yardımcı simgesine tıkla ve ClipShift'in gösterdiği kodu yaz."
+  }
+}

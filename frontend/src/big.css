@@ -1,0 +1,34 @@
+/* 1.2.119 Easy mode ("Kolay mod"): one switch in Settings. Everything here hangs on html[data-big], so with the switch
+   off nothing changes. Letters: the type scale goes up and --fs-min lifts every fixed small size (font-size: max(12px,
+   var(--fs-min))). Buttons: 48 px or more. And fewer things at once: what only fine-tunes steps back. */
+html[data-big="on"] {
+  --fs-min: 16px;
+  --fs-2xs: 16px;
+  --fs-xs: 16px;
+  --fs-sm: 16px;
+  --fs-md: 17px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --muted: var(--text); /* pale grey is hard to read */
+}
+html[data-big="on"] :is(.btn, .btn.btn-sm, .btn.btn-lg, button:not(.toggle, .btn, [role="slider"], .pz-swatch), select, summary, .nav a, .ez-tabs button) { min-height: 48px; }
+html[data-big="on"] input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]) { min-height: 48px; }
+html[data-big="on"] .btn { height: auto; padding: 8px 18px; white-space: normal; line-height: 1.25; text-align: center; }
+html[data-big="on"] .btn.btn-sm { padding: 8px 14px; }
+html[data-big="on"] .btn.btn-lg { min-height: 56px; padding: 10px 24px; font-size: 20px; }
+html[data-big="on"] .icon-btn, html[data-big="on"] .icon-btn.btn-sm, html[data-big="on"] .modal-x { width: 48px; height: 48px; min-width: 48px; padding: 0; }
+html[data-big="on"] .swp-meta { top: 0; inset-inline: 6px; }
+html[data-big="on"] .btn svg { width: 20px; height: 20px; }
+html[data-big="on"] .toggle { --w: 60px; height: 48px; border: 0 solid transparent; border-width: 7px 0; background-clip: padding-box; border-radius: 24px / 24px; box-shadow: none; }
+html[data-big="on"] .toggle::after { width: 26px; height: 26px; top: 4px; inset-inline-start: 4px; }
+html[data-big="on"] .toggle::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--muted); border-radius: 17px; }
+html[data-big="on"] .toggle[aria-checked="true"]::after { transform: translateX(26px); }
+html[data-big="on"][dir="rtl"] .toggle[aria-checked="true"]::after { transform: translateX(-26px); }
+html[data-big="on"] :is(.chip, .badge, .acc-pill) { height: auto; min-height: 28px; }
+html[data-big="on"] .link-btn { display: inline-flex; align-items: center; gap: 8px; }
+
+/* fewer things at once (all of it is there again with the switch off) */
+html[data-big="on"] :is(.ez-create-row, .pz-preview, .pz-accents, [data-testid="pz-glass"], .swp-keys, .kbd-hint) { display: none; }
+html[data-big="on"] .pz-fieldset:has(.pz-accents) { display: none; }
+html[data-big="on"] .pz-body { grid-template-columns: minmax(0, 1fr); }

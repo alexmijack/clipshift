@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- OLD (before Phase 5): the social preview is now made by docs/demo/make_social_preview.py
+     (brand colours, logo + one sentence). This page is kept only for reference. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background: radial-gradient(1100px 560px at 85% 10%, #1d3461 0%, #0a1020 60%, #070b16 100%);
+    font-family: "Segoe UI", system-ui, sans-serif; color: #eef2f8;
+    display: grid; grid-template-columns: 560px 1fr; align-items: center;
+  }
+  .left { padding: 0 0 0 72px; }
+  .logo { width: 96px; height: 96px; box-shadow: 0 10px 40px #0008; border-radius: 26px; }
+  h1 { font-size: 76px; margin: 22px 0 6px; letter-spacing: -1.5px; font-weight: 800; }
+  .tag { font-size: 30px; line-height: 1.25; color: #c9d6f2; margin: 0 0 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; max-width: 470px; }
+  .chip { font-size: 19px; padding: 7px 14px; border-radius: 999px; background: #1e2d50; border: 1px solid #34446a; color: #c9d6f2; }
+  .right { position: relative; height: 640px; }
+  .shot { position: absolute; left: 10px; top: 92px; width: 860px; border-radius: 16px;
+          box-shadow: 0 24px 80px #000a; border: 1px solid #ffffff22; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <img class="logo" src="../../assets/icon/clipshift.png" alt="">
+    <h1>ClipShift</h1>
+    <p class="tag">Your stream in, ready-to-post Shorts out.<br>Free, and 100% on your own PC.</p>
+    <div class="chips">
+      <span class="chip">Twitch · YouTube · Kick</span>
+      <span class="chip">Game-aware</span>
+      <span class="chip">Bleeps, checked</span>
+      <span class="chip">YouTube · TikTok · Reels</span>
+      <span class="chip">11 languages</span>
+    </div>
+  </div>
+  <div class="right"><img class="shot" src="../site/img/shots/easy-project-1280.webp" alt=""></div>
+</body>
+</html>

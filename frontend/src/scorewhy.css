@@ -1,0 +1,199 @@
+/* 1.2.94 "Why this score?" (components/ScoreWhy.tsx): the badge is a button with the card's own look;
+   the panel is a portal (fixed), so it is never cut by a card. Theme tokens only (themes.css). */
+
+.scw-badge {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.sh-score.scw-badge {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+.scw-badge:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.scw-badge[aria-expanded="true"] {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold);
+}
+
+.scw-panel {
+  position: fixed;
+  z-index: 1300; /* above the Quick pick deck and the share sheet */
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md, 12px);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--fs-sm, 13px);
+  line-height: 1.35;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: scw-in 0.14s ease-out;
+  text-align: start;
+}
+@keyframes scw-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+html[data-motion="off"] .scw-panel,
+html[data-motion="reduced"] .scw-panel {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scw-panel {
+    animation: none;
+  }
+}
+
+.scw-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scw-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-md, 15px);
+  font-weight: 700;
+}
+.scw-x {
+  flex: none;
+}
+
+.scw-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.scw-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px 34px;
+  grid-template-areas:
+    "name bar pts"
+    "hint hint hint";
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 1px;
+}
+.scw-name {
+  grid-area: name;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scw-bar {
+  grid-area: bar;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+.scw-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--muted);
+}
+.scw-part.is-strong .scw-bar i {
+  background: var(--success);
+}
+.scw-part.is-ok .scw-bar i {
+  background: var(--gold);
+}
+.scw-part.is-weak .scw-bar i {
+  background: var(--danger);
+}
+.scw-bar.is-penalty {
+  background: var(--danger-soft);
+}
+.scw-pts {
+  grid-area: pts;
+  text-align: end;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.scw-part.is-weak .scw-pts {
+  color: var(--danger);
+}
+.scw-hint {
+  grid-area: hint;
+  color: var(--muted);
+  font-size: max(12px, var(--fs-min, 0px));
+  overflow-wrap: anywhere;
+}
+
+.scw-sum {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+.scw-src,
+.scw-foot {
+  margin: 0;
+  font-size: max(12px, var(--fs-min, 0px));
+}
+.scw-sug {
+  justify-self: stretch;
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+  padding-block: 6px;
+}
+.scw-sug span {
+  display: grid;
+  gap: 1px;
+}
+.scw-sug small {
+  font-weight: 400;
+  opacity: 0.9;
+}
+.scw-loading,
+.scw-empty {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.scw-loading {
+  justify-items: center;
+  padding: 12px;
+}
+.scw-empty p {
+  margin: 0;
+}
+.scw-wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* the share sheet: the badge next to "Edit the cut" */
+.scw-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs, 6px);
+  background: var(--gold);
+  color: var(--on-sign);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+.shs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
