@@ -1,0 +1,32 @@
+name: Website matches the release
+
+# 1.2.78: 1.2.77 shipped while the website still offered 1.2.76 (version and checksums). Every
+# release's website is built by installer.yml (website-<v>.zip on the release) and put live by the
+# site repo's own workflow; this checks that the live site really offers the newest release (version,
+# installer sizes, SHA-256, Updates entry).
+# 1.2.101: the site repo's hourly cron really ran every 10-12 hours, so the site workflow is now a
+# self-restarting chain, and this watchdog (docs/sitegen/site_watchdog.py) also checks that the chain
+# still runs. A problem opens ONE issue "[site-watchdog] ..." (commented while it lasts, closed by itself
+# once all is well). installer.yml runs the same watchdog right after each release.
+on:
+  schedule:
+    - cron: "40 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write  # the watchdog issue
+
+jobs:
+  live-site:
+    name: Live website = latest release, update chain running
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the live site with the newest release; issue when it fell behind
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 docs/sitegen/site_watchdog.py --wait 300

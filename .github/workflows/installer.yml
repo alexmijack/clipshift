@@ -1,0 +1,185 @@
+name: Windows installer
+
+# 1.2.56: on every version tag, build the one-click installer on a clean Windows runner, install it
+# silently, start it like a double-click, check the UI / doctor / a CPU render, uninstall it, then
+# attach ClipShift-Setup-<v>.exe + .sha256 to that tag's GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  golden-path:
+    # 1.2.80 (docs/core-flow-fix.md): no release while the app's main job is broken. The same
+    # end-to-end check as CI (drop -> clips -> share on the real app); every job below waits for it.
+    name: Golden path (drop -> clips -> share)
+    runs-on: windows-latest
+    timeout-minutes: 65  # 1.2.90: + Swipe to pick (about 10 min)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/golden-path
+
+  macos-script:
+    # issue #20: the README's macOS steps download install.sh from the latest release, but no
+    # release had it. Its own job, so a failed Windows build never holds the Mac script back.
+    name: Attach install.sh (macOS)
+    needs: [golden-path]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write  # gh release upload
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Attach install.sh to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "VERSION $v != tag ${GITHUB_REF_NAME}"; exit 1; }
+          bash -n install.sh
+          sha256sum install.sh > install.sh.sha256
+          for i in $(seq 1 60); do gh release view "v$v" >/dev/null 2>&1 && break; echo "waiting for release v$v ..."; sleep 30; done
+          gh release upload "v$v" install.sh install.sh.sha256 --clobber
+          cat install.sh.sha256
+
+  website:
+    # 1.2.78: 1.2.77 shipped while the website still offered 1.2.76. After the installer and
+    # install.sh are attached, build the website with this release's real version, sizes and
+    # SHA-256 (and its Updates page) and attach it as website-<v>.zip; the site repo's own hourly
+    # workflow puts it live (docs/sitegen/site-repo/) and "Website matches the release" checks it daily.
+    name: Publish the website
+    needs: [macos-script, build-test-release]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write  # gh release upload
+      issues: write  # 1.2.101: the site watchdog's issue when the website doesn't take the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the site with the release's sizes and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "VERSION $v != tag ${GITHUB_REF_NAME}"; exit 1; }
+          python3 docs/sitegen/build.py --stats --require-release
+          python3 docs/sitegen/check_release.py --site docs/site
+      - name: Attach website-<v>.zip to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          (cd docs/site && python3 -c "import pathlib,sys,zipfile; z=zipfile.ZipFile(sys.argv[1],'w',zipfile.ZIP_DEFLATED); [z.write(p, p.as_posix()) for p in sorted(pathlib.Path('.').rglob('*')) if p.is_file()]; z.close()" "../../website-$v.zip")
+          gh release upload "v$v" "website-$v.zip" --clobber
+          ls -l "website-$v.zip"
+      - name: The live website takes the release (watchdog; issue when it doesn't)
+        # 1.2.101: the site repo's chain looks for a new release every 2 minutes, so the site should be live
+        # within ~20 min; otherwise one "[site-watchdog]" issue tells the owner (closed again by itself)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 docs/sitegen/site_watchdog.py --wait 1500 --no-grace
+
+  build-test-release:
+    name: Build, install, smoke test, uninstall
+    needs: [golden-path]
+    runs-on: windows-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write  # gh release upload
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # no token left in .git/config for later steps
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Version matches the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "VERSION $v != tag ${GITHUB_REF_NAME}"; exit 1; }
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
+                    "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe", "$env:ProgramFiles\Inno Setup 7\ISCC.exe") |
+                  Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $iscc) { throw "ISCC.exe not found" }
+          "ISCC=$iscc" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          & $iscc /? | Select-Object -First 2
+      - name: Build the installer
+        env:
+          # 1.2.103: SharkyClips' own TikTok / Instagram app keys (empty until the platforms approve the app)
+          SHARKYCLIPS_OFFICIAL_APPS_JSON: ${{ secrets.SHARKYCLIPS_OFFICIAL_APPS_JSON }}
+          # 1.2.104: SharkyClips' own Google client: one-click YouTube for everyone who installs (never in the repo)
+          SHARKYCLIPS_GOOGLE_CLIENT_JSON: ${{ secrets.SHARKYCLIPS_GOOGLE_CLIENT_JSON }}
+        run: python installer/windows/build_installer.py
+      - name: Smoke test (silent install, launch, UI, one-click YouTube, doctor, CPU render, uninstall)
+        shell: powershell
+        env:
+          # 1.2.104: a tag build must connect YouTube with one click; other builds (forks, PRs) may have no client
+          SHARKYCLIPS_EXPECT_GOOGLE: ${{ startsWith(github.ref, 'refs/tags/v') && '1' || '' }}
+        run: |
+          $v = (Get-Content VERSION -Raw).Trim()
+          ./installer/windows/ci_smoke.ps1 -Setup "installer/dist/ClipShift-Setup-$v.exe" -Report installer/dist/smoke.json
+      - name: Collect logs
+        if: failure()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force installer/dist/logs | Out-Null
+          Copy-Item install.log installer/dist/logs/ -ErrorAction SilentlyContinue
+          Copy-Item "$env:USERPROFILE/.sharkyclips/logs/*" installer/dist/logs/ -ErrorAction SilentlyContinue
+      - name: Logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-logs
+          path: |
+            installer/dist/logs/
+            installer/dist/smoke.json
+          if-no-files-found: ignore
+      - name: Attach to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          # the release is created right after the tag is pushed (CLAUDE.md release steps); wait for it
+          for i in $(seq 1 60); do gh release view "v$v" >/dev/null 2>&1 && break; echo "waiting for release v$v ..."; sleep 30; done
+          gh release upload "v$v" "installer/dist/ClipShift-Setup-$v.exe" "installer/dist/ClipShift-Setup-$v.exe.sha256" --clobber
+          cat "installer/dist/ClipShift-Setup-$v.exe.sha256"
+          cat installer/dist/smoke.json
+      - name: Installer as a build artifact (manual runs)
+        if: "!startsWith(github.ref, 'refs/tags/v')"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ClipShift-Setup
+          path: |
+            installer/dist/ClipShift-Setup-*.exe
+            installer/dist/ClipShift-Setup-*.exe.sha256
+            installer/dist/smoke.json
+          retention-days: 7

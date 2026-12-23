@@ -1,0 +1,393 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# 1.2.52: least privilege. Every action is pinned to a full commit SHA (Dependabot keeps them
+# current, .github/dependabot.yml); checkout never keeps the token; no secrets are used at all.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30  # a hung runner (seen: apt-get) must not burn hours of minutes
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # 1.2.52: no token left in .git/config for later steps
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Install dependencies (without the big NVIDIA libraries)
+        run: |
+          grep -v nvidia backend/requirements.txt > "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip install --upgrade pip
+          python -m pip install -r "$RUNNER_TEMP/requirements-ci.txt" -r backend/requirements-dev.txt
+      - name: Install ffmpeg (the export tests encode with it)
+        timeout-minutes: 10
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            choco install ffmpeg -y --no-progress
+          else
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          fi
+          ffmpeg -hide_banner -version | head -1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0 · Node 24 runs frontend/src/previewMath.ts in test_preview_math.py
+        with:
+          node-version: 24
+      - name: Lint (ruff)
+        run: python -m ruff check backend installer
+      - name: Cache the "Say clip it" speech models (silero VAD + Whisper base, ~160 MB; test_voiceclip.py)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/sharkyclips-test/voiceclip
+          key: voiceclip-models-v1
+      - name: Bleep guarantee (end-to-end render, every swear bleeped)
+        run: python -m pytest -q backend/tests/test_bleep_guarantee.py
+      - name: Tests (pytest, parallel with pytest-xdist)
+        run: python -m pytest -n auto --dist loadfile -m "not serial"
+      - name: Tests that start real browsers / servers (serial)
+        run: python -m pytest -m serial
+
+  golden-path:
+    # 1.2.80 (docs/core-flow-fix.md): the app's main job end to end on the real app, Windows. Drop
+    # the sample video in Easy mode -> project page with progress -> real Whisper -> highlights ->
+    # rendered clips with titles and bleep checks -> one clip shared to a fake YouTube. The release
+    # workflow (installer.yml) runs the same check and stops the release when it fails.
+    name: Golden path (drop -> clips -> share, Windows)
+    runs-on: windows-latest
+    timeout-minutes: 65  # 1.2.90: + Swipe to pick (about 10 min)
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/golden-path
+
+  backend-macos:
+    # macOS runners are free for public repositories but cost 10x minutes on private ones, so
+    # this job only runs while the repository is public. Required since 1.2.37.
+    name: Backend (macOS)
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # 1.2.52: no token left in .git/config for later steps
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+      - name: Install ffmpeg
+        # the plain formula has no libass / freetype; ffmpeg-full is what install.sh sets up
+        run: |
+          brew install ffmpeg-full
+          echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
+      - name: Installer dry run (macOS)
+        run: bash install.sh --dry-run --lang en
+      - name: macOS code paths load (idle time, front app, hardware, encoders)
+        working-directory: backend
+        run: |
+          python - <<'PY'
+          from sharkyclips import hardware, procs, render, sysmon
+          u = sysmon.read_user()
+          print("idle seconds:", u.idle_seconds, "front app:", u.fg_name)
+          hw = hardware.detect_hardware()
+          print(hw.os_name, hw.os_version, hw.arch, "apple silicon:", hw.apple_silicon)
+          enc, notes = render.pick_encoder()
+          print("encoder:", enc.name, notes)
+          procs._darwin_bg(procs.os.getpid(), True)
+          procs._darwin_bg(procs.os.getpid(), False)
+          PY
+      - name: Tests (pytest, parallel with pytest-xdist)
+        run: python -m pytest -n auto --dist loadfile -m "not serial"
+      - name: Tests that start real browsers / servers (serial)
+        run: python -m pytest -m serial
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # 1.2.52: no token left in .git/config for later steps
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Translations complete (11 languages)
+        run: node scripts/check-i18n.mjs
+      - name: Build
+        run: npm run build
+
+  layout:
+    # Every screen at laptop / desktop / phone sizes, light + dark, Turkish / Arabic / English, all
+    # Personalization presets: fails when panels overlap, a list is squeezed, content is cut off or
+    # the page scrolls sideways (frontend/scripts/layout-check.mjs). 1.2.75 (docs/test-speed.md): the
+    # matrix is split into 4 parallel shards (LAYOUT_SHARD), each with its own fixture server.
+    name: Layout matrix (shard ${{ matrix.shard }}/4)
+    runs-on: ubuntu-24.04  # Playwright 1.55 can't install Chromium on ubuntu-latest (26.04) yet
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # 1.2.52: no token left in .git/config for later steps
+      - uses: ./.github/actions/fixture-server
+      - name: Layout check (Classic full + Ocean / Shark Sign / High contrast small set)
+        working-directory: frontend
+        run: LAYOUT_SHARD=${{ matrix.shard }}/4 node scripts/layout-check.mjs http://127.0.0.1:8799 "$LAYOUT_PID" "$RUNNER_TEMP/layout-shots"
+      - name: Server log (on failure)
+        if: failure()
+        run: tail -n 300 "$RUNNER_TEMP/server.log" || true
+      - name: Screenshots of failing views
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: layout-screenshots-${{ matrix.shard }}
+          path: ${{ runner.temp }}/layout-shots
+          if-no-files-found: ignore
+
+  layout-checks:
+    # The preview = render plan, the mini game, axe (Classic) and the three browsers. The browser
+    # check runs last: it starts a real render, which changes the fixture project.
+    name: Layout (preview = render, axe, browsers)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/fixture-server
+        with:
+          browsers: chromium firefox webkit
+      - name: Preview matches the render plan
+        working-directory: frontend
+        run: node scripts/preview-check.mjs http://127.0.0.1:8799 "$LAYOUT_PID" "$RUNNER_TEMP/layout-shots"
+      - name: Interface 2.0 (glass contrast from the pixels, slim top bar, view transitions, reduced motion)
+        # 1.2.112 frontend/scripts/ui2-check.mjs
+        working-directory: frontend
+        run: LAYOUT_CHANNEL=chromium node scripts/ui2-check.mjs http://127.0.0.1:8799 "$LAYOUT_PID" "$RUNNER_TEMP/layout-shots"
+      - name: Say clip it + Disk space in 12 languages, 3 presets, light / dark (axe + layout, 1280x800)
+        working-directory: frontend
+        run: node scripts/voice-disk-check.mjs http://127.0.0.1:8799
+      - name: Accessibility (axe, Classic light / dark) + delete / undo flow
+        working-directory: frontend
+        run: AXE_PRESETS=classic node scripts/axe-check.mjs http://127.0.0.1:8799 "$LAYOUT_PID"
+      - name: Browsers (Chromium, Firefox, WebKit) - title editing, scrolling, languages, render, publish
+        working-directory: frontend
+        run: BROWSERS=chromium,firefox,webkit node scripts/browser-check.mjs http://127.0.0.1:8799 "$LAYOUT_PID"
+      - name: Manual clip editor (keys, handles, limits, texts step; light + dark, 1280x800)
+        # 1.2.85; last: it adds clips to the fixture project
+        working-directory: frontend
+        run: node scripts/manual-clip-check.mjs http://127.0.0.1:8799 "$LAYOUT_PID" "$RUNNER_TEMP/layout-shots"
+      - name: Server log (on failure)
+        # 1.2.61-62: the fixture server twice stopped answering (API timeouts); its log says why
+        if: failure()
+        run: |
+          tail -n 300 "$RUNNER_TEMP/server.log" || true
+          ps -eo pid,pcpu,pmem,rss,etime,cmd --sort=-pcpu | head -15 || true
+          # 1.2.101: every thread of the server (a hang shows where: 1.2.100's was a governor / job list deadlock)
+          python -m pip install -q py-spy || true
+          for p in $(pgrep -f "cli.py serve --port 8799"); do sudo "$(command -v py-spy)" dump --pid "$p" || true; done
+      - name: Screenshots of failing views
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: layout-check-shots
+          path: ${{ runner.temp }}/layout-shots
+          if-no-files-found: ignore
+
+  layout-gate:
+    # 1.2.75: the required status check keeps its old name. It passes only when all four layout
+    # shards and the preview / axe / browser job passed (a ruleset lists this exact name).
+    name: Layout (no overlapping panels, preview = render)
+    if: ${{ always() }}
+    needs: [layout, layout-checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All layout jobs passed
+        run: |
+          echo "shards: ${{ needs.layout.result }}, checks: ${{ needs.layout-checks.result }}"
+          [ "${{ needs.layout.result }}" = "success" ] && [ "${{ needs.layout-checks.result }}" = "success" ]
+
+  layout-presets:
+    # 1.2.69: axe on every screen for the other Personalization presets (light + dark) and the
+    # Personalization flow (their layout runs in the matrix above).
+    name: Layout (theme presets axe, personalization)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/fixture-server
+      - name: Accessibility (axe, Ocean / High contrast, light / dark)
+        working-directory: frontend
+        run: AXE_PRESETS=ocean,contrast node scripts/axe-check.mjs http://127.0.0.1:8799 "$LAYOUT_PID"
+      - name: Personalization (presets, accent, reload, reset)
+        working-directory: frontend
+        run: node scripts/personalize-check.mjs http://127.0.0.1:8799 "$RUNNER_TEMP/layout-shots"
+      - name: Server log (on failure)
+        if: failure()
+        run: tail -n 300 "$RUNNER_TEMP/server.log" || true
+      - name: Screenshots of failing views
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: layout-presets-shots
+          path: ${{ runner.temp }}/layout-shots
+          if-no-files-found: ignore
+
+  installers:
+    name: Installer scripts
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # 1.2.52: no token left in .git/config for later steps
+      - name: PowerShell scripts parse
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem installer/windows/*.ps1) {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors)
+            foreach ($e in $errors) { Write-Host "$($f.Name):$($e.Extent.StartLineNumber): $($e.Message)"; $bad++ }
+          }
+          if ($bad) { exit 1 }
+      - name: Launcher compiles (1.2.56 installer, csc.exe of Windows)
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc -nologo -target:winexe -out:"$env:RUNNER_TEMP\ClipShift.exe" -win32icon:"$PWD\assets\icon\clipshift.ico" `
+            -r:System.Windows.Forms.dll -r:System.Drawing.dll "$PWD\installer\windows\launcher\ClipShift.cs"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Installer dry run (Windows PowerShell 5.1)
+        shell: powershell
+        run: ./installer/windows/install.ps1 -DryRun -Lang en
+      - name: Shell scripts (shellcheck)
+        shell: bash
+        run: |
+          python -m pip install shellcheck-py
+          shellcheck -S warning install.sh installer/macos/uninstall.sh installer/macos/ClipShift.command
+
+  secrets:
+    # 1.2.52: no token, key or password may ever land in the repository (full history; reviewed
+    # old findings are in .gitleaksignore, false positives in .gitleaks.toml).
+    name: Secrets (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download gitleaks (checksum-verified)
+        run: |
+          f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$f" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$f"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan the whole history
+        run: |
+          "$RUNNER_TEMP/gitleaks" git . --config .gitleaks.toml --redact --no-banner --exit-code 1 -v  # -v: list the (redacted) findings
+
+  audit:
+    # Known vulnerabilities in the Python / npm dependencies. Informational: a new advisory in a
+    # dependency must not block unrelated work, but it shows up here (and Dependabot opens a PR).
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: pip-audit
+        run: |
+          python -m pip install --upgrade pip pip-audit
+          grep -v nvidia backend/requirements.txt > "$RUNNER_TEMP/req.txt"
+          # Short-lived ignores (reason + ignoreUntil) live in osv-scanner.toml, shared with OSV-Scanner.
+          pip-audit -r "$RUNNER_TEMP/req.txt" -r backend/requirements-dev.txt --progress-spinner off \
+            $(python scripts/audit_ignores.py pip-audit-args)
+      - name: Ignored advisories - is a fix out?
+        # Warns (annotation + summary) when a fixed release of an ignored package is out, or an
+        # ignore ran out: then upgrade the package and delete the entry from osv-scanner.toml.
+        run: python scripts/audit_ignores.py check
+      - name: npm audit
+        working-directory: frontend
+        run: npm audit --audit-level=moderate
+
+  osv:
+    # OSV-Scanner (osv.dev) over the Python requirements (with their indirect dependencies) and the
+    # npm lockfile. Non-blocking for now (docs/tooling.md); report: docs/research/osv-report.md.
+    name: OSV-Scanner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    env:
+      OSV_VERSION: v2.7.0
+      OSV_SHA256: 160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install osv-scanner (pinned, checksum verified)
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/osv-scanner" \
+            "https://github.com/google/osv-scanner/releases/download/$OSV_VERSION/osv-scanner_linux_amd64"
+          echo "$OSV_SHA256  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+      - name: Scan
+        run: |
+          "$RUNNER_TEMP/osv-scanner" scan source --config osv-scanner.toml \
+            -L backend/requirements.txt -L backend/requirements-dev.txt \
+            -L backend/requirements-nvidia.txt -L frontend/package-lock.json

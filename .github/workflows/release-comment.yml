@@ -1,0 +1,50 @@
+name: Tell issues their fix is out
+
+# 1.2.95: when a release is published, every issue that a commit of that release closes ("Fixes #N",
+# "Closes #N", "Resolves #N", between the previous tag and this one) gets one comment with the version
+# and a link to the release, so the people who reported it know they can update. Never twice per issue.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.2.95)"
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  comment:
+    name: Comment on fixed issues
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "not a version tag: $TAG"; exit 1 ;; esac
+          prev=$(git describe --tags --abbrev=0 "$TAG^" 2>/dev/null || true)
+          range="$TAG"; [ -n "$prev" ] && range="$prev..$TAG"
+          issues=$(git log --format=%B "$range" \
+            | grep -oiE '\b(fix(es|ed)?|close[sd]?|resolve[sd]?) +#[0-9]+' \
+            | grep -oE '[0-9]+' | sort -un || true)
+          url="https://github.com/$REPO/releases/tag/$TAG"
+          marker="<!-- sharkyclips-release-comment $TAG -->"
+          for n in $issues; do
+            if gh api "repos/$REPO/issues/$n/comments" --paginate --jq '.[].body' | grep -qF "$marker"; then
+              echo "#$n already told"; continue
+            fi
+            body=$(printf '%s\n\nThis is fixed in **SharkyClips %s**. Update in the app (Settings → Updates) or download it here: %s\n\nIf it still happens after the update, please write here.' "$marker" "${TAG#v}" "$url")
+            gh issue comment "$n" --repo "$REPO" --body "$body" && echo "#$n told"
+          done

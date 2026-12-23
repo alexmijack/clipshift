@@ -1,0 +1,29 @@
+# 1.2.112: the same browser check several times in a row on fresh machines (one after another, the first failure
+# stops it): how a fix of a check that failed only sometimes is proven. Started by hand: gh workflow run repeat-check.yml
+name: Repeat check
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simple-flow:
+    name: Simple flow, round ${{ matrix.round }}
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        round: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/golden-path
+        with:
+          only: simple

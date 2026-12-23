@@ -1,0 +1,28 @@
+name: Ignored advisories - fix out?
+
+# The advisories ignored for a short time in osv-scanner.toml (pip-audit and OSV-Scanner read the
+# same list). CI's "Dependency audit" job warns on every push; this daily run goes red (GitHub
+# mails the owner) as soon as a fixed release is out or an ignore ran out, so it is noticed even
+# without a push. Then: upgrade the package, delete the entry, and this turns green again.
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Fixed release out / ignore ran out
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Ask osv.dev and PyPI
+        run: python scripts/audit_ignores.py check --strict
