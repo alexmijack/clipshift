@@ -72,7 +72,9 @@ def env_for(home: Path, google: str, meta: str = "") -> dict:
             "SHARKYCLIPS_YT_ENDPOINT": google, "SHARKYCLIPS_NO_BROWSER": "1", "SHARKYCLIPS_NO_KEYCHAIN": "1",
             "SHARKYCLIPS_NO_GOVERNOR": "1", "SHARKYCLIPS_SUPERVISED": "1", "PYTHONUNBUFFERED": "1",
             "PYTHONIOENCODING": "utf-8",
-            "SHARKYCLIPS_YTDLP_AUTOUPDATE": "0", "SHARKYCLIPS_VOD_COOKIES": "none", "SHARKYCLIPS_VOD_CAPTURE": "0"}  # 1.2.95
+            "SHARKYCLIPS_YTDLP_AUTOUPDATE": "0", "SHARKYCLIPS_VOD_COOKIES": "none", "SHARKYCLIPS_VOD_CAPTURE": "0",  # 1.2.95
+            # 1.2.124: same owner (Pro) tier as conftest: the golden path renders more than the Free 1 video/day.
+            "SHARKYCLIPS_TESTING": "1", "CLIPSHIFT_MACHINE_ID": "31444335-3431-4D35-5153-534D34314435"}
 
 
 def connect_channel() -> None:

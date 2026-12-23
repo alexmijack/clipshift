@@ -15,6 +15,7 @@ regexes = [
   '''kimne78kx3ncx6brgo4mv6wki5h1ko''',   # Twitch's public web client id (sent by every twitch.tv page)
   '''[0-9a-f]{64}''',                     # SHA-256 checksums of model downloads
   '''FAKE[A-Za-z0-9_\-]*''',               # test placeholders
+  '''eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.[A-Za-z0-9_\-]+''',  # test_security.py's fake JWT payload
 ]
 
 [[allowlists]]
@@ -24,4 +25,4 @@ description = "UI text about the YouTube API in the translations"
 condition = "AND"
 paths = ['''^frontend/src/i18n/locales/[a-z]{2}\.ts$''']
 regexTarget = "match"
-regexes = ['''(?i)API (de |do )?YouTube''', '''(?i)l'API YouTube''', '''(?i)YouTube API''']  # 1.2.95: pl "Włącz YouTube API"
+regexes = ['''(?i)API (de |do )?YouTube''', '''(?i)l'API YouTube''', '''(?i)YouTube.{0,10}API''']  # 1.2.95: pl "Włącz YouTube API"; 1.2.124: all "Turn on the YouTube API" strings
