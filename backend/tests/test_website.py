@@ -227,8 +227,11 @@ def test_download_page_has_checksums_requirements_times_and_mac(site):
     assert est180 and 2 * sec < s180 < 3 * sec
     assert "(estimated)" in dl and "Times marked" in dl
     assert "smartscreen.webp" in dl
-    # the badges are drawn at build time: no request to a badge service
-    assert "shields.io" not in dl and f"{mod.GH}/stargazers" in (out / "index.html").read_text(encoding="utf-8")
+    # the badges are drawn at build time: no request to a badge service (a brand-new repo with 0 stars
+    # and 0 downloads shows no count badge at all)
+    assert "shields.io" not in dl
+    if stats.get("stars") or stats.get("downloads"):
+        assert f"{mod.GH}/stargazers" in (out / "index.html").read_text(encoding="utf-8")
 
 
 def test_durations_read_like_people_say_them():

@@ -1,12 +1,8 @@
 {
- "stars": 46,
- "downloads": 4585,
- "checked": "2026-12-12",
+ "stars": 0,
+ "downloads": 0,
+ "checked": "2026-12-25",
  "sha256": {
-  "1.2.76": {
-   "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
-   "setup": "98dfa9f67907571441001d7e478507466754f483fbd048dfcbbcd43cdc492c03"
-  },
   "1.2.77": {
    "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
    "setup": "2243ce4359aed49b9e12ecb88621b8e947b0ccc37318b44b26bd7a08aca15196"
@@ -22,6 +18,10 @@
   "1.2.105": {
    "install_sh": "0ff8ce3a3b109f230e66e2d202e398baeda0875e32b4d8ae605da617cd81b2e7",
    "setup": "a71f9694d8953f68e0d787d5c071b80204f5569d705d81e1d7943e2514a34ee7"
+  },
+  "1.2.124": {
+   "setup": "cde4d46a8fbb5d847ee37ce0773b3079a9815bc56cf07afcaa029cf04930c618",
+   "install_sh": "9014f8bc2f3a2ad63468c8d5a6fa9578296b636b22920c5f60267a26d7126084"
   }
  },
  "bytes": {
@@ -40,6 +40,10 @@
   "1.2.105": {
    "install_sh": 14990,
    "setup": 390710521
+  },
+  "1.2.124": {
+   "setup": 398477486,
+   "install_sh": 14884
   }
  }
 }
