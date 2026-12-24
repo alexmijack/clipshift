@@ -94,7 +94,7 @@ def main() -> int:
     return 0
 
 
-LIVE = "https://138.249.18.83.sslip.io/release.json"
+LIVE = "https://clipshift.ru/release.json"
 
 
 def live_version() -> str | None:

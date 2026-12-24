@@ -1,7 +1,7 @@
 """Check that the website offers the latest GitHub release (1.2.78).
 
     python docs/sitegen/check_release.py                       the built site in docs/site
-    python docs/sitegen/check_release.py --site https://138.249.18.83.sslip.io/ --wait 600
+    python docs/sitegen/check_release.py --site https://clipshift.ru/ --wait 600
 
 Fails (exit 1) when the site's version, installer checksums or file sizes differ from the newest
 release on GitHub, or when the Updates page has no entry for it. The CI "Publish the website" job

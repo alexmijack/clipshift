@@ -31,7 +31,7 @@ import check_release  # noqa: E402
 
 APP_REPO = "alexmijack/clipshift"
 SITE_REPO = "alexmijack/clipshift"
-SITE_URL = "https://138.249.18.83.sslip.io/"
+SITE_URL = "https://clipshift.ru/"
 WORKFLOW = "update.yml"
 GRACE_H = 2.0  # a new release may take this long to reach the website (the installer build ~40 min)
 CHAIN_H = 3.0  # the chain finishes a run about every 30-45 min; nothing for this long = it stopped

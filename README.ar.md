@@ -207,7 +207,7 @@ GTA V و ARC Raiders ففي مرحلة تجريبية. وأي لعبة أخرى�
 فيديوهاتك ونصوصك المفرّغة ومقاطعك تبقى على جهازك. لا يوجد حساب ClipShift، ولا تتبّع، ولا إعلانات.
 لا يتصل ClipShift بالإنترنت إلا لما تطلبه: تنزيل فيديو، ونماذج الذكاء الاصطناعي (مرة واحدة)،
 والتحديثات، والمشاركة على الحسابات التي ربطتها. وتُحفظ بيانات دخولك مشفّرة على جهازك. اقرأ
-[سياسة الخصوصية](https://138.249.18.83.sslip.io/ar/privacy.html).
+[سياسة الخصوصية](https://clipshift.ru/ar/privacy.html).
 
 ## الملاحظات
 
@@ -220,7 +220,7 @@ GTA V و ARC Raiders ففي مرحلة تجريبية. وأي لعبة أخرى�
 ClipShift مرخّص بـ [رخصة MIT](LICENSE). وهو مبني على أدوات ونماذج ذكاء اصطناعي مفتوحة المصدر مثل
 Whisper و Qwen و Ollama و FFmpeg و yt-dlp: راجع [رخصها](docs/licenses.md).
 
-<sub>الموقع: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/ar/) ·
+<sub>الموقع: [clipshift.ru](https://clipshift.ru/ar/) ·
 الدليل التقني: [docs/how-it-works.md](docs/how-it-works.md) (بالإنجليزية) · كان اسمه سابقًا ClipForge.</sub>
 
 </div>

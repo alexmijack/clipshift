@@ -50,7 +50,7 @@ def test_all_pages_are_written_with_alternates(site):
     assert "checkout/index.html" in pages
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<loc>") == 108 and 'hreflang="x-default"' in sitemap
-    assert "Sitemap: https://138.249.18.83.sslip.io/sitemap.xml" in (out / "robots.txt").read_text(encoding="utf-8")
+    assert "Sitemap: https://clipshift.ru/sitemap.xml" in (out / "robots.txt").read_text(encoding="utf-8")
     home = (out / "index.html").read_text(encoding="utf-8")
     for lang in ("en", "tr", "pt-BR", "zh-Hans", "ar", "x-default"):
         assert f'hreflang="{lang}"' in home
@@ -109,7 +109,7 @@ def test_offer_page_has_the_seller_details_and_checkout_asks_for_consent(site):
 def test_no_external_fonts_scripts_or_trackers(site):
     mod, out = site
     # canonical / og / alternate links + the site owner's Yandex.Metrika counter (id 115600645)
-    allowed = ("https://138.249.18.83.sslip.io/", "https://mc.yandex.ru/")
+    allowed = ("https://clipshift.ru/", "https://mc.yandex.ru/")
     for page in out.rglob("*.html"):
         html = page.read_text(encoding="utf-8")
         for tag, attr in (("script", "src"), ("link", "href"), ("img", "src"), ("source", "src"), ("iframe", "src")):
@@ -318,7 +318,7 @@ def test_every_release_publishes_the_website():
     assert 'gh release upload "v$v" "website-$v.zip"' in job
     daily = (ROOT / ".github" / "workflows" / "site-check.yml").read_text(encoding="utf-8")
     assert "schedule:" in daily and "site_watchdog.py" in daily  # 1.2.101: check_release + the update chain
-    assert 'SITE_URL = "https://138.249.18.83.sslip.io/"' in (SITEGEN / "site_watchdog.py").read_text(encoding="utf-8")
+    assert 'SITE_URL = "https://clipshift.ru/"' in (SITEGEN / "site_watchdog.py").read_text(encoding="utf-8")
     site_wf = (SITEGEN / "site-repo" / "update.yml").read_text(encoding="utf-8")
     assert "update_from_release.py" in site_wf and "check_release.py" in site_wf
     publish = (ROOT / "docs" / "publish-site.sh").read_text(encoding="utf-8")

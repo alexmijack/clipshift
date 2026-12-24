@@ -163,7 +163,7 @@ YouTube：一键发布。TikTok、Instagram、Facebook：视频、封面和文�
 
 ## 隐私
 
-你的视频、转写文本和片段都留在你的电脑上。没有 ClipShift 账号，没有跟踪，也没有广告。ClipShift 只在你要求时联网：下载视频、下载 AI 模型（一次）、更新，以及分享到你连接的账号。你的登录信息加密保存在你的电脑上。请阅读[隐私政策](https://138.249.18.83.sslip.io/zh/privacy.html)。
+你的视频、转写文本和片段都留在你的电脑上。没有 ClipShift 账号，没有跟踪，也没有广告。ClipShift 只在你要求时联网：下载视频、下载 AI 模型（一次）、更新，以及分享到你连接的账号。你的登录信息加密保存在你的电脑上。请阅读[隐私政策](https://clipshift.ru/zh/privacy.html)。
 
 ## 反馈
 
@@ -173,4 +173,4 @@ YouTube：一键发布。TikTok、Instagram、Facebook：视频、封面和文�
 
 ClipShift 采用 [MIT 许可证](LICENSE)。它基于 Whisper、Qwen、Ollama、FFmpeg 和 yt-dlp 等开源工具和 AI 模型：请查看[它们的许可证](docs/licenses.md)。
 
-<sub>网站：[138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/zh/) · 技术指南：[docs/how-it-works.md](docs/how-it-works.md)（英文）· 曾用名 ClipForge。</sub>
+<sub>网站：[clipshift.ru](https://clipshift.ru/zh/) · 技术指南：[docs/how-it-works.md](docs/how-it-works.md)（英文）· 曾用名 ClipForge。</sub>

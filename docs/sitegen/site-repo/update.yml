@@ -58,7 +58,7 @@ jobs:
         if: steps.up.outputs.waiting != '1'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 .github/check_release.py --site "https://138.249.18.83.sslip.io/" --wait 900
+        run: python3 .github/check_release.py --site "https://clipshift.ru/" --wait 900
 
   next:
     # Always, also after a failed update: the chain must not stop (the watchdog reports failures).

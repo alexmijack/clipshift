@@ -212,7 +212,7 @@ Apex Legends, Overwatch, PUBG, Warzone, Marvel Rivals, Dota 2, Minecraft, EA FC,
 Твои видео, расшифровки и клипы остаются на твоём ПК. Нет аккаунта ClipShift, нет слежки и нет
 рекламы. ClipShift выходит в интернет только для того, о чём ты просишь: скачать видео, модели ИИ
 (один раз), обновления и публикация в подключённые аккаунты. Твои входы хранятся в зашифрованном виде
-на твоём ПК. Прочитай [политику конфиденциальности](https://138.249.18.83.sslip.io/ru/privacy.html).
+на твоём ПК. Прочитай [политику конфиденциальности](https://clipshift.ru/ru/privacy.html).
 
 ## Обратная связь
 
@@ -225,5 +225,5 @@ Apex Legends, Overwatch, PUBG, Warzone, Marvel Rivals, Dota 2, Minecraft, EA FC,
 ClipShift распространяется по [лицензии MIT](LICENSE). Он построен на открытых инструментах и моделях
 ИИ, таких как Whisper, Qwen, Ollama, FFmpeg и yt-dlp: см. [их лицензии](docs/licenses.md).
 
-<sub>Сайт: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/ru/) ·
+<sub>Сайт: [clipshift.ru](https://clipshift.ru/ru/) ·
 Техническое руководство: [docs/how-it-works.md](docs/how-it-works.md) (на английском) · Раньше назывался ClipForge.</sub>

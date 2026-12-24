@@ -219,7 +219,7 @@ den Einstellungen nachsehen. Deine Projekte und Einstellungen bleiben erhalten.
 Deine Videos, Transkripte und Clips bleiben auf deinem PC. Es gibt kein ClipShift-Konto, kein
 Tracking und keine Werbung. ClipShift geht nur für das online, worum du bittest: ein Video
 herunterladen, die KI-Modelle (einmal), Updates und Teilen auf den Konten, die du verbunden hast. Deine
-Anmeldungen werden verschlüsselt auf deinem PC gespeichert. Lies die [Datenschutzerklärung](https://138.249.18.83.sslip.io/de/privacy.html).
+Anmeldungen werden verschlüsselt auf deinem PC gespeichert. Lies die [Datenschutzerklärung](https://clipshift.ru/de/privacy.html).
 
 ## Feedback
 
@@ -232,5 +232,5 @@ Sicherheitsprobleme: [SECURITY.md](SECURITY.md).
 ClipShift steht unter der [MIT-Lizenz](LICENSE). Es baut auf Open-Source-Werkzeugen und KI-Modellen
 wie Whisper, Qwen, Ollama, FFmpeg und yt-dlp auf: siehe [ihre Lizenzen](docs/licenses.md).
 
-<sub>Website: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/de/) ·
+<sub>Website: [clipshift.ru](https://clipshift.ru/de/) ·
 Technische Anleitung: [docs/how-it-works.md](docs/how-it-works.md) (auf Englisch) · Früher hieß es ClipForge.</sub>

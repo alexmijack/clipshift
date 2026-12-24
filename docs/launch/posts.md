@@ -12,7 +12,7 @@
 Привет! Сделал инструмент для нарезок со стримов — ClipShift. Локально на ПК: находит яркие
 моменты, режет вертикаль 9:16, добавляет субтитры и брендинг. Видео никуда не грузится, кредитов нет.
 Бесплатно — 1 клип в день без водяного знака. Кому надо больше — Pro 499 ₽/мес (GPU, безлимит,
-экспорт в Premiere/DaVinci). Буду рад фидбеку: https://138.249.18.83.sslip.io/ (?utm_source=telegram&utm_medium=chat)
+экспорт в Premiere/DaVinci). Буду рад фидбеку: https://clipshift.ru/ (?utm_source=telegram&utm_medium=chat)
 ```
 
 **2. Чат монтажёров/клипмейкеров (акцент на Pro)**
@@ -20,7 +20,7 @@
 Если режешь Shorts/Reels пачками: ClipShift умеет пакетный рендер из CLI, несколько брендов
 под разных заказчиков и экспорт таймлайнов в Premiere/DaVinci. Рендер локальный — исходники
 заказчика не уходят в облако. Pro 499 ₽/мес, бесплатная версия тоже рабочая (1 рендер/день, 1080p,
-без watermark): https://138.249.18.83.sslip.io/download.html
+без watermark): https://clipshift.ru/download.html
 ```
 
 **3. Чат по Shorts/Reels (польза, без ссылки в лоб)**
@@ -33,7 +33,7 @@
 ```
 Пользуюсь своим ClipShift (локальный, бесплатный тариф: 1 видео/день, 1080p, без водяного знака).
 Если режешь много — Pro 499 ₽/мес: безлимит, GPU-рендер, брендинг, экспорт в Premiere/DaVinci.
-Облачных кредитов нет, видео не загружается: https://138.249.18.83.sslip.io/
+Облачных кредитов нет, видео не загружается: https://clipshift.ru/
 ```
 
 **5. VK-группа стримеров/клипов**
@@ -41,14 +41,14 @@
 ClipShift — локальный видеоредактор шортсов из стримов. Импортируешь запись или ссылку →
 лучшие моменты, вертикаль 9:16, субтитры, хук, брендинг. Бесплатно: 1 видео в день, до 1080p,
 без водяного знака. Pro (499 ₽/мес): безлимит рендеров, GPU, несколько брендов, экспорт
-Premiere/DaVinci, CLI. Скачать для Windows: https://138.249.18.83.sslip.io/download.html
+Premiere/DaVinci, CLI. Скачать для Windows: https://clipshift.ru/download.html
 ```
 
 **6. Комментарий под обзором видеоредактора/нарезчика (по делу, не реклама)**
 ```
 Если режешь стримы на Shorts — попробуй ещё ClipShift: локально, без кредитов, бесплатно
 1 рендер/день без водяного знака, на Pro — GPU, безлимит и экспорт в Premiere/DaVinci.
-Мне зашло для нарезок с Twitch: https://138.249.18.83.sslip.io/
+Мне зашло для нарезок с Twitch: https://clipshift.ru/
 ```
 
 **7. Автору/админу тематического канала (предложение обзора за бесплатный Pro)**
@@ -57,14 +57,14 @@ Premiere/DaVinci, CLI. Скачать для Windows: https://138.249.18.83.ssli
 1 рендер/день, 1080p, без водяного знака; Pro — 499 ₽/мес (GPU, безлимит, Premiere/DaVinci, CLI).
 Готов бесплатно дать Pro на 1–3 месяца, если честно попробуешь и расскажешь аудитории, что
 получилось (без обязательного позитива). Скинуть установщик и пару демо-клипов?
-https://138.249.18.83.sslip.io/
+https://clipshift.ru/
 ```
 
 **8. Telegram-канал про инструменты для контента (короткий анонс)**
 ```
 ClipShift — локальный монтаж шортсов: стрим → вертикальные клипы с субтитрами. Без облака и
 кредитов, без водяного знака даже на Free. Pro 499 ₽/мес: безлимит, GPU, бренды, Premiere/DaVinci,
-CLI. Windows 10/11: https://138.249.18.83.sslip.io/download.html
+CLI. Windows 10/11: https://clipshift.ru/download.html
 ```
 
 **9. Reddit (EN) — r/NewTubers / r/Twitch (сначала правила саморекламы!)**
@@ -74,7 +74,7 @@ I built a local clip generator for streams — no cloud, no credits, no watermar
 ClipShift takes a stream recording or link, finds the strong moments, cuts 9:16 clips and
 adds captions/branding — all on your PC (nothing uploaded). Free: 1 render/day, 1080p,
 no watermark. Pro ($11/mo): unlimited renders, GPU export, multiple brand kits, Premiere/DaVinci
-XML, batch CLI. Windows 10/11. Link: https://138.249.18.83.sslip.io/download.html
+XML, batch CLI. Windows 10/11. Link: https://clipshift.ru/download.html
 Happy to answer questions / take feedback.
 ```
 
@@ -83,7 +83,7 @@ Happy to answer questions / take feedback.
 ClipShift — local short-form clipper for streamers.
 Stream recording → vertical clips with captions. No cloud, no credits, no watermark on Free.
 Pro: unlimited renders, GPU, brand kits, Premiere/DaVinci XML, CLI.
-Free download: https://138.249.18.83.sslip.io/download.html
+Free download: https://clipshift.ru/download.html
 ```
 X-тред (4 поста): 1) хук «your stream → 10 vertical clips without uploading anything» + демо;
 2) «Free vs Pro»; 3) «Why local: privacy, speed, no credits»; 4) ссылка + просьба о фидбеке.
@@ -100,7 +100,7 @@ X-тред (4 поста): 1) хук «your stream → 10 vertical clips without
 Привет, <имя>! Слушал/смотрел <название стрима/канала> — <конкретная деталь>.
 Я сделал ClipShift — локальный редактор нарезок для Shorts из стримов (Windows): находит яркие
 моменты, режет 9:16, субтитры, брендинг. Бесплатно — 1 клип в день без водяного знака, Pro 499 ₽/мес
-если нужно больше. Держи: https://138.249.18.83.sslip.io/download.html
+если нужно больше. Держи: https://clipshift.ru/download.html
 Если удобнее — могу бесплатно нарезать пару клипов с твоего последнего стрима, покажешь, заходит ли.
 ```
 
@@ -110,7 +110,7 @@ X-тред (4 поста): 1) хук «your stream → 10 vertical clips without
 Я делаю ClipShift: локальный инструмент, который ищет такие моменты в записи стрима и собирает
 вертикальные клипы с субтитрами. Может сэкономить время на монтаже: бесплатно 1 рендер/день без
 водяного знака, Pro 499 ₽/мес — безлимит, GPU, бренды, экспорт в Premiere/DaVinci, CLI.
-https://138.249.18.83.sslip.io/download.html — если попробуешь, интересно услышать, чего не хватает.
+https://clipshift.ru/download.html — если попробуешь, интересно услышать, чего не хватает.
 ```
 
 **3. Клипмейкеру/монтажёру (фриланс)**
@@ -118,14 +118,14 @@ https://138.249.18.83.sslip.io/download.html — если попробуешь, 
 Привет! Делаешь нарезки на заказ? Я собрал ClipShift — локальный редактор шортсов: пакетный
 рендер из CLI, несколько брендов заказчиков, экспорт таймлайнов в Premiere/DaVinci. Исходники
 не уходят в облако. Бесплатно 1 рендер/день (1080p, без watermark), Pro 499 ₽/мес — безлимит и GPU.
-https://138.249.18.83.sslip.io/download.html — глянь, вдруг сэкономит вечер-другой.
+https://clipshift.ru/download.html — глянь, вдруг сэкономит вечер-другой.
 ```
 
 **4. Автору TikTok/Reels с нарезками**
 ```
 Привет! Классные клипы у тебя, особенно <конкретика>. Делаю ClipShift — он локально режет стримы
 на вертикальные клипы с субтитрами, без облака и кредитов. Бесплатная версия без водяного знака,
-1 рендер в день: https://138.249.18.83.sslip.io/download.html
+1 рендер в день: https://clipshift.ru/download.html
 Если надо больше — Pro 499 ₽/мес (безлимит, GPU, бренды, Premiere/DaVinci).
 ```
 
@@ -135,7 +135,7 @@ Hey <name>, loved <specific clip/video>.
 I built ClipShift — a local clipper for streams: finds strong moments, cuts 9:16 clips with
 captions, runs on your PC (no cloud, no credits). Free: 1 render/day, no watermark. Pro $11/mo:
 unlimited, GPU, brand kits, Premiere/DaVinci XML, CLI. Windows 10/11.
-https://138.249.18.83.sslip.io/download.html — would love your honest take.
+https://clipshift.ru/download.html — would love your honest take.
 ```
 
 ---

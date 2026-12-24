@@ -19,7 +19,7 @@ export interface LicenseView {
 }
 
 /** Where the buyer pays for Pro (site checkout: Robokassa in Russia, Paddle worldwide). */
-const BUY_URL = "https://138.249.18.83.sslip.io/checkout/";
+const BUY_URL = "https://clipshift.ru/checkout/";
 
 function fmtDate(sec: number, lang: string): string {
   const d = new Date(sec * 1000);

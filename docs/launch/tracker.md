@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|
 | | | | | | |
 
-Ключи выдавать через релей: `POST https://138.249.18.83.sslip.io/issue` с `Authorization: Bearer
+Ключи выдавать через релей: `POST https://clipshift.ru/issue` с `Authorization: Bearer
 <ADMIN_TOKEN из /opt/clipshift/relay.env>` (или попроси меня — выдам).
 
 ## 4. Ориентиры на 2 недели

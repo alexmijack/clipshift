@@ -35,10 +35,10 @@
 
 ## Ссылки для постов (пока адрес временный, потом заменишь на clipshift.ru)
 
-- Сайт: `https://138.249.18.83.sslip.io/`
-- Скачать: `https://138.249.18.83.sslip.io/download.html`
-- Оплатить Pro: `https://138.249.18.83.sslip.io/checkout/`
-- Оферта: `https://138.249.18.83.sslip.io/ru/offer.html`
+- Сайт: `https://clipshift.ru/`
+- Скачать: `https://clipshift.ru/download.html`
+- Оплатить Pro: `https://clipshift.ru/checkout/`
+- Оферта: `https://clipshift.ru/ru/offer.html`
 
 UTM-метки (просто добавляй к ссылке): `?utm_source=telegram&utm_medium=chat&utm_campaign=launch`.
 По ним потом в `tracker.md` видно, откуда пришли.

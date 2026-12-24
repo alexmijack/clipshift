@@ -209,7 +209,7 @@ edebilirsiniz. Projeleriniz ve ayarlarınız korunur.
 
 Videolarınız, dökümleriniz ve klipleriniz bilgisayarınızda kalır. ClipShift hesabı, takip veya reklam
 yoktur. ClipShift yalnızca sizin istediğiniz şeyler için internete çıkar: bir videoyu indirmek, yapay
-zekâ modelleri (bir kez), güncellemeler ve bağladığınız hesaplarda paylaşmak. Oturum bilgilerinizbilgisayarınızda şifreli saklanır. [Gizlilik politikasını](https://138.249.18.83.sslip.io/tr/privacy.html) okuyun.
+zekâ modelleri (bir kez), güncellemeler ve bağladığınız hesaplarda paylaşmak. Oturum bilgilerinizbilgisayarınızda şifreli saklanır. [Gizlilik politikasını](https://clipshift.ru/tr/privacy.html) okuyun.
 
 ## Geri bildirim
 
@@ -222,5 +222,5 @@ Güvenlik sorunları: [SECURITY.md](SECURITY.md).
 ClipShift [MIT lisanslıdır](LICENSE). Whisper, Qwen, Ollama, FFmpeg ve yt-dlp gibi açık kaynak
 araçlar ve yapay zekâ modelleri üzerine kuruludur: [lisanslarına](docs/licenses.md) bakın.
 
-<sub>Web sitesi: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/tr/) ·
+<sub>Web sitesi: [clipshift.ru](https://clipshift.ru/tr/) ·
 Teknik rehber: [docs/how-it-works.md](docs/how-it-works.md) (İngilizce) · Eski adı ClipForge.</sub>

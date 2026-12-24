@@ -33,7 +33,7 @@ REPO = HERE.parents[1]
 OUT = REPO / "docs" / "site"
 sys.path.insert(0, str(REPO / "backend"))
 
-BASE = "https://138.249.18.83.sslip.io/"
+BASE = "https://clipshift.ru/"
 GH = "https://github.com/alexmijack/clipshift"
 VERSION = (REPO / "VERSION").read_text(encoding="utf-8").strip()
 SETUP_URL = f"{GH}/releases/download/v{VERSION}/ClipShift-Setup-{VERSION}.exe"

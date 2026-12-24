@@ -163,7 +163,7 @@ League of Legends（試合データ付き）と Delta Force は、ゲーム画�
 
 ## プライバシー
 
-動画、文字起こし、クリップは自分の PC に残ります。ClipShift のアカウント、トラッキング、広告はありません。ClipShift がネットにつなぐのは、あなたが頼んだときだけです：動画のダウンロード、AI モデル（1 回だけ）、アップデート、つないだアカウントへの共有。ログイン情報は PC 上に暗号化して保存されます。[プライバシーポリシー](https://138.249.18.83.sslip.io/ja/privacy.html)をお読みください。
+動画、文字起こし、クリップは自分の PC に残ります。ClipShift のアカウント、トラッキング、広告はありません。ClipShift がネットにつなぐのは、あなたが頼んだときだけです：動画のダウンロード、AI モデル（1 回だけ）、アップデート、つないだアカウントへの共有。ログイン情報は PC 上に暗号化して保存されます。[プライバシーポリシー](https://clipshift.ru/ja/privacy.html)をお読みください。
 
 ## フィードバック
 
@@ -173,4 +173,4 @@ League of Legends（試合データ付き）と Delta Force は、ゲーム画�
 
 ClipShift は [MIT ライセンス](LICENSE)です。Whisper、Qwen、Ollama、FFmpeg、yt-dlp などのオープンソースのツールと AI モデルの上に作られています：[それぞれのライセンス](docs/licenses.md)をご覧ください。
 
-<sub>ウェブサイト：[138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/ja/) · 技術ガイド：[docs/how-it-works.md](docs/how-it-works.md)（英語）· 旧名 ClipForge。</sub>
+<sub>ウェブサイト：[clipshift.ru](https://clipshift.ru/ja/) · 技術ガイド：[docs/how-it-works.md](docs/how-it-works.md)（英語）· 旧名 ClipForge。</sub>

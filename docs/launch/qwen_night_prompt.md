@@ -9,7 +9,7 @@
 Контекст: ClipShift — локальный видеоредактор шортсов (Shorts/Reels/TikTok) из стримов, Windows 10/11.
 Free: 1 рендер в день, 1 бренд, до 1080p, без водяного знака. Pro 499 ₽/мес (РФ, Robokassa):
 безлимит рендеров и брендов, GPU-рендер, экспорт таймлайнов Premiere/DaVinci, пакетный CLI, до 4K.
-Сайт (временный): https://138.249.18.83.sslip.io/ ; скачать: /download.html ; оплата: /checkout/.
+Сайт (временный): https://clipshift.ru/ ; скачать: /download.html ; оплата: /checkout/.
 
 Прочитай сначала docs/launch/README.md, targets.md, posts.md, channel_posts.md, content_plan_7days.md.
 Твоя задача — НЕ трогать код приложения и сайт, а сделать в docs/launch/generated/:

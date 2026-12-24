@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publish docs/site to the public website repo (GitHub Pages):
-#   https://github.com/alexmijack/clipshift -> https://138.249.18.83.sslip.io/
+#   https://github.com/alexmijack/clipshift -> https://clipshift.ru/
 # docs/site is the source; the public repo holds only these static files (no source code).
 # Commits use the GitHub no-reply address so no personal email lands in the public history.
 # Usage: bash docs/publish-site.sh "commit message"
@@ -29,4 +29,4 @@ git add -A
 if git diff --cached --quiet; then echo "Website already up to date."; exit 0; fi
 git commit -q -m "$msg"
 git push -q origin main
-echo "Pushed. GitHub Pages updates in about a minute: https://138.249.18.83.sslip.io/"
+echo "Pushed. GitHub Pages updates in about a minute: https://clipshift.ru/"

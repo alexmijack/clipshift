@@ -216,7 +216,7 @@ megnézheted. A projektjeid és beállításaid megmaradnak.
 A videóid, átirataid és klipjeid a gépeden maradnak. Nincs ClipShift-fiók, nincs követés és nincs
 reklám. A ClipShift csak arra megy fel az internetre, amit kérsz: videó letöltése, az MI-modellek
 (egyszer), frissítések és megosztás a bekötött fiókjaidra. A bejelentkezéseidet titkosítva tárolja a
-gépeden. Olvasd el az [adatvédelmi szabályzatot](https://138.249.18.83.sslip.io/hu/privacy.html).
+gépeden. Olvasd el az [adatvédelmi szabályzatot](https://clipshift.ru/hu/privacy.html).
 
 ## Visszajelzés
 
@@ -229,5 +229,5 @@ Biztonsági problémák: [SECURITY.md](SECURITY.md).
 A ClipShift [MIT-licencű](LICENSE). Nyílt forráskódú eszközökre és MI-modellekre épül, például a
 Whisperre, a Qwenre, az Ollamára, az FFmpegre és a yt-dlp-re: lásd [a licenceiket](docs/licenses.md).
 
-<sub>Weboldal: [138.249.18.83.sslip.io](https://138.249.18.83.sslip.io/hu/) ·
+<sub>Weboldal: [clipshift.ru](https://clipshift.ru/hu/) ·
 Műszaki útmutató: [docs/how-it-works.md](docs/how-it-works.md) (angolul) · Korábbi neve ClipForge.</sub>
