@@ -154,7 +154,17 @@
     "yt_show": "查看权限以及你的 YouTube 数据如何被使用",
     "yt_html": "<p>上传到 YouTube 是可选的。如果你在<b>设置 → 账号</b> 中连接频道，ClipShift 会使用官方 YouTube API 服务做以下这些事，而且只在你要求时才做：</p><div class='tablewrap'><table><thead><tr><th scope='col'>操作</th><th scope='col'>权限（范围）</th><th scope='col'>何时</th></tr></thead><tbody><tr><td>上传你设置好的短片（标题、描述、标签、隐私、发布时间、播放列表、缩略图）；修改其信息或发布时间，提前发布，或在公开前取消时删除；显示已连接的频道；读取<i>通过 ClipShift</i> 上传的视频的观看次数、点赞数和隐私状态</td><td><code>youtube</code></td><td>当你点击<b>分享</b>或安排一个短片（电脑开着时提前上传）、在资料库中编辑或取消、打开设置时，以及应用运行期间大约每 6 小时一次</td></tr><tr><td>频道风格（可选）：读取<i>你自己</i>频道上视频的标题、说明、标签、观看次数、时长、类别和发布日期（包括不是通过 ClipShift 上传的视频），让建议的标题更像你写的。只读</td><td><code>youtube</code></td><td>当你在<b>工作室 → 品牌套件 → 频道风格</b>中开始分析时，之后在 YouTube 保持连接期间每周一次</td></tr><tr><td>直播聊天（可选，默认关闭）：读取<i>你自己</i>直播的聊天，用于“!clip”标记。只读</td><td><code>youtube</code></td><td>仅在你开启之后，且正在直播时</td></tr></tbody></table></div><p>在你点击<b>分享</b>或自己开启<b>自动驾驶</b>之前，不会分享任何内容。自动驾驶默认关闭，并且只分享到 YouTube。</p><p class='callout'>这些数据只保存在你的电脑上，只用于向你展示结果、为<i>你的</i>频道改进短片评分，以及（如果你启用了频道风格）建议更像你写的标题。ClipShift 没有服务器：开发者从不接收、查看或分享你的 YouTube 数据，也不会把任何数据用于广告。ClipShift 从不读取他人的频道、你的评论、订阅者或观看记录。它只会修改或删除通过 ClipShift 上传的视频，而且只在你要求时（例如编辑或取消已安排的短片时）。</p><p>你可以随时在设置 → 账号 中断开连接（这会在 Google 撤销访问令牌），或在 <a href='https://myaccount.google.com/permissions'>Google 账号权限</a>中移除访问权限。连接即表示你同意 <a href='https://www.youtube.com/t/terms'>YouTube 服务条款</a>；Google 依据 <a href='https://policies.google.com/privacy'>Google 隐私权政策</a>处理你的数据。请阅读完整的<a href='{privacy}'>隐私政策</a>和<a href='{terms}'>使用条款</a>。</p>",
     "oss_h": "免费、开源、私密",
-    "oss_p": "ClipShift 采用 MIT 许可：没有订阅，没有点数，没有水印。没有账号也没有追踪，除非你分享，否则视频一直留在你的电脑上。源代码和每个版本都在 <a href='{gh}'>GitHub</a> 上。"
+    "oss_p": "ClipShift 采用 MIT 许可：没有订阅，没有点数，没有水印。没有账号也没有追踪，除非你分享，否则视频一直留在你的电脑上。源代码和每个版本都在 <a href='{gh}'>GitHub</a> 上。",
+    "promo": {
+      "badge": "新年特惠",
+      "title": "ClipShift Pro 新年价：499 ₽，原价 1 200 ₽",
+      "text": "无限次剪辑、4K、GPU 导出、多品牌以及 Premiere / DaVinci XML。新年价格有效期至 1 月 15 日。",
+      "old": "1 200 ₽",
+      "price": "499 ₽",
+      "per": "/ 月",
+      "cta": "以优惠价获取 Pro",
+      "note": "原价每月 1 200 ₽。无自动续订。"
+    }
   },
   "results": {
     "h": "真实效果",

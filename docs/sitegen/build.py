@@ -628,6 +628,28 @@ def compare(code: str, t: dict) -> str:
 </section>"""
 
 
+def promo_block(code: str, t: dict, h: dict, c: dict) -> str:
+    """New Year sale band on the home page: the regular Pro price struck through, the sale price and a checkout CTA."""
+    p = h.get("promo")
+    if not p:
+        return ""
+    return f"""<section class="promo" id="pro" aria-labelledby="promo-h">
+  <div class="promo-card">
+    <div class="promo-main">
+      <span class="promo-badge">{esc(p['badge'])}</span>
+      <h2 id="promo-h">{esc(p['title'])}</h2>
+      <p>{fill(p['text'], c)}</p>
+    </div>
+    <div class="promo-buy">
+      <p class="promo-price" aria-label="{esc(p['old'])} → {esc(p['price'])} {esc(p['per'])}"><s class="promo-old">{esc(p['old'])}</s><span class="promo-now">{esc(p['price'])}</span><span class="promo-per">{esc(p['per'])}</span></p>
+      <a class="btn primary" href="{c['checkout']}">{esc(p['cta'])}</a>
+      <p class="promo-note">{esc(p['note'])}</p>
+    </div>
+  </div>
+</section>
+"""
+
+
 def page_index(code: str, texts: dict) -> str:
     t = texts[code]
     h = t["home"]
@@ -655,6 +677,7 @@ def page_index(code: str, texts: dict) -> str:
   </div>
   {demo_video(code, t)}
 </section>
+{promo_block(code, t, h, c)}
 {results(code, t)}
 <section id="how" aria-labelledby="how-h">
   <h2 id="how-h">{esc(h['how_h'])}</h2>

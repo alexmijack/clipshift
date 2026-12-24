@@ -272,3 +272,18 @@ footer a:hover { color: var(--strong); }
   .hero h1 { font-size: clamp(30px, 8vw, 44px); }
   .shot video::cue { font-size: 13px; }
 }
+
+/* ---- New Year Pro promo band (home) */
+.promo { margin: 0 0 40px; }
+.promo-card { display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: center; justify-content: space-between; padding: 24px 28px; border-radius: 18px; border: 1px solid rgba(212, 174, 92, 0.6); background: linear-gradient(120deg, rgba(212, 174, 92, 0.22), rgba(31, 111, 229, 0.10)); }
+.promo-main { flex: 1 1 420px; min-width: 0; display: grid; gap: 8px; }
+.promo-badge { justify-self: start; display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #b3261e; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.promo-main h2 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; }
+.promo-main p { margin: 0; color: var(--muted); }
+.promo-buy { flex: 0 1 auto; display: grid; gap: 8px; justify-items: start; }
+.promo-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; }
+.promo-old { color: var(--muted); text-decoration: line-through; font-size: 1.1rem; }
+.promo-now { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+.promo-per { color: var(--muted); font-size: 1rem; }
+.promo-note { margin: 0; color: var(--muted); font-size: 13px; max-width: 22rem; }
+@media (max-width: 640px) { .promo-card { padding: 20px; } .promo-buy { width: 100%; } }
