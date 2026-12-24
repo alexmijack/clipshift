@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8N0znw1uKo1TKxYmmo/4B04zH7TBDxSJ2TZtKp8MGbk=' 'sha256-14o5GOmz57jUfrOYlrqvVbvv7qXGZPReBVgumew4/nU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8N0znw1uKo1TKxYmmo/4B04zH7TBDxSJ2TZtKp8MGbk=' 'sha256-DvUuksJf0iGQ38DNQS33zZxt0Zwus9QXQ0X33Zd+Hgk=' 'sha256-ZTVMmm6930qJOgbtALaB17VaBRUWsh12fXgEG36A8ZA=' https://mc.yandex.ru; img-src https://mc.yandex.ru; connect-src https://mc.yandex.ru; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>ClipShift Pro — checkout</title>
 <meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
 <script>try{var s=localStorage.getItem("sc-theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s}catch(e){}</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115600645', 'ym');
+
+    ym(115600645, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115600645" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <style>
 :root{color-scheme:light;--bg:#f9fafc;--surface:#ffffff;--border:#e1e6ef;--text:#0e1a33;--muted:#55617a;--gold:#d4ae5c;--gold-text:#7a5a1f;--primary:#0e1a33;--primary-text:#ffffff;--chip:#eaf0fb;--chip-text:#1d3461;--ok:#1a724c;--err:#b3261e}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0a1020;--surface:#121a2e;--border:#232e47;--text:#e6e9f2;--muted:#9aa7c0;--gold:#d4ae5c;--gold-text:#e6c87e;--primary:#d4ae5c;--primary-text:#0e1a33;--chip:#1b2440;--chip-text:#cdd8f0;--ok:#4cc38a;--err:#f28b82}
@@ -211,6 +224,10 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
     el._t = setTimeout(function () { el.hidden = true; }, 8000);
   }
 
+  function goal(name) {
+    try { if (typeof window.ym === "function") window.ym(115600645, "reachGoal", name); } catch (e) {}
+  }
+
   function payRf() {
     var d = T[lang];
     var input = document.getElementById("email");
@@ -218,6 +235,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg(d.need_email); if (input) input.focus(); return; }
     if (!agreed()) { msg(d.need_agree); return; }
     if (!RELAY || PLACEHOLDER.test(RELAY)) { msg(d.not_open); return; }
+    goal("pay_click");
     window.location.href = RELAY + "/pay/rf?email=" + encodeURIComponent(email);
   }
 
@@ -225,6 +243,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
     var d = T[lang];
     if (!agreed()) { msg(d.need_agree); return; }
     if (!PADDLE || PLACEHOLDER.test(PADDLE)) { msg(d.not_open_en); return; }
+    goal("pay_click");
     window.location.href = PADDLE;
   }
 

@@ -108,7 +108,8 @@ def test_offer_page_has_the_seller_details_and_checkout_asks_for_consent(site):
 
 def test_no_external_fonts_scripts_or_trackers(site):
     mod, out = site
-    allowed = ("https://138.249.18.83.sslip.io/",)  # canonical / og / alternate links
+    # canonical / og / alternate links + the site owner's Yandex.Metrika counter (id 115600645)
+    allowed = ("https://138.249.18.83.sslip.io/", "https://mc.yandex.ru/")
     for page in out.rglob("*.html"):
         html = page.read_text(encoding="utf-8")
         for tag, attr in (("script", "src"), ("link", "href"), ("img", "src"), ("source", "src"), ("iframe", "src")):

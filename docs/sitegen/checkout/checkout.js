@@ -123,6 +123,10 @@
     el._t = setTimeout(function () { el.hidden = true; }, 8000);
   }
 
+  function goal(name) {
+    try { if (typeof window.ym === "function") window.ym(115600645, "reachGoal", name); } catch (e) {}
+  }
+
   function payRf() {
     var d = T[lang];
     var input = document.getElementById("email");
@@ -130,6 +134,7 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg(d.need_email); if (input) input.focus(); return; }
     if (!agreed()) { msg(d.need_agree); return; }
     if (!RELAY || PLACEHOLDER.test(RELAY)) { msg(d.not_open); return; }
+    goal("pay_click");
     window.location.href = RELAY + "/pay/rf?email=" + encodeURIComponent(email);
   }
 
@@ -137,6 +142,7 @@
     var d = T[lang];
     if (!agreed()) { msg(d.need_agree); return; }
     if (!PADDLE || PLACEHOLDER.test(PADDLE)) { msg(d.not_open_en); return; }
+    goal("pay_click");
     window.location.href = PADDLE;
   }
 

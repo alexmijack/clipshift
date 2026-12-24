@@ -346,6 +346,23 @@ def md_block(md: str) -> str:
 GOOGLE_FILE = "google182e06ea924d62bd.html"
 GOOGLE_META = '\n<meta name="google-site-verification" content="iOInMi9T_bFTHisYL5jzp2Wgl0TOkQDsVzai_t736vk" />'
 
+# Yandex.Metrika counter 115600645 (goals: download, checkout_click, pay_click). The same counter is
+# in the checkout page (its CSP pins this snippet by hash and allows https://mc.yandex.ru).
+YM_ID = "115600645"
+YM_SNIPPET = """<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115600645', 'ym');
+
+    ym(115600645, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115600645" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->"""
+
 
 def head(code: str, page: str, t: dict, title: str, desc: str, extra_ld: list[dict]) -> str:
     _, _, hl, og_loc, _ = next(x for x in LANGS if x[0] == code)
@@ -384,6 +401,7 @@ def head(code: str, page: str, t: dict, title: str, desc: str, extra_ld: list[di
 <meta name="twitter:card" content="summary_large_image">
 <script>try{{var s=localStorage.getItem("sc-theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s}}catch(e){{}}</script>
 {ld}
+{YM_SNIPPET}
 </head>"""
 
 
@@ -453,7 +471,8 @@ var H=%s,me="%s",pick=null;try{if(localStorage.getItem("sc-lang"))return}catch(e
 if(!pick||pick===me)return;var h=H[pick],bar=document.getElementById("langhint"),go=document.getElementById("langhint-go"),x=document.getElementById("langhint-x");
 document.getElementById("langhint-text").textContent=h.t;go.textContent=h.go;go.href=h.h;go.lang=pick;bar.lang=pick;x.textContent=h.x;
 go.addEventListener("click",function(){try{localStorage.setItem("sc-lang",pick)}catch(e){}});
-x.addEventListener("click",function(){bar.hidden=true;try{localStorage.setItem("sc-lang",me)}catch(e){}});bar.hidden=false})();"""
+x.addEventListener("click",function(){bar.hidden=true;try{localStorage.setItem("sc-lang",me)}catch(e){}});bar.hidden=false})();
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a||!a.href)return;try{if(typeof ym!=="function")return;var h=a.href;if(h.indexOf("/releases/download/")>-1)ym(115600645,"reachGoal","download");else if(h.indexOf("/checkout")>-1||h.indexOf("/pay/")>-1)ym(115600645,"reachGoal","checkout_click")}catch(err){}});"""
     return "<script>" + js % (json.dumps(hints, ensure_ascii=False, separators=(",", ":")), code) + "</script>"
 
 
@@ -1045,9 +1064,11 @@ def checkout_page() -> str:
     js = "window.CS_CONFIG=" + json.dumps(cfg, ensure_ascii=False, separators=(",", ":")) + ";\n" + js
     h_theme = base64.b64encode(hashlib.sha256(theme.encode("utf-8")).digest()).decode()
     h_main = base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode()
+    ym_js = YM_SNIPPET.replace("\r\n", "\n").strip()
+    h_ym = base64.b64encode(hashlib.sha256(ym_js.encode("utf-8")).digest()).decode()
     page = (HERE / "checkout" / "index.html").read_text(encoding="utf-8").replace("\r\n", "\n")
-    return (page.replace("__THEME_HASH__", h_theme).replace("__HASH__", h_main)
-            .replace("__THEME__", theme).replace("__SCRIPT__", js))
+    return (page.replace("__THEME_HASH__", h_theme).replace("__HASH__", h_main).replace("__YM_HASH__", h_ym)
+            .replace("__THEME__", theme).replace("__YM_SNIPPET__", ym_js).replace("__SCRIPT__", js))
 
 
 def main(argv: list[str]) -> int:
