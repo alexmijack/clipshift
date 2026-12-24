@@ -18,11 +18,14 @@ regexes = [
   '''eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.[A-Za-z0-9_\-]+''',  # test_security.py's fake JWT payload
 ]
 
+# 1.2.53: the YouTube setup guide texts in the translations ("Turn on the YouTube API",
+# "Create the key", ...). The generic-api-key rule lets its match run across the line break and
+# reports the NEXT JSON key (ytc.adv.s2_body etc.) as the "secret".
+# NOTE: gitleaks "AND" means EVERY regex in the block must match; the single regex below uses a
+# group for the alternatives.
 [[allowlists]]
-# 1.2.53: UI text "Turn on the YouTube API" in the es / pt / fr locales reads like "API = <value>"
-# to the generic-api-key rule. Only these phrases, only in the locale files.
-description = "UI text about the YouTube API in the translations"
+description = "YouTube setup guide texts in the locale files (UI sentences, not keys)"
 condition = "AND"
 paths = ['''^frontend/src/i18n/locales/[a-z]{2}\.ts$''']
-regexTarget = "match"
-regexes = ['''(?i)API (de |do )?YouTube''', '''(?i)l'API YouTube''', '''(?i)YouTube.{0,10}API''']  # 1.2.95: pl "Włącz YouTube API"; 1.2.124: all "Turn on the YouTube API" strings
+regexTarget = "secret"
+regexes = ['''^ytc\.adv\.s[0-9]+_(title|body|check)$''']

@@ -141,7 +141,8 @@ jobs:
         shell: powershell
         env:
           # 1.2.104: a tag build must connect YouTube with one click; other builds (forks, PRs) may have no client
-          SHARKYCLIPS_EXPECT_GOOGLE: ${{ startsWith(github.ref, 'refs/tags/v') && '1' || '' }}
+          # 1.2.125: only expect it when the secret is actually configured (the rebranded repo has no Google client yet)
+          SHARKYCLIPS_EXPECT_GOOGLE: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.SHARKYCLIPS_GOOGLE_CLIENT_JSON != '' && '1' || '' }}
         run: |
           $v = (Get-Content VERSION -Raw).Trim()
           ./installer/windows/ci_smoke.ps1 -Setup "installer/dist/ClipShift-Setup-$v.exe" -Report installer/dist/smoke.json
