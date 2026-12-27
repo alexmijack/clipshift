@@ -29,9 +29,9 @@ jobs:
       - uses: ./.github/actions/golden-path
 
   macos-script:
-    # issue #20: the README's macOS steps download install.sh from the latest release, but no
-    # release had it. Its own job, so a failed Windows build never holds the Mac script back.
-    name: Attach install.sh (macOS)
+    # issue #20: the README's macOS and Linux steps download install.sh from the latest release,
+    # but no release had it. Its own job, so a failed Windows build never holds the script back.
+    name: Attach install.sh (macOS + Linux)
     needs: [golden-path]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
