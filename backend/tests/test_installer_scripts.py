@@ -1,4 +1,4 @@
-"""Static checks of the macOS shell scripts (they can't run on the Windows / Linux CI)."""
+"""Static checks of the macOS / Linux shell scripts (they can't run on the Windows / Linux CI)."""
 
 from __future__ import annotations
 
@@ -7,8 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = [ROOT / "install.sh", ROOT / "installer" / "macos" / "uninstall.sh",
-           ROOT / "installer" / "macos" / "ClipShift.command"]
-# Environment variables that may be unset on a normal Mac.
+           ROOT / "installer" / "macos" / "ClipShift.command",
+           ROOT / "installer" / "linux" / "uninstall.sh", ROOT / "installer" / "linux" / "ClipShift.sh"]
+# Environment variables that may be unset on a normal Mac / Linux desktop.
 OPTIONAL_ENV = ("SHARKYCLIPS_HOME", "HF_HOME", "LANG")
 
 
@@ -35,6 +36,42 @@ def test_launcher_matches_the_uninstallers_process_pattern():
 def test_launcher_finds_homebrew_tools():
     launcher = (ROOT / "installer" / "macos" / "ClipShift.command").read_text(encoding="utf-8")
     assert "/opt/homebrew/bin/brew" in launcher and "shellenv" in launcher
+
+
+def test_linux_launcher_matches_the_uninstallers_process_pattern():
+    """Same contract as on macOS: the absolute Python path starts the app and stops it."""
+    launcher = (ROOT / "installer" / "linux" / "ClipShift.sh").read_text(encoding="utf-8")
+    uninstall = (ROOT / "installer" / "linux" / "uninstall.sh").read_text(encoding="utf-8")
+    assert 'pkill -f "$APP_DIR/.venv/bin/python"' in uninstall
+    assert '"$APP_DIR/.venv/bin/python" "$APP_DIR/backend/cli.py" launch' in launcher
+    # deno / ollama installed for the user land in ~/.deno/bin and ~/.local/bin
+    assert "$HOME/.deno/bin" in launcher and "$HOME/.local/bin" in launcher
+
+
+def test_install_sh_handles_macos_and_linux():
+    """One install.sh for macOS (Homebrew) and Linux (apt / dnf / pacman / zypper / apk)."""
+    text = (ROOT / "install.sh").read_text(encoding="utf-8")
+    assert 'REPO_URL="https://github.com/alexmijack/clipshift.git"' in text
+    assert "utkualsir" not in text
+    assert "Darwin) PLATFORM=macos" in text and "Linux) PLATFORM=linux" in text
+    assert 'if [ "$PLATFORM" = macos ]' in text and "Homebrew/install" in text
+    for pm in ("apt-get", "dnf", "pacman", "zypper", "apk"):
+        assert pm in text, f"install.sh never tries {pm}"
+    # Linux launchers: an app-menu entry and a desktop shortcut to the Linux launcher
+    assert "installer/linux/ClipShift.sh" in text
+    assert '"$desk/ClipShift.desktop"' in text and '"$apps/clipshift.desktop"' in text
+    assert "$HOME/.local/share/applications" in text
+    assert "Icon=$APP_DIR/assets/icon/clipshift.png" in text and "Terminal=true" in text
+    # the same three languages as the uninstallers: English, Turkish, Russian
+    for lang in ('LANG_CHOICE="tr"', 'LANG_CHOICE="ru"'):
+        assert lang in text
+
+
+def test_uninstallers_speak_english_turkish_russian():
+    for name in ("macos", "linux"):
+        text = (ROOT / "installer" / name / "uninstall.sh").read_text(encoding="utf-8")
+        assert "[--lang en|tr|ru]" in text
+        assert 'LANG_CHOICE="tr"' in text and 'LANG_CHOICE="ru"' in text
 
 
 def test_every_release_gets_install_sh():

@@ -154,23 +154,31 @@ információ**, majd a **Futtatás mindenképp** gombra. A fájl ellenőrzéséh
 
 ### macOS
 
-1. Töltsd le az **`install.sh`** fájlt a [legújabb kiadásból](https://github.com/alexmijack/clipshift/releases/latest).
+1. Töltsd le az **`install.sh`** fájlt a [legújabb kiadásból](https://github.com/alexmijack/clipshift/releases/latest). Ugyanez a fájl telepíti a ClipShiftet Linuxra is.
 2. Nyisd meg a **Terminált**, és futtasd: `bash ~/Downloads/install.sh`. Megmutatja, mit telepít
-   (például Homebrew, Python, FFmpeg, Ollama és az MI-modellek), és kezdés előtt rákérdez.
+   (Homebrew, Python, FFmpeg, Ollama és az MI-modellek), és kezdés előtt rákérdez.
 3. Nyisd meg a **ClipShift**-et az Alkalmazások közül.
 
-macOS 13 vagy újabb. A Mac-verziót kevésbé tesztelték, mint a windowsosat.
+macOS 13 vagy újabb (Apple Silicon vagy Intel). A Mac-verziót kevésbé tesztelték, mint a windowsosat.
 
 ### Linux
 
-Linuxra még nincs telepítő. A fejlesztők forráskódból futtathatják a ClipShiftet: lásd
-[Setting up](CONTRIBUTING.md#setting-up) (angolul).
+1. Töltsd le az **`install.sh`** fájlt a [legújabb kiadásból](https://github.com/alexmijack/clipshift/releases/latest).
+2. Nyiss egy terminált, és futtasd: `bash ~/Downloads/install.sh`. Megmutatja, mit telepít
+   (Python, FFmpeg, Git, Deno, Ollama és az MI-modellek, apt, dnf, pacman, zypper vagy apk
+   segítségével; kérheti a jelszavadat), és kezdés előtt rákérdez.
+3. Nyisd meg a **ClipShift**-et az alkalmazásmenüből vagy az asztali parancsikonból.
 
+Ubuntu 24.04+, Debian 12+, Fedora, Arch és openSUSE, 64 bit (x86_64 vagy arm64). A telepítő a
+disztribúciód csomagjaival állítja be a Python 3.11–3.13-at és a teljes FFmpeg-et. A fejlesztők
+forráskódból is futtathatják a ClipShiftet: lásd [Setting up](CONTRIBUTING.md#setting-up) (angolul).
+
+A Linux-verziót kevésbé tesztelték, mint a windowsosat.
 ### Rendszerkövetelmények
 
 | | Minimum | Ajánlott |
 |---|---|---|
-| Rendszer | Windows 10 (1809 vagy újabb) vagy 11, 64 bites | Windows 11 |
+| Rendszer | Windows 10 (1809 vagy újabb) vagy 11, macOS 13 vagy újabb, Linux (64 bites) | Windows 11 |
 | Memória | 8 GB RAM | 16 GB RAM |
 | Videokártya | Nem kell: a processzoron is fut, lassabban | NVIDIA GeForce RTX 6 GB vagy több memóriával |
 | Lemez | Kb. 3 GB az alkalmazásnak és 2-10 GB az MI-modelleknek, plusz hely a videóidnak | SSD legalább 50 GB szabad hellyel |

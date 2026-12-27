@@ -2,7 +2,7 @@
 
 ClipShift (called ClipForge before 1.2.1) is a free, local stream-highlight clipper: Python backend
 (`backend/`, package `sharkyclips`, CLI `backend/cli.py`), React/Vite UI (`frontend/`, the built
-`frontend/dist` is committed), installers in `installer/`. GitHub: `utkualsir/sharkyclips`.
+`frontend/dist` is committed), installers in `installer/`. GitHub: `alexmijack/clipshift`, site `https://clipshift.ru/`.
 
 ## Permanent rules
 
@@ -33,7 +33,7 @@ ClipShift (called ClipForge before 1.2.1) is a free, local stream-highlight clip
   offer VERSION (`test_website.py`). The live site updates itself (1.2.78): installer.yml's "Publish the
   website" job attaches `website-<v>.zip` (real sizes + SHA-256), the site repo's hourly workflow puts it live,
   `site-check.yml` goes red daily when the live site != the newest release. Check by hand:
-  `python docs/sitegen/check_release.py --site https://utkualsir.github.io/sharkyclips-site/`.
+  `python docs/sitegen/check_release.py --site https://clipshift.ru/`.
 - Before tagging, run EVERY CI check locally (1.2.93 owner rule): axe, layout, preview, release-note
   length / language checks (`test_updates_page.py`, `test_welcome.py`), i18n, ruff, the golden paths
   (`golden_path.py`, `swipe_check.py`, `timeline_check.py`, `manual-clip-check.mjs`). A check that can't run

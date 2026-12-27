@@ -242,7 +242,7 @@
       ],
       [
         "Ce qu'il vous faut",
-        "Un PC Windows 10 ou 11 avec 8 Go de RAM (macOS : moins testé)",
+        "Un PC avec Windows 10 ou 11, macOS 13 ou plus récent ou Linux, et 8 Go de RAM",
         "Un navigateur et un compte",
         "Un navigateur et un compte",
         "Un navigateur et un compte"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "Télécharger ClipShift pour Windows (gratuit)",
-    "desc": "Téléchargez l'installateur gratuit de ClipShift pour Windows 10 et 11, ou install.sh pour macOS. Configuration requise détaillée, temps de traitement, empreintes SHA-256 et aide pour le message SmartScreen.",
+    "title": "Télécharger ClipShift pour Windows, macOS et Linux (gratuit)",
+    "desc": "Télécharge l'installateur gratuit de ClipShift pour Windows 10 et 11, ou install.sh pour macOS et Linux. Configuration requise, temps de traitement, sommes SHA-256 et aide sur l'avertissement SmartScreen.",
     "h1": "Télécharger ClipShift",
     "lead": "Un installateur avec tout dedans. Pas de droits administrateur, pas de programmes en plus.",
     "all_releases": "Toutes les versions",
     "facts": [
       "Version {version}",
       "Environ {size} Mo",
-      "Windows 10 / 11, 64 bits",
+      "Windows 10/11 · macOS 13+ · Linux, 64 bits",
       "Gratuit, sans compte"
     ],
     "sha_label": "SHA-256 de {file}",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "Système",
-        "Windows 10 (1809 ou plus récent) ou Windows 11, 64 bits",
+        "Windows 10 (1809 ou plus récent) ou 11, macOS 13 ou plus récent, Linux (64 bits)",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "Le message Windows SmartScreen : cliquez d'abord sur Informations complémentaires, puis sur Exécuter quand même",
     "smart_cap": "Illustration des deux clics. Votre écran peut être un peu différent.",
     "mac_h": "macOS et Linux",
-    "mac_p": "Sur Mac, une seule commande installe tout. macOS et Linux sont moins testés que Windows.",
+    "mac_p": "Sous macOS comme sous Linux, une seule commande installe tout. macOS et Linux sont moins testés que Windows.",
     "mac_steps": [
-      "Téléchargez <b>install.sh</b> avec le bouton ci-dessous.",
-      "Ouvrez le <b>Terminal</b> et lancez <code>bash ~/Downloads/install.sh</code>. Il montre ce qu'il va installer (Homebrew, Python, FFmpeg et les éléments d'IA) et demande le mot de passe de votre Mac si Homebrew est nécessaire.",
-      "Ouvrez <b>ClipShift</b> depuis Applications."
+      "Télécharge <b>install.sh</b> avec le bouton ci-dessous.",
+      "Ouvre le <b>Terminal</b> et lance <code>bash ~/Downloads/install.sh</code>. Il montre ce qu'il va installer (Homebrew sous macOS ; apt, dnf, pacman, zypper ou apk sous Linux ; Python, FFmpeg, Ollama et les parties d'IA) et demande ton mot de passe si besoin.",
+      "Ouvre <b>ClipShift</b> : depuis Applications sous macOS, depuis le menu des applications ou le raccourci sur le bureau sous Linux."
     ],
-    "mac_btn": "Télécharger install.sh pour macOS",
-    "linux_p": "Linux et développeurs : l'installation manuelle est dans le <a href='{gh}#install'>guide d'installation</a>.",
+    "mac_btn": "Télécharger install.sh pour macOS et Linux",
+    "linux_p": "Ubuntu 24.04+, Debian 12+, Fedora, Arch et openSUSE, 64 bits. Autres systèmes et développeurs : installez Python 3.11–3.13 et FFmpeg, puis consultez le <a href='{gh}#install'>guide d'installation</a>.",
     "more_h": "Plus",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "Est-ce que ça marchera sur mon PC ? Je n'ai pas de PC gamer.",
-        "a": "<p>Oui. Il faut Windows 10 ou 11 (64 bits) et 8 Go de RAM. Pas besoin de carte graphique. Sur un PC sans carte NVIDIA, ClipShift choisit tout seul le <b>mode Léger</b> : un modèle vocal plus petit et une IA plus petite qui tournent sur le processeur. C'est plus lent, mais ça marche : une vidéo de 17 minutes prend environ 16 minutes sur un petit portable à 2 cœurs. Avec une carte NVIDIA, c'est bien plus rapide. Voir la <a href='{download}#requirements'>configuration requise</a>.</p>"
+        "a": "<p>Oui. Il faut Windows 10 ou 11, macOS 13 ou plus récent ou Linux (64 bits) et 8 Go de RAM. Pas besoin de carte graphique. Sur un PC sans carte NVIDIA, ClipShift choisit tout seul le <b>mode Léger</b> : un modèle vocal plus petit et une IA plus petite qui tournent sur le processeur. C'est plus lent, mais ça marche : une vidéo de 17 minutes prend environ 16 minutes sur un petit portable à 2 cœurs. Avec une carte NVIDIA, c'est bien plus rapide. Voir la <a href='{download}#requirements'>configuration requise</a>.</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "Est-ce que ça marche sur Mac ou Linux ?",
-        "a": "<p>Windows est la plateforme principale, avec un installateur en un clic. Il existe un installateur en une commande pour macOS et une installation manuelle pour Linux et les développeurs, mais ils sont moins testés. Voir le <a href='{gh}#install'>guide d'installation</a>.</p>"
+        "a": "<p>Oui. Windows a un installateur en un clic ; macOS 13+ et les principales distributions Linux 64 bits (Ubuntu 24.04+, Debian 12+, Fedora, Arch, openSUSE) s'installent avec une commande : <code>bash ~/Downloads/install.sh</code>. macOS et Linux sont moins testés que Windows. Voir le <a href='{gh}#install'>guide d'installation</a>.</p>"
       },
       {
         "id": "feedback",

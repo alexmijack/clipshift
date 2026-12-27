@@ -242,7 +242,7 @@
       ],
       [
         "必要なもの",
-        "メモリ 8 GB の Windows 10／11 PC（macOS：テストは少なめ）",
+        "Windows 10／11、macOS 13 以降、または Linux を搭載した 8 GB RAM の PC",
         "ブラウザーとアカウント",
         "ブラウザーとアカウント",
         "ブラウザーとアカウント"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "ClipShift Windows 版をダウンロード（無料）",
-    "desc": "Windows 10／11 用の無料 ClipShift インストーラー、または macOS 用の install.sh をダウンロード。詳しい動作環境、処理時間、SHA-256 チェックサム、SmartScreen の表示への対処法。",
+    "title": "ClipShift を Windows・macOS・Linux 向けにダウンロード（無料）",
+    "desc": "Windows 10／11 用の無料 ClipShift インストーラー、または macOS・Linux 用の install.sh をダウンロード。動作環境、処理時間、SHA-256 チェックサム、SmartScreen の警告への対処を掲載しています。",
     "h1": "ClipShift をダウンロード",
     "lead": "必要なものがすべて入ったインストーラー 1 つ。管理者権限も追加のプログラムも不要です。",
     "all_releases": "すべてのバージョン",
     "facts": [
       "バージョン {version}",
       "約 {size} MB",
-      "Windows 10 / 11、64 ビット",
+      "Windows 10/11 · macOS 13+ · Linux、64 ビット",
       "無料、アカウント不要"
     ],
     "sha_label": "{file} の SHA-256",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "OS",
-        "Windows 10（1809 以降）または Windows 11、64 ビット",
+        "Windows 10（1809 以降）または 11、macOS 13 以降、Linux（64 ビット）",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "Windows SmartScreen の表示：まず「詳細情報」、次に「実行」をクリック",
     "smart_cap": "2 回のクリックのイラストです。実際の画面は少し違う場合があります。",
     "mac_h": "macOS と Linux",
-    "mac_p": "Mac では、コマンドひとつですべてインストールできます。macOS と Linux は Windows よりテストが少なめです。",
+    "mac_p": "macOS でも Linux でも、コマンドひとつですべてインストールできます。macOS と Linux は Windows よりテストが少なめです。",
     "mac_steps": [
-      "下のボタンで <b>install.sh</b> をダウンロードします。",
-      "<b>ターミナル</b>を開き、<code>bash ~/Downloads/install.sh</code> を実行します。インストールする内容（Homebrew、Python、FFmpeg、AI の部品）を表示し、Homebrew が必要なら Mac のパスワードを聞かれます。",
-      "「アプリケーション」から <b>ClipShift</b> を開きます。"
+      "下のボタンから <b>install.sh</b> をダウンロードします。",
+      "<b>ターミナル</b> を開き、<code>bash ~/Downloads/install.sh</code> を実行します。インストールするもの（macOS では Homebrew、Linux では apt・dnf・pacman・zypper・apk、Python、FFmpeg、Ollama、AI モデルなど）を表示し、必要に応じてパスワードを聞きます。",
+      "<b>ClipShift</b> を開きます：macOS はアプリケーションフォルダー、Linux はアプリケーションメニューまたはデスクトップのショートカットから。"
     ],
-    "mac_btn": "macOS 用 install.sh をダウンロード",
-    "linux_p": "Linux と開発者の方：手動インストールは<a href='{gh}#install'>インストールガイド</a>にあります。",
+    "mac_btn": "macOS・Linux 用 install.sh をダウンロード",
+    "linux_p": "Ubuntu 24.04+、Debian 12+、Fedora、Arch、openSUSE、64 ビット。その他のシステムや開発者の方：Python 3.11～3.13 と FFmpeg をインストールしてから<a href='{gh}#install'>インストールガイド</a>をご覧ください。",
     "more_h": "その他",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "私の PC で動きますか？ゲーミング PC は持っていません。",
-        "a": "<p>はい。Windows 10 または 11（64 ビット）と 8 GB のメモリが必要です。GPU は不要です。NVIDIA の GPU がない PC では、ClipShift が自動で<b>ライトモード</b>を選びます：プロセッサーで動く小さめの音声モデルと小さめの AI です。遅くなりますが動きます：小さな 2 コアのノート PC で、17 分の動画が約 16 分です。NVIDIA の GPU があればずっと速くなります。<a href='{download}#requirements'>システム要件</a>をご覧ください。</p>"
+        "a": "<p>はい。Windows 10 または 11、macOS 13 以降、または Linux（64 ビット）と 8 GB のメモリが必要です。GPU は不要です。NVIDIA の GPU がない PC では、ClipShift が自動で<b>ライトモード</b>を選びます：プロセッサーで動く小さめの音声モデルと小さめの AI です。遅くなりますが動きます：小さな 2 コアのノート PC で、17 分の動画が約 16 分です。NVIDIA の GPU があればずっと速くなります。<a href='{download}#requirements'>システム要件</a>をご覧ください。</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "Mac や Linux でも動きますか？",
-        "a": "<p>メインは Windows で、ワンクリックのインストーラーがあります。macOS には 1 コマンドのインストーラー、Linux と開発者向けには手動インストールがありますが、テストは少なめです。<a href='{gh}#install'>インストールガイド</a>をご覧ください。</p>"
+        "a": "<p>はい。Windows にはワンクリックのインストーラーがあります。macOS 13 以降と主要な 64 ビット Linux ディストリビューション（Ubuntu 24.04+、Debian 12+、Fedora、Arch、openSUSE）は 1 コマンドでインストールできます：<code>bash ~/Downloads/install.sh</code>。macOS と Linux は Windows よりテストが少なめです。<a href='{gh}#install'>インストールガイド</a>をご覧ください。</p>"
       },
       {
         "id": "feedback",

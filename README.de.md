@@ -156,23 +156,32 @@ Klick auf **Weitere Informationen**, dann auf **Trotzdem ausführen**. Um die Da
 
 ### macOS
 
-1. Lade **`install.sh`** aus dem [neuesten Release](https://github.com/alexmijack/clipshift/releases/latest) herunter.
+1. Lade **`install.sh`** aus dem [neuesten Release](https://github.com/alexmijack/clipshift/releases/latest) herunter. Dieselbe Datei installiert ClipShift auch unter Linux.
 2. Öffne das **Terminal** und führ `bash ~/Downloads/install.sh` aus. Es zeigt dir, was es installiert
-   (zum Beispiel Homebrew, Python, FFmpeg, Ollama und die KI-Modelle), und fragt, bevor es anfängt.
+   (Homebrew, Python, FFmpeg, Ollama und die KI-Modelle), und fragt, bevor es anfängt.
 3. Öffne **ClipShift** unter Programme.
 
-macOS 13 oder neuer. Die Mac-Version ist weniger getestet als die Windows-Version.
+macOS 13 oder neuer (Apple Silicon oder Intel). Die Mac-Version ist weniger getestet als die Windows-Version.
 
 ### Linux
 
-Für Linux gibt es noch keinen Installer. Entwickler können ClipShift aus dem Quellcode starten: siehe
+1. Lade **`install.sh`** aus dem [neuesten Release](https://github.com/alexmijack/clipshift/releases/latest) herunter.
+2. Öffne ein Terminal und führ `bash ~/Downloads/install.sh` aus. Es zeigt dir, was es installiert
+   (Python, FFmpeg, Git, Deno, Ollama und die KI-Modelle, über apt, dnf, pacman, zypper oder apk;
+   es kann nach deinem Passwort fragen), und fragt, bevor es anfängt.
+3. Öffne **ClipShift** im App-Menü oder über die Verknüpfung auf dem Schreibtisch.
+
+Ubuntu 24.04+, Debian 12+, Fedora, Arch und openSUSE, 64 Bit (x86_64 oder arm64). Der Installer
+richtet Python 3.11–3.13 und ein vollständiges FFmpeg mit den Paketen deiner Distribution ein.
+Entwickler können ClipShift auch aus dem Quellcode starten: siehe
 [Setting up](CONTRIBUTING.md#setting-up) (auf Englisch).
 
+Die Linux-Version ist weniger getestet als die Windows-Version.
 ### Systemanforderungen
 
 | | Minimum | Empfohlen |
 |---|---|---|
-| System | Windows 10 (1809 oder neuer) oder 11, 64 Bit | Windows 11 |
+| System | Windows 10 (1809 oder neuer) oder 11, macOS 13 oder neuer, Linux (64 Bit) | Windows 11 |
 | Arbeitsspeicher | 8 GB RAM | 16 GB RAM |
 | Grafikkarte | Nicht nötig: läuft auch auf dem Prozessor, langsamer | NVIDIA GeForce RTX mit 6 GB oder mehr |
 | Speicherplatz | Etwa 3 GB für die App und 2-10 GB für die KI-Modelle, dazu Platz für deine Videos | Eine SSD mit 50 GB oder mehr frei |

@@ -151,23 +151,31 @@ sertifikasıyla imzalı değil, bu yüzden Microsoft SmartScreen yeni bir indirm
 
 ### macOS
 
-1. [Son sürümden](https://github.com/alexmijack/clipshift/releases/latest) **`install.sh`** dosyasını indirin.
+1. [Son sürümden](https://github.com/alexmijack/clipshift/releases/latest) **`install.sh`** dosyasını indirin. Aynı dosya ClipShift'i Linux'a da kurar.
 2. **Terminal**'i açın ve `bash ~/Downloads/install.sh` komutunu çalıştırın. Neleri kuracağını gösterir
-   (Homebrew, Python, FFmpeg, Ollama ve yapay zekâ modelleri gibi) ve başlamadan önce sorar.
+   (Homebrew, Python, FFmpeg, Ollama ve yapay zekâ modelleri) ve başlamadan önce sorar.
 3. Uygulamalar'dan **ClipShift**'i açın.
 
-macOS 13 veya üstü. Mac sürümü Windows sürümünden daha az test edildi.
+macOS 13 veya üstü (Apple Silicon ya da Intel). Mac sürümü Windows sürümünden daha az test edildi.
 
 ### Linux
 
-Linux için henüz kurulum dosyası yok. Geliştiriciler ClipShift'i kaynak koddan çalıştırabilir:
-[Kurulum adımları](CONTRIBUTING.md#setting-up) (İngilizce).
+1. [Son sürümden](https://github.com/alexmijack/clipshift/releases/latest) **`install.sh`** dosyasını indirin.
+2. Bir terminal açın ve `bash ~/Downloads/install.sh` komutunu çalıştırın. Neleri kuracağını gösterir
+   (Python, FFmpeg, Git, Deno, Ollama ve yapay zekâ modelleri; apt, dnf, pacman, zypper ya da apk ile,
+   yönetici parolanızı sorabilir) ve başlamadan önce sorar.
+3. **ClipShift**'i uygulama menüsünden veya masaüstü kısayolundan açın.
 
+Ubuntu 24.04+, Debian 12+, Fedora, Arch ve openSUSE, 64 bit (x86_64 ya da arm64). Kurulum betiği
+Python 3.11–3.13 ve tam FFmpeg sürümünü dağıtımınızın paketleriyle kurar. Geliştiriciler ClipShift'i
+kaynak koddan da çalıştırabilir: [Kurulum adımları](CONTRIBUTING.md#setting-up) (İngilizce).
+
+Linux sürümü Windows sürümünden daha az test edildi.
 ### Sistem gereksinimleri
 
 | | En az | Önerilen |
 |---|---|---|
-| Sistem | Windows 10 (1809 veya yenisi) ya da 11, 64 bit | Windows 11 |
+| Sistem | Windows 10 (1809 veya yenisi) ya da 11, macOS 13 veya yenisi, Linux (64 bit) | Windows 11 |
 | Bellek | 8 GB RAM | 16 GB RAM |
 | Ekran kartı | Gerekmez: işlemcide de çalışır, daha yavaş | 6 GB veya daha fazla belleğe sahip NVIDIA GeForce RTX |
 | Disk | Uygulama için yaklaşık 3 GB, yapay zekâ modelleri için 2-10 GB, artı videolarınız için yer | 50 GB veya daha fazla boş alanı olan bir SSD |

@@ -242,7 +242,7 @@
       ],
       [
         "Mi kell hozzá",
-        "Windows 10 vagy 11 rendszerű gép 8 GB RAM-mal (macOS: kevésbé tesztelt)",
+        "Windows 10 vagy 11, macOS 13 vagy újabb, vagy Linux rendszerű gép 8 GB RAM-mal",
         "Böngésző és fiók",
         "Böngésző és fiók",
         "Böngésző és fiók"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "ClipShift letöltése Windowsra (ingyenes)",
-    "desc": "Töltsd le az ingyenes ClipShift telepítőt Windows 10-re és 11-re, vagy az install.sh fájlt macOS-re. Részletes rendszerkövetelmények, feldolgozási idők, SHA-256 ellenőrzőösszegek és segítség a SmartScreen-üzenethez.",
+    "title": "ClipShift letöltése Windowsra, macOS-re és Linuxra (ingyenes)",
+    "desc": "Töltsd le a ClipShift ingyenes telepítőjét Windows 10 és 11 rendszerre, vagy az install.sh fájlt macOS-re és Linuxra. Rendszerkövetelmények, feldolgozási idők, SHA-256 ellenőrzőösszegek és segítség a SmartScreen-figyelmeztetéshez.",
     "h1": "ClipShift letöltése",
     "lead": "Egy telepítő, benne minden. Nem kell rendszergazdai jog, nincsenek extra programok.",
     "all_releases": "Minden verzió",
     "facts": [
       "{version} verzió",
       "Kb. {size} MB",
-      "Windows 10 / 11, 64 bites",
+      "Windows 10/11 · macOS 13+ · Linux, 64 bit",
       "Ingyenes, fiók nélkül"
     ],
     "sha_label": "{file} SHA-256 értéke",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "Rendszer",
-        "Windows 10 (1809 vagy újabb) vagy Windows 11, 64 bites",
+        "Windows 10 (1809 vagy újabb) vagy 11, macOS 13 vagy újabb, Linux (64 bit)",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "A Windows SmartScreen üzenet: előbb a További információ, aztán a Futtatás mindenképp gombra kattints",
     "smart_cap": "A két kattintás illusztrációja. A te képernyőd kicsit másképp nézhet ki.",
     "mac_h": "macOS és Linux",
-    "mac_p": "Macen egyetlen parancs mindent telepít. A macOS és a Linux kevésbé tesztelt, mint a Windows.",
+    "mac_p": "macOS-en és Linuxon is egyetlen parancs mindent telepít. A macOS és a Linux kevésbé tesztelt, mint a Windows.",
     "mac_steps": [
-      "Töltsd le az <b>install.sh</b> fájlt a lenti gombbal.",
-      "Nyisd meg a <b>Terminált</b>, és futtasd: <code>bash ~/Downloads/install.sh</code>. Megmutatja, mit fog telepíteni (Homebrew, Python, FFmpeg és az MI-részek), és ha kell a Homebrew, elkéri a Mac jelszavadat.",
-      "Nyisd meg a <b>ClipShiftt</b> az Alkalmazások közül."
+      "Töltsd le az <b>install.sh</b> fájlt az alábbi gombbal.",
+      "Nyisd meg a <b>Terminált</b>, és futtasd: <code>bash ~/Downloads/install.sh</code>. Megmutatja, mit telepít (macOS-en Homebrew; Linuxon apt, dnf, pacman, zypper vagy apk; Python, FFmpeg, Ollama és az MI-részek), és szükség esetén bekéri a jelszavadat.",
+      "Nyisd meg a <b>ClipShift</b> alkalmazást: macOS-en az Alkalmazásokból, Linuxon az alkalmazásmenüből vagy az asztali parancsikonból."
     ],
-    "mac_btn": "install.sh letöltése macOS-re",
-    "linux_p": "Linux és fejlesztők: a kézi telepítés a <a href='{gh}#install'>telepítési útmutatóban</a> található.",
+    "mac_btn": "install.sh letöltése macOS-re és Linuxra",
+    "linux_p": "Ubuntu 24.04+, Debian 12+, Fedora, Arch és openSUSE, 64 bit. Más rendszerek és fejlesztők: telepítsd a Python 3.11–3.13-at és az FFmpeg-et, majd nézd meg a <a href='{gh}#install'>telepítési útmutatót</a>.",
     "more_h": "Továbbiak",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "Futni fog a gépemen? Nincs gamer gépem.",
-        "a": "<p>Igen. Windows 10 vagy 11 (64 bites) és 8 GB RAM kell. Videokártya nem kell. NVIDIA videokártya nélküli gépen a ClipShift magától a <b>Könnyű módot</b> választja: kisebb beszédmodellt és kisebb MI-t, amelyek a processzoron futnak. Lassabb, de működik: egy 17 perces videó egy kis, 2 magos laptopon kb. 16 percig tart. NVIDIA videokártyával sokkal gyorsabb. Lásd a <a href='{download}#requirements'>rendszerkövetelményeket</a>.</p>"
+        "a": "<p>Igen. Windows 10 vagy 11, macOS 13 vagy újabb vagy Linux (64 bites) és 8 GB RAM kell. Videokártya nem kell. NVIDIA videokártya nélküli gépen a ClipShift magától a <b>Könnyű módot</b> választja: kisebb beszédmodellt és kisebb MI-t, amelyek a processzoron futnak. Lassabb, de működik: egy 17 perces videó egy kis, 2 magos laptopon kb. 16 percig tart. NVIDIA videokártyával sokkal gyorsabb. Lásd a <a href='{download}#requirements'>rendszerkövetelményeket</a>.</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "Működik Macen vagy Linuxon?",
-        "a": "<p>A fő platform a Windows, egykattintásos telepítővel. macOS-re van egyparancsos telepítő, Linuxra és fejlesztőknek kézi telepítés, de ezek kevésbé teszteltek. Lásd a <a href='{gh}#install'>telepítési útmutatót</a>.</p>"
+        "a": "<p>Igen. A Windowson egykattintásos telepítő van; a macOS 13+ és a népszerű 64 bites Linux-disztribúciók (Ubuntu 24.04+, Debian 12+, Fedora, Arch, openSUSE) egy paranccsal települnek: <code>bash ~/Downloads/install.sh</code>. A macOS és a Linux kevésbé tesztelt, mint a Windows. Lásd a <a href='{gh}#install'>telepítési útmutatót</a>.</p>"
       },
       {
         "id": "feedback",

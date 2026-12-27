@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-REPO_URL = "https://github.com/utkualsir/sharkyclips"
+REPO_URL = "https://github.com/alexmijack/clipshift"
 
 
 def _linux_name(os_release: Path = Path("/etc/os-release")) -> str:

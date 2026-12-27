@@ -242,7 +242,7 @@
       ],
       [
         "What you need",
-        "A Windows 10 or 11 PC with 8 GB RAM (macOS: less tested)",
+        "A PC with Windows 10 or 11, macOS 13 or newer or Linux, and 8 GB RAM",
         "A browser and an account",
         "A browser and an account",
         "A browser and an account"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "Download ClipShift for Windows (free)",
-    "desc": "Download the free ClipShift installer for Windows 10 and 11, or install.sh for macOS. Detailed system requirements, processing times, SHA-256 checksums and help with the SmartScreen message.",
+    "title": "Download ClipShift for Windows, macOS and Linux (free)",
+    "desc": "Download the free ClipShift installer for Windows 10 and 11, or install.sh for macOS and Linux. System requirements, processing times, SHA-256 checksums and help with the SmartScreen warning.",
     "h1": "Download ClipShift",
     "lead": "One installer with everything inside. No administrator rights, no extra programs.",
     "all_releases": "All versions",
     "facts": [
       "Version {version}",
       "About {size} MB",
-      "Windows 10 / 11, 64-bit",
+      "Windows 10/11 · macOS 13+ · Linux, 64-bit",
       "Free, no account"
     ],
     "sha_label": "SHA-256 of {file}",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "System",
-        "Windows 10 (1809 or newer) or Windows 11, 64-bit",
+        "Windows 10 (1809 or newer) or 11, macOS 13 or newer, Linux (64-bit)",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "The Windows SmartScreen message: first click More info, then Run anyway",
     "smart_cap": "An illustration of the two clicks. Your screen may look a little different.",
     "mac_h": "macOS and Linux",
-    "mac_p": "On a Mac, one command installs everything. macOS and Linux are tested less than Windows.",
+    "mac_p": "On macOS and on Linux one command installs everything. macOS and Linux are tested less than Windows.",
     "mac_steps": [
       "Download <b>install.sh</b> with the button below.",
-      "Open <b>Terminal</b> and run <code>bash ~/Downloads/install.sh</code>. It shows what it will install (Homebrew, Python, FFmpeg and the AI parts) and asks for your Mac password if Homebrew is needed.",
-      "Open <b>ClipShift</b> from Applications."
+      "Open <b>Terminal</b> and run <code>bash ~/Downloads/install.sh</code>. It shows what it will install (Homebrew on macOS; apt, dnf, pacman, zypper or apk on Linux; Python, FFmpeg, Ollama and the AI parts) and asks for your password when needed.",
+      "Open <b>ClipShift</b>: from Applications on macOS, from the app menu or the desktop shortcut on Linux."
     ],
-    "mac_btn": "Download install.sh for macOS",
-    "linux_p": "Linux and developers: the manual install is in the <a href='{gh}#install'>install guide</a>.",
+    "mac_btn": "Download install.sh for macOS and Linux",
+    "linux_p": "Ubuntu 24.04+, Debian 12+, Fedora, Arch and openSUSE, 64-bit. Other systems and developers: install Python 3.11–3.13 and FFmpeg, then see the <a href='{gh}#install'>install guide</a>.",
     "more_h": "More",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "Will it run on my PC? I don't have a gaming PC.",
-        "a": "<p>Yes. You need Windows 10 or 11 (64-bit) and 8 GB RAM. A GPU is not needed. On a PC without an NVIDIA GPU, ClipShift picks <b>Light mode</b> by itself: a smaller speech model and a smaller AI that run on the processor. It is slower, but it works: a 17-minute video takes about 16 minutes on a small 2-core laptop. With an NVIDIA GPU it is much faster. See the <a href='{download}#requirements'>system requirements</a>.</p>"
+        "a": "<p>Yes. You need Windows 10 or 11, macOS 13 or newer or Linux (64-bit) and 8 GB RAM. A GPU is not needed. On a PC without an NVIDIA GPU, ClipShift picks <b>Light mode</b> by itself: a smaller speech model and a smaller AI that run on the processor. It is slower, but it works: a 17-minute video takes about 16 minutes on a small 2-core laptop. With an NVIDIA GPU it is much faster. See the <a href='{download}#requirements'>system requirements</a>.</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "Does it work on Mac or Linux?",
-        "a": "<p>Windows is the main platform, with a one-click installer. There is a one-command installer for macOS and a manual install for Linux and developers, but they are tested less. See the <a href='{gh}#install'>install guide</a>.</p>"
+        "a": "<p>Yes. Windows has a one-click installer; macOS 13+ and mainstream 64-bit Linux distributions (Ubuntu 24.04+, Debian 12+, Fedora, Arch, openSUSE) install with one command: <code>bash ~/Downloads/install.sh</code>. macOS and Linux are tested less than Windows. See the <a href='{gh}#install'>install guide</a>.</p>"
       },
       {
         "id": "feedback",

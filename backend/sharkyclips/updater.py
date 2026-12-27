@@ -52,8 +52,8 @@ from .procs import no_window
 
 RESTART_CODE = 75  # `serve` restarts the server when it exits with this code
 REQUIREMENTS = ("backend/requirements.txt", "backend/requirements-nvidia.txt")
-RELEASES_URL = "https://github.com/utkualsir/sharkyclips/releases"
-OFFICIAL_REPO = "github.com/utkualsir/sharkyclips"
+RELEASES_URL = "https://github.com/alexmijack/clipshift/releases"
+OFFICIAL_REPO = "github.com/alexmijack/clipshift"
 OFFICIAL_BRANCH = "main"
 _VERSION_RE = re.compile(r'__version__\s*=\s*["\']([^"\']+)["\']')
 
@@ -67,6 +67,7 @@ def _norm_remote(url: str) -> str:
     u = (url or "").strip().replace("\\", "/")
     u = re.sub(r"^(?:https?|ssh|git)://(?:[^@/]+@)?", "", u, flags=re.I)
     u = re.sub(r"^git@([^:/]+):", r"\1/", u, flags=re.I)
+    u = re.sub(r"^([^/:]+):", r"\1/", u)  # host:path (scp-style) left over, e.g. ssh://git@host:path
     u = re.sub(r"\.git/?$", "", u.rstrip("/"))
     return u.rstrip("/").lower()
 
@@ -209,7 +210,7 @@ def _requirements_hash(root: Path = REPO_ROOT) -> str:
 
 # ------------------------------------------------------------------ installed copies (1.2.56)
 
-RELEASE_API = "https://api.github.com/repos/utkualsir/sharkyclips/releases/latest"
+RELEASE_API = "https://api.github.com/repos/alexmijack/clipshift/releases/latest"
 SETUP_NAME = "ClipShift-Setup-{version}.exe"
 _TAG_RE = re.compile(r"^v(\d+\.\d+\.\d+)$")
 

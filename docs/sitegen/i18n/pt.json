@@ -242,7 +242,7 @@
       ],
       [
         "Do que você precisa",
-        "Um PC com Windows 10 ou 11 e 8 GB de RAM (macOS: menos testado)",
+        "Um PC com Windows 10 ou 11, macOS 13 ou mais novo ou Linux, e 8 GB de RAM",
         "Um navegador e uma conta",
         "Um navegador e uma conta",
         "Um navegador e uma conta"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "Baixar o ClipShift para Windows (grátis)",
-    "desc": "Baixe grátis o instalador do ClipShift para Windows 10 e 11, ou o install.sh para macOS. Requisitos detalhados, tempos de processamento, somas SHA-256 e ajuda com o aviso do SmartScreen.",
+    "title": "Baixar o ClipShift para Windows, macOS e Linux (grátis)",
+    "desc": "Baixe o instalador gratuito do ClipShift para Windows 10 e 11, ou o install.sh para macOS e Linux. Requisitos do sistema, tempos de processamento, somas SHA-256 e ajuda com o aviso do SmartScreen.",
     "h1": "Baixar o ClipShift",
     "lead": "Um instalador com tudo dentro. Sem permissão de administrador, sem programas extras.",
     "all_releases": "Todas as versões",
     "facts": [
       "Versão {version}",
       "Cerca de {size} MB",
-      "Windows 10 / 11, 64 bits",
+      "Windows 10/11 · macOS 13+ · Linux, 64 bits",
       "Grátis, sem conta"
     ],
     "sha_label": "SHA-256 de {file}",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "Sistema",
-        "Windows 10 (1809 ou mais novo) ou Windows 11, 64 bits",
+        "Windows 10 (1809 ou mais novo) ou 11, macOS 13 ou mais novo, Linux (64 bits)",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "A mensagem do Windows SmartScreen: primeiro clique em Mais informações, depois em Executar assim mesmo",
     "smart_cap": "Ilustração dos dois cliques. A sua tela pode ficar um pouco diferente.",
     "mac_h": "macOS e Linux",
-    "mac_p": "No Mac, um único comando instala tudo. macOS e Linux são menos testados que o Windows.",
+    "mac_p": "No macOS e no Linux, um único comando instala tudo. macOS e Linux são menos testados que o Windows.",
     "mac_steps": [
-      "Baixe o <b>install.sh</b> pelo botão abaixo.",
-      "Abra o <b>Terminal</b> e rode <code>bash ~/Downloads/install.sh</code>. Ele mostra o que vai instalar (Homebrew, Python, FFmpeg e as partes de IA) e pede a senha do seu Mac se o Homebrew for necessário.",
-      "Abra o <b>ClipShift</b> em Aplicativos."
+      "Baixe o <b>install.sh</b> com o botão abaixo.",
+      "Abra o <b>Terminal</b> e rode <code>bash ~/Downloads/install.sh</code>. Ele mostra o que vai instalar (Homebrew no macOS; apt, dnf, pacman, zypper ou apk no Linux; Python, FFmpeg, Ollama e os componentes de IA) e pede sua senha quando necessário.",
+      "Abra o <b>ClipShift</b>: em Aplicativos no macOS, ou pelo menu de aplicativos ou atalho na área de trabalho no Linux."
     ],
-    "mac_btn": "Baixar install.sh para macOS",
-    "linux_p": "Linux e desenvolvedores: a instalação manual está no <a href='{gh}#install'>guia de instalação</a>.",
+    "mac_btn": "Baixar install.sh para macOS e Linux",
+    "linux_p": "Ubuntu 24.04+, Debian 12+, Fedora, Arch e openSUSE, 64 bits. Outros sistemas e desenvolvedores: instalem Python 3.11–3.13 e FFmpeg e vejam o <a href='{gh}#install'>guia de instalação</a>.",
     "more_h": "Mais",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "Vai rodar no meu PC? Não tenho PC gamer.",
-        "a": "<p>Sim. Você precisa de Windows 10 ou 11 (64 bits) e 8 GB de RAM. Não precisa de GPU. Num PC sem GPU NVIDIA, o ClipShift escolhe sozinho o <b>modo Leve</b>: um modelo de fala menor e uma IA menor que rodam no processador. É mais lento, mas funciona: um vídeo de 17 minutos leva uns 16 minutos num notebook pequeno de 2 núcleos. Com uma GPU NVIDIA é bem mais rápido. Veja os <a href='{download}#requirements'>requisitos do sistema</a>.</p>"
+        "a": "<p>Sim. Você precisa de Windows 10 ou 11, macOS 13 ou mais novo ou Linux (64 bits) e 8 GB de RAM. Não precisa de GPU. Num PC sem GPU NVIDIA, o ClipShift escolhe sozinho o <b>modo Leve</b>: um modelo de fala menor e uma IA menor que rodam no processador. É mais lento, mas funciona: um vídeo de 17 minutos leva uns 16 minutos num notebook pequeno de 2 núcleos. Com uma GPU NVIDIA é bem mais rápido. Veja os <a href='{download}#requirements'>requisitos do sistema</a>.</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "Funciona no Mac ou no Linux?",
-        "a": "<p>O Windows é a plataforma principal, com instalador de um clique. Existe um instalador de um comando para macOS e uma instalação manual para Linux e desenvolvedores, mas eles são menos testados. Veja o <a href='{gh}#install'>guia de instalação</a>.</p>"
+        "a": "<p>Sim. O Windows tem instalador de um clique; macOS 13+ e as principais distribuições Linux de 64 bits (Ubuntu 24.04+, Debian 12+, Fedora, Arch, openSUSE) instalam com um comando: <code>bash ~/Downloads/install.sh</code>. macOS e Linux são menos testados que o Windows. Veja o <a href='{gh}#install'>guia de instalação</a>.</p>"
       },
       {
         "id": "feedback",

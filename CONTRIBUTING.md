@@ -4,13 +4,13 @@ Thanks for helping!
 
 > **Code contributions (pull requests) are not accepted.** ClipShift is written and maintained by
 > one person, and every change has to fit the app's own rules and tests. **Bug reports and ideas
-> are very welcome**: open an [issue](https://github.com/utkualsir/sharkyclips/issues/new/choose).
+> are very welcome**: open an [issue](https://github.com/alexmijack/clipshift/issues/new/choose).
 > Wrong translations or better title examples are welcome as issues too. Pull requests are closed
 > with thanks.
 
 ## Reporting bugs
 
-Open an [issue](https://github.com/utkualsir/sharkyclips/issues/new/choose) and paste the output
+Open an [issue](https://github.com/alexmijack/clipshift/issues/new/choose) and paste the output
 of `python cli.py doctor` (run it in the `backend` folder). Please **don't attach private videos**
 or your `~/.sharkyclips` folder: a short description of the video is enough. Security problems go
 to [SECURITY.md](SECURITY.md) instead of a public issue.
@@ -20,7 +20,7 @@ to [SECURITY.md](SECURITY.md) instead of a public issue.
 You need Python 3.11-3.13, FFmpeg, Git and Node.js 20+ (only for UI work).
 
 ```bash
-git clone https://github.com/utkualsir/sharkyclips.git ClipShift
+git clone https://github.com/alexmijack/clipshift.git ClipShift
 cd ClipShift
 python -m venv .venv
 .venv\Scripts\activate                      # macOS / Linux: source .venv/bin/activate

@@ -157,23 +157,32 @@ fichier, lance `Get-FileHash ClipShift-Setup-1.2.124.exe` dans PowerShell et com
 
 ### macOS
 
-1. Télécharge **`install.sh`** depuis la [dernière version](https://github.com/alexmijack/clipshift/releases/latest).
+1. Télécharge **`install.sh`** depuis la [dernière version](https://github.com/alexmijack/clipshift/releases/latest). Le même fichier installe ClipShift sous Linux.
 2. Ouvre le **Terminal** et lance `bash ~/Downloads/install.sh`. Il te montre ce qu'il va installer
-   (comme Homebrew, Python, FFmpeg, Ollama et les modèles d'IA) et demande avant de commencer.
+   (Homebrew, Python, FFmpeg, Ollama et les modèles d'IA) et demande avant de commencer.
 3. Ouvre **ClipShift** depuis Applications.
 
-macOS 13 ou plus récent. La version Mac est moins testée que la version Windows.
+macOS 13 ou plus récent (Apple Silicon ou Intel). La version Mac est moins testée que la version Windows.
 
 ### Linux
 
-Il n'y a pas encore d'installateur pour Linux. Les développeurs peuvent lancer ClipShift depuis le
-code source : voir [Setting up](CONTRIBUTING.md#setting-up) (en anglais).
+1. Télécharge **`install.sh`** depuis la [dernière version](https://github.com/alexmijack/clipshift/releases/latest).
+2. Ouvre un terminal et lance `bash ~/Downloads/install.sh`. Il te montre ce qu'il va installer
+   (Python, FFmpeg, Git, Deno, Ollama et les modèles d'IA, via apt, dnf, pacman, zypper ou apk ;
+   il peut te demander ton mot de passe) et demande avant de commencer.
+3. Ouvre **ClipShift** depuis le menu des applications ou le raccourci sur le bureau.
 
+Ubuntu 24.04+, Debian 12+, Fedora, Arch et openSUSE, 64 bits (x86_64 ou arm64). L'installateur
+met en place Python 3.11–3.13 et un FFmpeg complet avec les paquets de ta distribution. Les
+développeurs peuvent aussi lancer ClipShift depuis le code source : voir
+[Setting up](CONTRIBUTING.md#setting-up) (en anglais).
+
+La version Linux est moins testée que la version Windows.
 ### Configuration requise
 
 | | Minimum | Recommandé |
 |---|---|---|
-| Système | Windows 10 (1809 ou plus récent) ou 11, 64 bits | Windows 11 |
+| Système | Windows 10 (1809 ou plus récent) ou 11, macOS 13 ou plus récent, Linux (64 bits) | Windows 11 |
 | Mémoire | 8 Go de RAM | 16 Go de RAM |
 | Carte graphique | Pas nécessaire : marche aussi sur le processeur, plus lentement | NVIDIA GeForce RTX avec 6 Go ou plus |
 | Disque | Environ 3 Go pour l'appli et 2 à 10 Go pour les modèles d'IA, plus la place pour tes vidéos | Un SSD avec 50 Go libres ou plus |

@@ -152,23 +152,31 @@ with the `.sha256` file on the [release page](https://github.com/alexmijack/clip
 
 ### macOS
 
-1. Download **`install.sh`** from the [latest release](https://github.com/alexmijack/clipshift/releases/latest).
+1. Download **`install.sh`** from the [latest release](https://github.com/alexmijack/clipshift/releases/latest). The same file installs ClipShift on Linux.
 2. Open **Terminal** and run `bash ~/Downloads/install.sh`. It shows you what it will install
-   (such as Homebrew, Python, FFmpeg, Ollama and the AI models) and asks before it starts.
+   (Homebrew, Python, FFmpeg, Ollama and the AI models) and asks before it starts.
 3. Open **ClipShift** from Applications.
 
-macOS 13 or newer. The Mac version is tested less than the Windows version.
+macOS 13 or newer (Apple Silicon or Intel). The Mac version is tested less than the Windows version.
 
 ### Linux
 
-There is no installer for Linux yet. Developers can run ClipShift from the source code: see
-[Setting up](CONTRIBUTING.md#setting-up).
+1. Download **`install.sh`** from the [latest release](https://github.com/alexmijack/clipshift/releases/latest).
+2. Open a terminal and run `bash ~/Downloads/install.sh`. It shows you what it will install
+   (Python, FFmpeg, Git, Deno, Ollama and the AI models, through apt, dnf, pacman, zypper or apk;
+   it may ask for your password) and asks before it starts.
+3. Open **ClipShift** from the app menu or the desktop shortcut.
 
+Ubuntu 24.04+, Debian 12+, Fedora, Arch and openSUSE, 64-bit (x86_64 or arm64). The installer sets up
+Python 3.11–3.13 and a full FFmpeg build from your distribution's packages. Developers can also run
+ClipShift from the source code: see [Setting up](CONTRIBUTING.md#setting-up).
+
+Linux is tested less than Windows.
 ### System requirements
 
 | | Minimum | Recommended |
 |---|---|---|
-| System | Windows 10 (1809 or newer) or 11, 64-bit | Windows 11 |
+| System | Windows 10 (1809 or newer) or 11, macOS 13 or newer, Linux (64-bit) | Windows 11 |
 | Memory | 8 GB RAM | 16 GB RAM |
 | Graphics card | Not needed: it also runs on the processor, more slowly | NVIDIA GeForce RTX with 6 GB or more |
 | Disk | About 3 GB for the app and 2-10 GB for the AI models, plus room for your videos | An SSD with 50 GB or more free |

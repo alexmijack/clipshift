@@ -45,7 +45,7 @@ def test_only_sharkyclips_itself_opens_inside_the_window():
                 "http://localhost:8000?splash=done", "file:///C:/Users/x/.sharkyclips/splash.html", "about:blank",
                 "data:text/html,hi", "blob:http://localhost:8000/abc"):
         assert desktop._allowed_in_window(uri, origin), uri
-    for uri in ("https://github.com/utkualsir/sharkyclips", "https://accounts.google.com/o/oauth2/auth?x=1",
+    for uri in ("https://github.com/alexmijack/clipshift", "https://accounts.google.com/o/oauth2/auth?x=1",
                 "http://localhost:8001/", "http://localhost:80000/", "https://www.tiktok.com/upload",
                 "http://localhost:8000.evil.example/"):
         assert not desktop._allowed_in_window(uri, origin), uri

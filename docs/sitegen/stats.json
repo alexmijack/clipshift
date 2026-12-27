@@ -21,7 +21,7 @@
   },
   "1.2.124": {
    "setup": "cde4d46a8fbb5d847ee37ce0773b3079a9815bc56cf07afcaa029cf04930c618",
-   "install_sh": "9014f8bc2f3a2ad63468c8d5a6fa9578296b636b22920c5f60267a26d7126084"
+   "install_sh": "9fa1d2f042183049cda288c5bb7a2a372837025ac55751ebc15ecc0e34f091e7"
   }
  },
  "bytes": {
@@ -43,7 +43,7 @@
   },
   "1.2.124": {
    "setup": 398477486,
-   "install_sh": 14884
+   "install_sh": 31496
   }
  }
 }

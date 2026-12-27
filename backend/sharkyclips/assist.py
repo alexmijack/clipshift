@@ -348,7 +348,7 @@ def store_manifest(version: str, target: str) -> dict:
     the pairing popup; no test origins, no config.js (a store copy pairs with a code)."""
     m = {"manifest_version": 3, "name": "__MSG_name__", "short_name": "ClipShift",
          "version": _ext_version(version), "description": "__MSG_description__", "default_locale": "en",
-         "homepage_url": "https://utkualsir.github.io/sharkyclips-site/",
+         "homepage_url": "https://clipshift.ru/",
          "icons": {str(n): f"icons/icon-{n}.png" for n in EXT_ICON_SIZES},
          "action": {"default_title": "__MSG_name__", "default_popup": "popup.html",
                     "default_icon": {str(n): f"icons/icon-{n}.png" for n in EXT_ICON_SIZES}},

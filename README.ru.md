@@ -151,23 +151,31 @@ Legends также считываются с экрана, а ещё 13 игр (
 
 ### macOS
 
-1. Скачай **`install.sh`** из [последнего релиза](https://github.com/alexmijack/clipshift/releases/latest).
+1. Скачай **`install.sh`** из [последнего релиза](https://github.com/alexmijack/clipshift/releases/latest). Этот же файл ставит ClipShift на Linux.
 2. Открой **Терминал** и выполни `bash ~/Downloads/install.sh`. Он покажет, что будет установлено
-   (например, Homebrew, Python, FFmpeg, Ollama и модели ИИ), и спросит перед началом.
+   (Homebrew, Python, FFmpeg, Ollama и модели ИИ), и спросит перед началом.
 3. Открой **ClipShift** из папки «Программы».
 
-macOS 13 или новее. Версия для Mac протестирована меньше, чем версия для Windows.
+macOS 13 или новее (Apple Silicon или Intel). Версия для Mac протестирована меньше, чем версия для Windows.
 
 ### Linux
 
-Установщика для Linux пока нет. Разработчики могут запустить ClipShift из исходного кода: см.
-[Setting up](CONTRIBUTING.md#setting-up) (на английском).
+1. Скачай **`install.sh`** из [последнего релиза](https://github.com/alexmijack/clipshift/releases/latest).
+2. Открой терминал и выполни `bash ~/Downloads/install.sh`. Он покажет, что будет установлено
+   (Python, FFmpeg, Git, Deno, Ollama и модели ИИ — через apt, dnf, pacman, zypper или apk;
+   может спросить пароль), и спросит перед началом.
+3. Открой **ClipShift** в меню приложений или с ярлыка на рабочем столе.
 
+Ubuntu 24.04+, Debian 12+, Fedora, Arch и openSUSE, 64 бит (x86_64 или arm64). Установщик
+поставит Python 3.11–3.13 и полный FFmpeg из пакетов твоего дистрибутива. Разработчики могут
+запустить ClipShift из исходного кода: см. [Setting up](CONTRIBUTING.md#setting-up) (на английском).
+
+Версия для Linux протестирована меньше, чем версия для Windows.
 ### Системные требования
 
 | | Минимум | Рекомендуется |
 |---|---|---|
-| Система | Windows 10 (1809 или новее) или 11, 64 бит | Windows 11 |
+| Система | Windows 10 (1809 или новее) или 11, macOS 13 или новее, Linux (64 бит) | Windows 11 |
 | Память | 8 ГБ ОЗУ | 16 ГБ ОЗУ |
 | Видеокарта | Не нужна: работает и на процессоре, медленнее | NVIDIA GeForce RTX с 6 ГБ памяти или больше |
 | Диск | Около 3 ГБ для приложения и 2–10 ГБ для моделей ИИ, плюс место для твоих видео | SSD с 50 ГБ свободного места или больше |

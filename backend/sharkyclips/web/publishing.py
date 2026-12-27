@@ -1511,7 +1511,7 @@ def api_verification(request: Request) -> dict:
     """docs/google-verification.md (what to submit to Google so uploads stop being private)."""
     path = config.REPO_ROOT / "docs" / "google-verification.md"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    return {"markdown": text, "url": "https://github.com/utkualsir/sharkyclips/blob/main/docs/google-verification.md"}
+    return {"markdown": text, "url": "https://github.com/alexmijack/clipshift/blob/main/docs/google-verification.md"}
 
 
 @router.post("/api/library/tick")

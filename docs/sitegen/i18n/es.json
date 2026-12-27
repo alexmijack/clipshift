@@ -242,7 +242,7 @@
       ],
       [
         "Qué necesitas",
-        "Un PC con Windows 10 u 11 y 8 GB de RAM (macOS: menos probado)",
+        "Un PC con Windows 10 u 11, macOS 13 o posterior o Linux, y 8 GB de RAM",
         "Un navegador y una cuenta",
         "Un navegador y una cuenta",
         "Un navegador y una cuenta"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "Descargar ClipShift para Windows (gratis)",
-    "desc": "Descarga gratis el instalador de ClipShift para Windows 10 y 11, o install.sh para macOS. Requisitos detallados, tiempos de procesamiento, sumas SHA-256 y ayuda con el aviso de SmartScreen.",
+    "title": "Descargar ClipShift para Windows, macOS y Linux (gratis)",
+    "desc": "Descarga el instalador gratuito de ClipShift para Windows 10 y 11, o install.sh para macOS y Linux. Requisitos del sistema, tiempos de procesamiento, sumas SHA-256 y ayuda con el aviso de SmartScreen.",
     "h1": "Descargar ClipShift",
     "lead": "Un instalador con todo dentro. Sin permisos de administrador, sin programas extra.",
     "all_releases": "Todas las versiones",
     "facts": [
       "Versión {version}",
       "Unos {size} MB",
-      "Windows 10 / 11, 64 bits",
+      "Windows 10/11 · macOS 13+ · Linux, 64 bits",
       "Gratis, sin cuenta"
     ],
     "sha_label": "SHA-256 de {file}",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "Sistema",
-        "Windows 10 (1809 o posterior) o Windows 11, 64 bits",
+        "Windows 10 (1809 o posterior) o 11, macOS 13 o posterior, Linux (64 bits)",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "El mensaje de Windows SmartScreen: primero pulsa Más información y luego Ejecutar de todas formas",
     "smart_cap": "Ilustración de los dos clics. Tu pantalla puede verse un poco distinta.",
     "mac_h": "macOS y Linux",
-    "mac_p": "En un Mac, un solo comando lo instala todo. macOS y Linux están menos probados que Windows.",
+    "mac_p": "En macOS y en Linux un solo comando lo instala todo. macOS y Linux están menos probados que Windows.",
     "mac_steps": [
       "Descarga <b>install.sh</b> con el botón de abajo.",
-      "Abre <b>Terminal</b> y ejecuta <code>bash ~/Downloads/install.sh</code>. Muestra lo que va a instalar (Homebrew, Python, FFmpeg y las partes de IA) y pide la contraseña de tu Mac si hace falta Homebrew.",
-      "Abre <b>ClipShift</b> desde Aplicaciones."
+      "Abre <b>Terminal</b> y ejecuta <code>bash ~/Downloads/install.sh</code>. Te muestra lo que va a instalar (Homebrew en macOS; apt, dnf, pacman, zypper o apk en Linux; Python, FFmpeg, Ollama y los componentes de IA) y te pide la contraseña si hace falta.",
+      "Abre <b>ClipShift</b>: desde Aplicaciones en macOS, o desde el menú de aplicaciones o el acceso directo del escritorio en Linux."
     ],
-    "mac_btn": "Descargar install.sh para macOS",
-    "linux_p": "Linux y desarrolladores: la instalación manual está en la <a href='{gh}#install'>guía de instalación</a>.",
+    "mac_btn": "Descargar install.sh para macOS y Linux",
+    "linux_p": "Ubuntu 24.04+, Debian 12+, Fedora, Arch y openSUSE, 64 bits. Otros sistemas y desarrolladores: instalen Python 3.11–3.13 y FFmpeg, y consulten la <a href='{gh}#install'>guía de instalación</a>.",
     "more_h": "Más",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "¿Funcionará en mi PC? No tengo un PC gamer.",
-        "a": "<p>Sí. Necesitas Windows 10 u 11 (64 bits) y 8 GB de RAM. No hace falta GPU. En un PC sin GPU NVIDIA, ClipShift elige el <b>modo Ligero</b> solo: un modelo de voz más pequeño y una IA más pequeña que funcionan en el procesador. Es más lento, pero funciona: un vídeo de 17 minutos tarda unos 16 minutos en un portátil pequeño de 2 núcleos. Con una GPU NVIDIA es mucho más rápido. Mira los <a href='{download}#requirements'>requisitos del sistema</a>.</p>"
+        "a": "<p>Sí. Necesitas Windows 10 u 11, macOS 13 o posterior o Linux (64 bits) y 8 GB de RAM. No hace falta GPU. En un PC sin GPU NVIDIA, ClipShift elige el <b>modo Ligero</b> solo: un modelo de voz más pequeño y una IA más pequeña que funcionan en el procesador. Es más lento, pero funciona: un vídeo de 17 minutos tarda unos 16 minutos en un portátil pequeño de 2 núcleos. Con una GPU NVIDIA es mucho más rápido. Mira los <a href='{download}#requirements'>requisitos del sistema</a>.</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "¿Funciona en Mac o Linux?",
-        "a": "<p>Windows es la plataforma principal, con un instalador de un clic. Hay un instalador de un solo comando para macOS y una instalación manual para Linux y desarrolladores, pero están menos probados. Mira la <a href='{gh}#install'>guía de instalación</a>.</p>"
+        "a": "<p>Sí. Windows tiene instalador de un clic; macOS 13+ y las principales distribuciones de Linux de 64 bits (Ubuntu 24.04+, Debian 12+, Fedora, Arch, openSUSE) se instalan con un solo comando: <code>bash ~/Downloads/install.sh</code>. macOS y Linux están menos probados que Windows. Consulta la <a href='{gh}#install'>guía de instalación</a>.</p>"
       },
       {
         "id": "feedback",

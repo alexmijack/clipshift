@@ -41,7 +41,7 @@ PLATFORMS = ("tiktok", "reels", "facebook")
 # 1.2.116: Meta lets the people with a role on its app (owner, testers) use it before the approval, so Connect shows
 # as soon as this build has the keys; anybody else gets Meta's refusal and the helped way (web/helped.py)
 BEFORE_APPROVAL = ("reels", "facebook")
-RELAY = "https://utkualsir.github.io/sharkyclips-site/connect/instagram.html"
+RELAY = "https://clipshift.ru/connect/instagram.html"
 # The Facebook Login for Business configuration of ClipShift' Meta app. Meta: "The config_id isn't a secret."
 REELS_CONFIG = "2405857586618657"
 FILE = "official_apps.json"

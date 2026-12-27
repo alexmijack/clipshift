@@ -242,7 +242,7 @@
       ],
       [
         "你需要什么",
-        "一台 8 GB 内存的 Windows 10 或 11 电脑（macOS：测试较少）",
+        "一台 8 GB 内存的电脑，系统为 Windows 10 或 11、macOS 13 或更新，或 Linux",
         "浏览器和账号",
         "浏览器和账号",
         "浏览器和账号"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "下载 ClipShift Windows 版（免费）",
-    "desc": "免费下载适用于 Windows 10 和 11 的 ClipShift 安装程序，或适用于 macOS 的 install.sh。详细的系统要求、处理时间、SHA-256 校验值，以及 SmartScreen 提示的帮助。",
+    "title": "下载 ClipShift Windows、macOS 和 Linux 版（免费）",
+    "desc": "下载适用于 Windows 10 和 11 的 ClipShift 免费安装程序，或适用于 macOS 和 Linux 的 install.sh。查看系统要求、处理时间、SHA-256 校验值以及 SmartScreen 提示的处理方法。",
     "h1": "下载 ClipShift",
     "lead": "一个安装程序，包含所有内容。不需要管理员权限，不装额外程序。",
     "all_releases": "所有版本",
     "facts": [
       "版本 {version}",
       "约 {size} MB",
-      "Windows 10 / 11，64 位",
+      "Windows 10/11 · macOS 13+ · Linux，64 位",
       "免费，无需账号"
     ],
     "sha_label": "{file} 的 SHA-256",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "系统",
-        "Windows 10（1809 或更新）或 Windows 11，64 位",
+        "Windows 10（1809 或更新）或 11、macOS 13 或更新、Linux（64 位）",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "Windows SmartScreen 提示：先点击更多信息，再点击仍要运行",
     "smart_cap": "两次点击的示意图。你的屏幕可能看起来略有不同。",
     "mac_h": "macOS 和 Linux",
-    "mac_p": "在 Mac 上，一条命令即可安装全部内容。macOS 和 Linux 的测试少于 Windows。",
+    "mac_p": "在 macOS 和 Linux 上，一条命令即可安装全部内容。macOS 和 Linux 的测试少于 Windows。",
     "mac_steps": [
-      "用下面的按钮下载 <b>install.sh</b>。",
-      "打开<b>终端</b>并运行 <code>bash ~/Downloads/install.sh</code>。它会显示要安装的内容（Homebrew、Python、FFmpeg 和 AI 组件），如果需要 Homebrew，会询问你的 Mac 密码。",
-      "从“应用程序”中打开 <b>ClipShift</b>。"
+      "点击下方按钮下载 <b>install.sh</b>。",
+      "打开<b>终端</b>并运行 <code>bash ~/Downloads/install.sh</code>。它会显示将安装的内容（macOS 上为 Homebrew；Linux 上为 apt、dnf、pacman、zypper 或 apk；以及 Python、FFmpeg、Ollama 和 AI 部分），并在需要时询问你的密码。",
+      "打开 <b>ClipShift</b>：macOS 从“应用程序”打开，Linux 从应用菜单或桌面快捷方式打开。"
     ],
-    "mac_btn": "下载 macOS 版 install.sh",
-    "linux_p": "Linux 和开发者：手动安装方法见<a href='{gh}#install'>安装指南</a>。",
+    "mac_btn": "下载 macOS 和 Linux 版 install.sh",
+    "linux_p": "Ubuntu 24.04+、Debian 12+、Fedora、Arch 和 openSUSE，64 位。其他系统和开发者：请安装 Python 3.11–3.13 和 FFmpeg，然后参阅<a href='{gh}#install'>安装指南</a>。",
     "more_h": "更多",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "我的电脑能用吗？我没有游戏电脑。",
-        "a": "<p>能。你需要 Windows 10 或 11（64 位）和 8 GB 内存。不需要显卡。在没有 NVIDIA 显卡的电脑上，ClipShift 会自动选择<b>轻量模式</b>：在处理器上运行的较小语音模型和较小 AI。速度较慢，但可以使用：在小型双核笔记本上，17 分钟的视频大约需要 16 分钟。有 NVIDIA 显卡会快很多。请查看<a href='{download}#requirements'>系统要求</a>。</p>"
+        "a": "<p>能。你需要 Windows 10 或 11、macOS 13 或更新或 Linux（64 位）和 8 GB 内存。不需要显卡。在没有 NVIDIA 显卡的电脑上，ClipShift 会自动选择<b>轻量模式</b>：在处理器上运行的较小语音模型和较小 AI。速度较慢，但可以使用：在小型双核笔记本上，17 分钟的视频大约需要 16 分钟。有 NVIDIA 显卡会快很多。请查看<a href='{download}#requirements'>系统要求</a>。</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "能在 Mac 或 Linux 上用吗？",
-        "a": "<p>主要平台是 Windows，提供一键安装程序。macOS 有一条命令即可完成的安装程序，Linux 和开发者可以手动安装，但它们的测试较少。请参阅<a href='{gh}#install'>安装指南</a>。</p>"
+        "a": "<p>可以。Windows 有一键安装程序；macOS 13+ 和主流 64 位 Linux 发行版（Ubuntu 24.04+、Debian 12+、Fedora、Arch、openSUSE）用一条命令即可安装：<code>bash ~/Downloads/install.sh</code>。macOS 和 Linux 的测试少于 Windows。请参阅<a href='{gh}#install'>安装指南</a>。</p>"
       },
       {
         "id": "feedback",

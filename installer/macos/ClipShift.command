@@ -8,9 +8,11 @@ APP_DIR="$(pwd)"
 for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
   if [ -x "$b" ]; then eval "$("$b" shellenv)"; break; fi
 done
+export PATH="$HOME/.deno/bin:$PATH"
 if [ ! -x "$APP_DIR/.venv/bin/python" ]; then
   echo "ClipShift is not installed yet. Run: bash install.sh"
-  echo "ClipShift henuz kurulmadi. Calistirin: bash install.sh"
+  echo "ClipShift henüz kurulmadı. Çalıştırın: bash install.sh"
+  echo "ClipShift ещё не установлен. Запустите: bash install.sh"
   read -r -p "Press Enter to close" _
   exit 1
 fi

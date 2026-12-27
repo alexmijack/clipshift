@@ -5,7 +5,7 @@
 // the form on GitHub. backend/sharkyclips/feedback.py, .github/ISSUE_TEMPLATE/*.yml (field ids).
 // No imports: test_feedback.py runs this file directly in Node.
 
-export const REPO_URL = "https://github.com/utkualsir/sharkyclips";
+export const REPO_URL = "https://github.com/alexmijack/clipshift";
 
 let info: { version: string; system: string } = { version: "", system: "" };
 

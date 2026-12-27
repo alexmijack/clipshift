@@ -120,21 +120,26 @@ YouTube：ワンクリック。TikTok、Instagram、Facebook：動画・カバ�
 
 ### macOS
 
-1. [最新リリース](https://github.com/alexmijack/clipshift/releases/latest)から **`install.sh`** をダウンロードします。
+1. [最新リリース](https://github.com/alexmijack/clipshift/releases/latest)から **`install.sh`** をダウンロードします。同じファイルで Linux にも ClipShift をインストールできます。
 2. **ターミナル** を開き、`bash ~/Downloads/install.sh` を実行します。インストールするもの（Homebrew、Python、FFmpeg、Ollama、AI モデルなど）を表示し、始める前に確認します。
 3. アプリケーションフォルダーから **ClipShift** を開きます。
 
-macOS 13 以降。Mac 版は Windows 版ほどテストされていません。
+macOS 13 以降（Apple Silicon または Intel）。Mac 版は Windows 版ほどテストされていません。
 
 ### Linux
 
-Linux 用のインストーラーはまだありません。開発者はソースコードから ClipShift を実行できます：[Setting up](CONTRIBUTING.md#setting-up)（英語）をご覧ください。
+1. [最新リリース](https://github.com/alexmijack/clipshift/releases/latest)から **`install.sh`** をダウンロードします。
+2. ターミナルを開き、`bash ~/Downloads/install.sh` を実行します。インストールするもの（Python、FFmpeg、Git、Deno、Ollama、AI モデルなど。apt、dnf、pacman、zypper、apk のいずれかを使用し、パスワードを聞かれることがあります）を表示し、始める前に確認します。
+3. アプリケーションメニューまたはデスクトップのショートカットから **ClipShift** を開きます。
 
+Ubuntu 24.04+、Debian 12+、Fedora、Arch、openSUSE、64 ビット（x86_64 または arm64）。インストーラーはお使いのディストリビューションのパッケージで Python 3.11～3.13 とフル版の FFmpeg を用意します。開発者はソースコードから ClipShift を実行することもできます：[Setting up](CONTRIBUTING.md#setting-up)（英語）をご覧ください。
+
+Linux 版は Windows 版ほどテストされていません。
 ### 動作環境
 
 | | 最低 | 推奨 |
 |---|---|---|
-| OS | Windows 10（1809 以降）または 11、64 ビット | Windows 11 |
+| OS | Windows 10（1809 以降）または 11、macOS 13 以降、Linux（64 ビット） | Windows 11 |
 | メモリ | 8 GB RAM | 16 GB RAM |
 | グラフィックボード | 不要：CPU でも動きます（遅くなります） | VRAM 6 GB 以上の NVIDIA GeForce RTX |
 | ディスク | アプリに約 3 GB、AI モデルに 2〜10 GB、さらに動画用の空き容量 | 空き 50 GB 以上の SSD |

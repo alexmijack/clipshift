@@ -120,21 +120,26 @@ YouTube：一键发布。TikTok、Instagram、Facebook：视频、封面和文�
 
 ### macOS
 
-1. 从[最新版本](https://github.com/alexmijack/clipshift/releases/latest)下载 **`install.sh`**。
+1. 从[最新版本](https://github.com/alexmijack/clipshift/releases/latest)下载 **`install.sh`**。同一个文件也能在 Linux 上安装 ClipShift。
 2. 打开 **终端**，运行 `bash ~/Downloads/install.sh`。它会列出要安装的内容（例如 Homebrew、Python、FFmpeg、Ollama 和 AI 模型），并在开始前征求你的同意。
 3. 从“应用程序”中打开 **ClipShift**。
 
-需要 macOS 13 或更高版本。Mac 版的测试少于 Windows 版。
+需要 macOS 13 或更高版本（Apple Silicon 或 Intel）。Mac 版的测试少于 Windows 版。
 
 ### Linux
 
-目前还没有 Linux 安装程序。开发者可以从源代码运行 ClipShift：请参阅 [Setting up](CONTRIBUTING.md#setting-up)（英文）。
+1. 从[最新版本](https://github.com/alexmijack/clipshift/releases/latest)下载 **`install.sh`**。
+2. 打开终端，运行 `bash ~/Downloads/install.sh`。它会列出要安装的内容（Python、FFmpeg、Git、Deno、Ollama 和 AI 模型，通过 apt、dnf、pacman、zypper 或 apk 安装；可能会询问你的密码），并在开始前征求你的同意。
+3. 从应用菜单或桌面快捷方式打开 **ClipShift**。
 
+Ubuntu 24.04+、Debian 12+、Fedora、Arch 和 openSUSE，64 位（x86_64 或 arm64）。安装程序会用你的发行版的软件包配置 Python 3.11–3.13 和完整的 FFmpeg。开发者也可以从源代码运行 ClipShift：请参阅 [Setting up](CONTRIBUTING.md#setting-up)（英文）。
+
+Linux 版的测试少于 Windows 版。
 ### 系统要求
 
 | | 最低配置 | 推荐配置 |
 |---|---|---|
-| 系统 | Windows 10（1809 或更新）或 11，64 位 | Windows 11 |
+| 系统 | Windows 10（1809 或更新）或 11、macOS 13 或更新、Linux（64 位） | Windows 11 |
 | 内存 | 8 GB 内存 | 16 GB 内存 |
 | 显卡 | 不需要：也能在处理器上运行，只是更慢 | 6 GB 或以上显存的 NVIDIA GeForce RTX |
 | 硬盘 | 应用约 3 GB，AI 模型 2–10 GB，另需存放视频的空间 | 有 50 GB 以上可用空间的 SSD |

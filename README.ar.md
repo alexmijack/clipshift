@@ -148,23 +148,31 @@ Português (Brasil) و Deutsch و Français و Magyar و Polski و Русски�
 
 ### macOS
 
-1. نزّل **`install.sh`** من [أحدث إصدار](https://github.com/alexmijack/clipshift/releases/latest).
-2. افتح **Terminal** وشغّل `bash ~/Downloads/install.sh`. يعرض لك ما سيثبّته (مثل Homebrew و Python و
-   FFmpeg و Ollama ونماذج الذكاء الاصطناعي) ويسأل قبل أن يبدأ.
+1. نزّل **`install.sh`** من [أحدث إصدار](https://github.com/alexmijack/clipshift/releases/latest). الملف نفسه يثبّت ClipShift على Linux أيضًا.
+2. افتح **Terminal** وشغّل `bash ~/Downloads/install.sh`. يعرض لك ما سيثبّته
+   (مثل Homebrew و Python و FFmpeg و Ollama ونماذج الذكاء الاصطناعي) ويسأل قبل أن يبدأ.
 3. افتح **ClipShift** من التطبيقات.
 
-macOS 13 أو أحدث. نسخة Mac مختبرة أقل من نسخة Windows.
+macOS 13 أو أحدث (Apple Silicon أو Intel). نسخة Mac مختبرة أقل من نسخة Windows.
 
 ### Linux
 
-لا يوجد مثبّت لـ Linux بعد. يمكن للمطورين تشغيل ClipShift من الشيفرة المصدرية: راجع
-[Setting up](CONTRIBUTING.md#setting-up) (بالإنجليزية).
+1. نزّل **`install.sh`** من [أحدث إصدار](https://github.com/alexmijack/clipshift/releases/latest).
+2. افتح الطرفية وشغّل `bash ~/Downloads/install.sh`. يعرض لك ما سيثبّته
+   (Python و FFmpeg و Git و Deno و Ollama ونماذج الذكاء الاصطناعي، عبر apt أو dnf أو pacman أو zypper أو apk؛
+   قد يطلب كلمة المرور) ويسأل قبل أن يبدأ.
+3. افتح **ClipShift** من قائمة التطبيقات أو من اختصار سطح المكتب.
 
+Ubuntu 24.04+ و Debian 12+ و Fedora و Arch و openSUSE، 64 بت (x86_64 أو arm64). يثبّت المُثبِّت
+Python 3.11–3.13 ونسخة FFmpeg كاملة من حزم توزيعتك. يمكن للمطورين أيضًا تشغيل ClipShift من الشيفرة
+المصدرية: راجع [Setting up](CONTRIBUTING.md#setting-up) (بالإنجليزية).
+
+نسخة Linux مختبرة أقل من نسخة Windows.
 ### متطلبات النظام
 
 | | الحد الأدنى | المُوصى به |
 |---|---|---|
-| النظام | Windows 10 (1809 أو أحدث) أو 11، 64 بت | Windows 11 |
+| النظام | Windows 10 (1809 أو أحدث) أو 11، macOS 13 أو أحدث، Linux (64 بت) | Windows 11 |
 | الذاكرة | 8 غيغابايت RAM | 16 غيغابايت RAM |
 | بطاقة الرسوميات | غير ضرورية: يعمل على المعالج أيضًا، بشكل أبطأ | NVIDIA GeForce RTX بذاكرة 6 غيغابايت أو أكثر |
 | القرص | نحو 3 غيغابايت للتطبيق و2-10 غيغابايت لنماذج الذكاء الاصطناعي، إضافة إلى مساحة لفيديوهاتك | قرص SSD فيه 50 غيغابايت فارغة أو أكثر |

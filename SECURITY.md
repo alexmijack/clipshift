@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please **don't open a public issue** for a security problem. Report it privately through GitHub:
-**[Report a vulnerability](https://github.com/utkualsir/sharkyclips/security/advisories/new)**
+**[Report a vulnerability](https://github.com/alexmijack/clipshift/security/advisories/new)**
 (repository → *Security* → *Report a vulnerability*). Only the maintainer sees it.
 
 Helpful to include: the ClipShift version (Settings → Updates), your OS, the steps or a small

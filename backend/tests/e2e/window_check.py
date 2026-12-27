@@ -405,7 +405,7 @@ def main() -> int:
         # ---------------------------------------------------------------- external links
         log("links to other sites")
         page.evaluate("""() => {
-          for (const [id, href, target] of [['x1', 'https://github.com/utkualsir/sharkyclips', '_blank'],
+          for (const [id, href, target] of [['x1', 'https://github.com/alexmijack/clipshift', '_blank'],
                                             ['x2', 'https://example.com/help', '']]) {
             const a = document.createElement('a'); a.id = id; a.href = href; if (target) a.target = target;
             a.textContent = id; a.style.cssText = 'position:fixed;left:10px;top:' + (id === 'x1' ? 120 : 160) + 'px;z-index:99999';
@@ -419,7 +419,7 @@ def main() -> int:
         page.evaluate("window.open('https://example.org/popup', '_blank')")
         got = wait_for("the fake browser", lambda: opened.read_text(encoding="utf-8") if opened.exists()
                        and opened.read_text(encoding="utf-8").count("\n") >= 3 else None, 20)
-        check(all(u in got for u in ("github.com/utkualsir/sharkyclips", "example.com/help", "example.org/popup")),
+        check(all(u in got for u in ("github.com/alexmijack/clipshift", "example.com/help", "example.org/popup")),
               "target=_blank, a plain link and window.open all went to the default browser")
         check(page.url == before, "the app window stayed on ClipShift")
         page.evaluate("document.getElementById('x1').remove(); document.getElementById('x2').remove()")

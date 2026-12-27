@@ -242,7 +242,7 @@
       ],
       [
         "Ne gerekir",
-        "8 GB RAM'li Windows 10 veya 11 bilgisayar (macOS: daha az test edildi)",
+        "Windows 10 ya da 11, macOS 13 veya üstü ya da Linux yüklü, 8 GB RAM'li bir bilgisayar",
         "Tarayıcı ve hesap",
         "Tarayıcı ve hesap",
         "Tarayıcı ve hesap"
@@ -444,15 +444,15 @@
     ]
   },
   "download": {
-    "title": "ClipShift'i Windows için indir (ücretsiz)",
-    "desc": "Windows 10 ve 11 için ücretsiz ClipShift kurulum dosyası veya macOS için install.sh. Ayrıntılı sistem gereksinimleri, işlem süreleri, SHA-256 sağlama değerleri ve SmartScreen mesajı için yardım.",
+    "title": "ClipShift'i Windows, macOS ve Linux için indir (ücretsiz)",
+    "desc": "ClipShift'in Windows 10 ve 11 için ücretsiz kurulum dosyasını ya da macOS ve Linux için install.sh dosyasını indirin. Sistem gereksinimleri, işlem süreleri, SHA-256 doğrulama değerleri ve SmartScreen uyarısı için yardım.",
     "h1": "ClipShift'i indir",
     "lead": "İçinde her şey olan tek bir kurulum. Yönetici izni yok, ek program yok.",
     "all_releases": "Tüm sürümler",
     "facts": [
       "Sürüm {version}",
       "Yaklaşık {size} MB",
-      "Windows 10 / 11, 64 bit",
+      "Windows 10/11 · macOS 13+ · Linux, 64 bit",
       "Ücretsiz, hesap yok"
     ],
     "sha_label": "{file} için SHA-256",
@@ -483,7 +483,7 @@
     "req_rows": [
       [
         "Sistem",
-        "Windows 10 (1809 veya daha yeni) ya da Windows 11, 64 bit",
+        "Windows 10 (1809 veya üstü) ya da 11, macOS 13 veya üstü, Linux (64 bit)",
         "Windows 11"
       ],
       [
@@ -540,14 +540,14 @@
     "smart_alt": "Windows SmartScreen mesajı: önce Ek bilgi'ye, sonra Yine de çalıştır'a tıklayın",
     "smart_cap": "İki tıklamanın çizimi. Sizin ekranınız biraz farklı görünebilir.",
     "mac_h": "macOS ve Linux",
-    "mac_p": "Mac'te tek bir komut her şeyi kurar. macOS ve Linux, Windows'tan daha az test edildi.",
+    "mac_p": "macOS'ta da Linux'ta da tek komut her şeyi kurar. macOS ve Linux, Windows'tan daha az test edildi.",
     "mac_steps": [
-      "Aşağıdaki düğmeyle <b>install.sh</b> dosyasını indirin.",
-      "<b>Terminal</b>'i açın ve <code>bash ~/Downloads/install.sh</code> komutunu çalıştırın. Neleri kuracağını gösterir (Homebrew, Python, FFmpeg ve yapay zekâ parçaları) ve Homebrew gerekirse Mac parolanızı sorar.",
-      "<b>ClipShift</b>'i Uygulamalar'dan açın."
+      "<b>install.sh</b> dosyasını aşağıdaki düğmeyle indirin.",
+      "<b>Terminal</b>'i açın ve <code>bash ~/Downloads/install.sh</code> komutunu çalıştırın. Neleri kuracağını gösterir (macOS'ta Homebrew; Linux'ta apt, dnf, pacman, zypper ya da apk; Python, FFmpeg, Ollama ve yapay zekâ bileşenleri) ve gerektiğinde yönetici parolanızı sorar.",
+      "<b>ClipShift</b>'i açın: macOS'ta Uygulamalar'dan, Linux'ta uygulama menüsünden ya da masaüstü kısayolundan."
     ],
-    "mac_btn": "macOS için install.sh indir",
-    "linux_p": "Linux ve geliştiriciler: elle kurulum <a href='{gh}#install'>kurulum rehberinde</a>.",
+    "mac_btn": "macOS ve Linux için install.sh indir",
+    "linux_p": "Ubuntu 24.04+, Debian 12+, Fedora, Arch ve openSUSE, 64 bit. Diğer sistemler ve geliştiriciler: Python 3.11–3.13 ile FFmpeg'i kurun, ardından <a href='{gh}#install'>kurulum rehberine</a> bakın.",
     "more_h": "Daha fazlası",
     "more": [
       {
@@ -594,7 +594,7 @@
       {
         "id": "lowend",
         "q": "Bilgisayarımda çalışır mı? Oyuncu bilgisayarım yok.",
-        "a": "<p>Evet. Windows 10 ya da 11 (64 bit) ve 8 GB RAM gerekir. Ekran kartı gerekmez. NVIDIA ekran kartı olmayan bir bilgisayarda ClipShift <b>Hafif modu</b> kendiliğinden seçer: işlemcide çalışan daha küçük bir konuşma modeli ve daha küçük bir yapay zekâ. Daha yavaştır ama çalışır: küçük, 2 çekirdekli bir dizüstünde 17 dakikalık bir video yaklaşık 16 dakika sürer. NVIDIA ekran kartıyla çok daha hızlıdır. <a href='{download}#requirements'>Sistem gereksinimlerine</a> bakın.</p>"
+        "a": "<p>Evet. Windows 10 ya da 11, macOS 13 veya üstü ya da Linux (64 bit) ve 8 GB RAM gerekir. Ekran kartı gerekmez. NVIDIA ekran kartı olmayan bir bilgisayarda ClipShift <b>Hafif modu</b> kendiliğinden seçer: işlemcide çalışan daha küçük bir konuşma modeli ve daha küçük bir yapay zekâ. Daha yavaştır ama çalışır: küçük, 2 çekirdekli bir dizüstünde 17 dakikalık bir video yaklaşık 16 dakika sürer. NVIDIA ekran kartıyla çok daha hızlıdır. <a href='{download}#requirements'>Sistem gereksinimlerine</a> bakın.</p>"
       },
       {
         "id": "gaming",
@@ -619,7 +619,7 @@
       {
         "id": "mac",
         "q": "Mac ya da Linux'ta çalışır mı?",
-        "a": "<p>Ana platform tek tıkla kurulumlu Windows. macOS için tek komutluk bir kurulum, Linux ve geliştiriciler için elle kurulum var ama daha az test edildiler. <a href='{gh}#install'>Kurulum rehberine</a> bakın.</p>"
+        "a": "<p>Evet. Windows'ta tek tıkla kurulum var; macOS 13+ ve yaygın 64 bit Linux dağıtımları (Ubuntu 24.04+, Debian 12+, Fedora, Arch, openSUSE) tek komutla kurulur: <code>bash ~/Downloads/install.sh</code>. macOS ve Linux, Windows'tan daha az test edildi. <a href='{gh}#install'>Kurulum rehberine</a> bakın.</p>"
       },
       {
         "id": "feedback",

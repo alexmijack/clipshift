@@ -652,12 +652,12 @@ def test_updater_refuses_an_unofficial_remote(tmp_path, monkeypatch):
 
 
 def test_updater_remote_normalisation():
-    for url in ("https://github.com/utkualsir/sharkyclips.git", "https://github.com/utkualsir/sharkyclips",
-                "git@github.com:utkualsir/sharkyclips.git", "ssh://git@github.com/utkualsir/sharkyclips.git",
-                "https://GitHub.com/UtkuAlsir/SharkyClips/"):
+    for url in ("https://github.com/alexmijack/clipshift.git", "https://github.com/alexmijack/clipshift",
+                "git@github.com:alexmijack/clipshift.git", "ssh://git@github.com:alexmijack/clipshift.git",
+                "https://GitHub.com/AlexMijack/ClipShift/"):
         assert updater._norm_remote(url) == updater.OFFICIAL_REPO, url
-    for url in ("https://github.com/attacker/sharkyclips.git", "https://github.com.evil.example/utkualsir/sharkyclips",
-                "https://evil.example/github.com/utkualsir/sharkyclips"):
+    for url in ("https://github.com/attacker/clipshift.git", "https://github.com.evil.example/alexmijack/clipshift",
+                "https://evil.example/github.com/alexmijack/clipshift"):
         assert updater._norm_remote(url) != updater.OFFICIAL_REPO, url
 
 
