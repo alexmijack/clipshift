@@ -75,7 +75,10 @@ def problems(api=_api, read_site=check_release.read_site, latest=check_release.l
         age = f"{rel_age:.1f} h" if rel_age is not None else "?"
         out.append(f"The live website does not offer release v{rel['version']} (published {age} ago):")
         out += [f"  - {p}" for p in site_problems]
-    runs = api("GET", f"/repos/{SITE_REPO}/actions/workflows/{WORKFLOW}/runs?per_page=20")
+    try:
+        runs = api("GET", f"/repos/{SITE_REPO}/actions/workflows/{WORKFLOW}/runs?per_page=20")
+    except OSError:
+        return out  # no such workflow (the VPS site is deployed by hand): the chain check does not apply
     finished = [r for r in runs.get("workflow_runs", []) if r.get("status") == "completed"]
     last = max((r.get("updated_at") or "" for r in finished), default="")
     last_age = _age_h(last or None, now)
