@@ -87,14 +87,13 @@ jobs:
     # macOS runners are free for public repositories but cost 10x minutes on private ones, so
     # this job only runs while the repository is public. Required since 1.2.37.
     name: Backend (macOS)
-    if: ${{ !github.event.repository.private }}
-    # Since 2026-11 GitHub is short of hosted Macs: jobs that wait ~15 minutes without one are
-    # cancelled with runner_id 0 and zero steps ("The job was not acquired by Runner of type
-    # hosted"), which would keep main red until GitHub adds machines in January. The job keeps
-    # running (it also dry-runs install.sh on a real Mac); a job that never starts must not fail
-    # the run. The macOS code paths stay covered by the local install.sh dry-run and the
-    # "Installer scripts" job.
-    continue-on-error: true
+    # PAUSED 2026-12-28 until GitHub adds Mac capacity (they announced January): since 2026-11
+    # hosted macOS jobs that wait ~15 minutes without a runner are cancelled with runner_id 0
+    # and zero steps ("The job was not acquired by Runner of type hosted"), which fails the run
+    # even with continue-on-error and turns main red. 21/21 attempts since 2026-12-23 never got
+    # a Mac. The macOS code paths stay covered by the local install.sh dry-run and the
+    # "Installer scripts" job. TODO 2027-01: put the `if:` line below back and drop this one.
+    if: ${{ false && !github.event.repository.private }}
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
