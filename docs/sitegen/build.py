@@ -345,6 +345,16 @@ def md_block(md: str) -> str:
 NY_FLAKES = ((14, 3, 0, 11), (37, 5, -7, 13), (62, 4, -2, 9), (81, 6, -11, 14), (8, 4, -4, 10),
              (26, 3, -9, 12), (48, 5, -13, 15), (70, 3, -6, 9), (90, 4, -10, 11), (18, 6, -15, 14),
              (56, 3, -1, 12), (33, 4, -14, 10), (75, 5, -8, 13), (95, 3, -12, 11))
+# (left %, size px, start delay s, duration s): negative delays start the flakes mid-fall, so the snow is
+# already there when the page opens. The CSS variable must not gain a second minus sign: --t:--7s is invalid.
+
+
+# The New Year hat on the logo (header, top-left): a small tilted Santa hat drawn inline, so no image is
+# fetched and it works in both themes. Decorative: aria-hidden, and the site.css print rule drops it.
+NY_HAT = ('<svg class="ny-hat" viewBox="0 0 44 36" aria-hidden="true" focusable="false">'
+          '<path d="M7 27 C7 13 18 4 32 7 C28 11 25 17 25 24 Z" fill="#e03131"/>'
+          '<rect x="4" y="24" width="26" height="9" rx="4.5" fill="#fff"/>'
+          '<circle cx="35" cy="7" r="5.5" fill="#fff"/></svg>')
 
 
 def ny_deco(snow: bool = False) -> str:
@@ -353,7 +363,7 @@ def ny_deco(snow: bool = False) -> str:
     out of the reading order and out of the accessibility tree; prefers-reduced-motion drops both (site.css)."""
     out = '<div class="ny-garland" aria-hidden="true"></div>'
     if snow:
-        flakes = "".join(f'<i class="ny-flake" style="left:{x}%;--s:{s}px;--d:{d}s;--t:-{tt}s"></i>'
+        flakes = "".join(f'<i class="ny-flake" style="left:{x}%;--s:{s}px;--d:{d}s;--t:{tt}s"></i>'
                          for x, s, tt, d in NY_FLAKES)
         out += f'<div class="ny-snow" aria-hidden="true">{flakes}</div>'
     return out
@@ -440,8 +450,7 @@ def header(code: str, page: str, t: dict) -> str:
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{rel(code, code, 'index')}">
-      <img class="logo-dark" src="{root}img/logo-dark.svg" width="32" height="32" alt="">
-      <img class="logo-light" src="{root}img/logo-light.svg" width="32" height="32" alt="">
+      <span class="brand-logo">{NY_HAT}<img class="logo-dark" src="{root}img/logo-dark.svg" width="32" height="32" alt=""><img class="logo-light" src="{root}img/logo-light.svg" width="32" height="32" alt=""></span>
       ClipShift
     </a>
     <nav class="links" aria-label="{esc(t['ui']['nav_label'])}">{links}</nav>
@@ -670,7 +679,7 @@ def checkout_deco() -> str:
     """The checkout page is built once for every language (its texts are swapped by script), so the decorations
     cannot go through document(): a light garland over the cards and snow where the offer is. aria-hidden: the
     decorations stay out of the reading order and out of the accessibility tree."""
-    flakes = "".join(f'<i class="ny-flake" style="left:{x}%;--s:{s}px;--d:{d}s;--t:-{tt}s"></i>'
+    flakes = "".join(f'<i class="ny-flake" style="left:{x}%;--s:{s}px;--d:{d}s;--t:{tt}s"></i>'
                      for x, s, tt, d in NY_FLAKES)
     return ('<div class="ny-garland" aria-hidden="true"></div>\n'
             f'<div class="ny-snow" aria-hidden="true">{flakes}</div>\n')

@@ -49,10 +49,10 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
 .lang:hover{color:var(--text)}
 .gold{color:var(--gold-text)}
 .sale::before{content:"🎄 "}
-.ny-garland{position:relative;z-index:2;height:6px;pointer-events:none}
-.ny-garland::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 2.6px at 5% 50%,#ff5a4e 98%,transparent),radial-gradient(circle 2.6px at 16% 50%,#ffd166 98%,transparent),radial-gradient(circle 2.6px at 27% 50%,#58c896 98%,transparent),radial-gradient(circle 2.6px at 38% 50%,#6fb1ff 98%,transparent),radial-gradient(circle 2.6px at 49% 50%,#ff5a4e 98%,transparent),radial-gradient(circle 2.6px at 60% 50%,#ffd166 98%,transparent),radial-gradient(circle 2.6px at 71% 50%,#58c896 98%,transparent),radial-gradient(circle 2.6px at 82% 50%,#6fb1ff 98%,transparent),radial-gradient(circle 2.6px at 93% 50%,#ff5a4e 98%,transparent)}
+.ny-garland{position:relative;z-index:2;height:10px;pointer-events:none}
+.ny-garland::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 4px at 4% 50%,#ff5a4e 98%,transparent),radial-gradient(circle 4px at 12% 50%,#ffd166 98%,transparent),radial-gradient(circle 4px at 20% 50%,#58c896 98%,transparent),radial-gradient(circle 4px at 28% 50%,#6fb1ff 98%,transparent),radial-gradient(circle 4px at 36% 50%,#ff5a4e 98%,transparent),radial-gradient(circle 4px at 44% 50%,#ffd166 98%,transparent),radial-gradient(circle 4px at 52% 50%,#58c896 98%,transparent),radial-gradient(circle 4px at 60% 50%,#6fb1ff 98%,transparent),radial-gradient(circle 4px at 68% 50%,#ff5a4e 98%,transparent),radial-gradient(circle 4px at 76% 50%,#ffd166 98%,transparent),radial-gradient(circle 4px at 84% 50%,#58c896 98%,transparent),radial-gradient(circle 4px at 92% 50%,#6fb1ff 98%,transparent)}
 .ny-snow{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
-.ny-flake{position:absolute;top:-6vh;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.75;box-shadow:0 0 6px rgba(255,255,255,.65);animation:ny-fall var(--d) linear infinite;animation-delay:var(--t)}
+.ny-flake{position:absolute;top:-6vh;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 12px rgba(255,255,255,.9),0 0 24px rgba(200,220,255,.5);animation:ny-fall var(--d) linear infinite;animation-delay:var(--t)}
 @keyframes ny-fall{to{transform:translate3d(3vw,110vh,0)}}
 @media (prefers-reduced-motion:reduce){.ny-snow{display:none}}
 </style>
