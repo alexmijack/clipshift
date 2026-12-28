@@ -505,8 +505,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 def document(code: str, page: str, texts: dict, title: str, desc: str, body: str, ld: list[dict] | None = None) -> str:
     t = texts[code]
     _, _, hl, _, direction = next(x for x in LANGS if x[0] == code)
-    # New Year: a light garland on every page; snow only where the offer is (home, checkout)
-    deco = ny_deco(snow=page == "index")
+    # New Year: the garland and the snow on every page (pure CSS, aria-hidden, reduced-motion drops the snow)
+    deco = ny_deco(snow=True)
     return (f'<!doctype html>\n<html lang="{hl}" dir="{direction}">\n'
             + head(code, page, t, title, desc, ld or [])
             + "\n<body>\n" + header(code, page, t) + deco + f'\n<main id="main">\n{body}\n</main>\n'
