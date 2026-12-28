@@ -349,12 +349,13 @@ NY_FLAKES = ((14, 3, 0, 11), (37, 5, -7, 13), (62, 4, -2, 9), (81, 6, -11, 14), 
 # already there when the page opens. The CSS variable must not gain a second minus sign: --t:--7s is invalid.
 
 
-# The New Year hat on the logo (header, top-left): a small tilted Santa hat drawn inline, so no image is
-# fetched and it works in both themes. Decorative: aria-hidden, and the site.css print rule drops it.
+# The New Year hat on the logo: a small tilted Santa hat drawn inline (no image fetched, both themes),
+# sitting on top of the whole icon, centred (site.css), pom-pom to the left. Decorative: aria-hidden,
+# and the site.css print rule drops it. The path is the hat mirrored (x -> 44 - x) around the middle.
 NY_HAT = ('<svg class="ny-hat" viewBox="0 0 44 36" aria-hidden="true" focusable="false">'
-          '<path d="M7 27 C7 13 18 4 32 7 C28 11 25 17 25 24 Z" fill="#e03131"/>'
-          '<rect x="4" y="24" width="26" height="9" rx="4.5" fill="#fff"/>'
-          '<circle cx="35" cy="7" r="5.5" fill="#fff"/></svg>')
+          '<path d="M37 27 C37 13 26 4 12 7 C16 11 19 17 19 24 Z" fill="#e03131"/>'
+          '<rect x="14" y="24" width="26" height="9" rx="4.5" fill="#fff"/>'
+          '<circle cx="9" cy="7" r="5.5" fill="#fff"/></svg>')
 
 
 def ny_deco(snow: bool = False) -> str:
