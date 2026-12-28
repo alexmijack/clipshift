@@ -342,6 +342,23 @@ def md_block(md: str) -> str:
 # ===================================================================== shell
 
 
+NY_FLAKES = ((14, 3, 0, 11), (37, 5, -7, 13), (62, 4, -2, 9), (81, 6, -11, 14), (8, 4, -4, 10),
+             (26, 3, -9, 12), (48, 5, -13, 15), (70, 3, -6, 9), (90, 4, -10, 11), (18, 6, -15, 14),
+             (56, 3, -1, 12), (33, 4, -14, 10), (75, 5, -8, 13), (95, 3, -12, 11))
+
+
+def ny_deco(snow: bool = False) -> str:
+    """Pure-CSS New Year decorations (no images, no scripts, nothing outside the page): the garland hangs under
+    the header on every page, the snow drifts only where the offer is. aria-hidden: the decorations must stay
+    out of the reading order and out of the accessibility tree; prefers-reduced-motion drops both (site.css)."""
+    out = '<div class="ny-garland" aria-hidden="true"></div>'
+    if snow:
+        flakes = "".join(f'<i class="ny-flake" style="left:{x}%;--s:{s}px;--d:{d}s;--t:-{tt}s"></i>'
+                         for x, s, tt, d in NY_FLAKES)
+        out += f'<div class="ny-snow" aria-hidden="true">{flakes}</div>'
+    return out
+
+
 # Google's proof that we own the site (branding check): the file and the home page's meta tag must both stay
 GOOGLE_FILE = "google182e06ea924d62bd.html"
 GOOGLE_META = '\n<meta name="google-site-verification" content="iOInMi9T_bFTHisYL5jzp2Wgl0TOkQDsVzai_t736vk" />'
@@ -479,9 +496,11 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 def document(code: str, page: str, texts: dict, title: str, desc: str, body: str, ld: list[dict] | None = None) -> str:
     t = texts[code]
     _, _, hl, _, direction = next(x for x in LANGS if x[0] == code)
+    # New Year: a light garland on every page; snow only where the offer is (home, checkout)
+    deco = ny_deco(snow=page == "index")
     return (f'<!doctype html>\n<html lang="{hl}" dir="{direction}">\n'
             + head(code, page, t, title, desc, ld or [])
-            + "\n<body>\n" + header(code, page, t) + f'\n<main id="main">\n{body}\n</main>\n'
+            + "\n<body>\n" + header(code, page, t) + deco + f'\n<main id="main">\n{body}\n</main>\n'
             + footer(code, t) + "\n" + script(code, page, texts) + "\n</body>\n</html>\n")
 
 
@@ -645,6 +664,16 @@ def compare(code: str, t: dict) -> str:
   <p class="muted small">{esc(k['note'])}</p>
   <details class="more small"><summary>{esc(fill(k['sources'], {'n': len(COMPARE_SOURCES)}))}</summary><ul class="sources">{src}</ul></details>
 </section>"""
+
+
+def checkout_deco() -> str:
+    """The checkout page is built once for every language (its texts are swapped by script), so the decorations
+    cannot go through document(): a light garland over the cards and snow where the offer is. aria-hidden: the
+    decorations stay out of the reading order and out of the accessibility tree."""
+    flakes = "".join(f'<i class="ny-flake" style="left:{x}%;--s:{s}px;--d:{d}s;--t:-{tt}s"></i>'
+                     for x, s, tt, d in NY_FLAKES)
+    return ('<div class="ny-garland" aria-hidden="true"></div>\n'
+            f'<div class="ny-snow" aria-hidden="true">{flakes}</div>\n')
 
 
 def promo_block(code: str, t: dict, h: dict, c: dict) -> str:
@@ -1067,6 +1096,7 @@ def checkout_page() -> str:
     ym_js = YM_SNIPPET.replace("\r\n", "\n").strip()
     h_ym = base64.b64encode(hashlib.sha256(ym_js.encode("utf-8")).digest()).decode()
     page = (HERE / "checkout" / "index.html").read_text(encoding="utf-8").replace("\r\n", "\n")
+    page = page.replace("__DECO__", checkout_deco())
     return (page.replace("__THEME_HASH__", h_theme).replace("__HASH__", h_main).replace("__YM_HASH__", h_ym)
             .replace("__THEME__", theme).replace("__YM_SNIPPET__", ym_js).replace("__SCRIPT__", js))
 

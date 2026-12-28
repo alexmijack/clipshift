@@ -277,7 +277,8 @@ footer a:hover { color: var(--strong); }
 .promo { margin: 0 0 40px; }
 .promo-card { display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: center; justify-content: space-between; padding: 24px 28px; border-radius: 18px; border: 1px solid rgba(212, 174, 92, 0.6); background: linear-gradient(120deg, rgba(212, 174, 92, 0.22), rgba(31, 111, 229, 0.10)); }
 .promo-main { flex: 1 1 420px; min-width: 0; display: grid; gap: 8px; }
-.promo-badge { justify-self: start; display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #b3261e; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.promo-badge { justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 10px; border-radius: 999px; background: #b3261e; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.promo-badge::before { content: "🎄"; font-size: 14px; line-height: 1; }
 .promo-main h2 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; }
 .promo-main p { margin: 0; color: var(--muted); }
 .promo-buy { flex: 0 1 auto; display: grid; gap: 8px; justify-items: start; }
@@ -287,3 +288,20 @@ footer a:hover { color: var(--strong); }
 .promo-per { color: var(--muted); font-size: 1rem; }
 .promo-note { margin: 0; color: var(--muted); font-size: 13px; max-width: 22rem; }
 @media (max-width: 640px) { .promo-card { padding: 20px; } .promo-buy { width: 100%; } }
+
+/* ---- New Year decorations (build.py: .ny-garland on every page, .ny-snow on home / checkout).
+   Pure CSS, no images, nothing outside the page; aria-hidden in the markup. prefers-reduced-motion
+   drops both entirely: a moving overlay is not something an animation may force on anybody. */
+.ny-garland { position: relative; z-index: 2; height: 6px; pointer-events: none; }
+.ny-garland::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(circle 2.6px at 5% 50%, #ff5a4e 98%, transparent), radial-gradient(circle 2.6px at 16% 50%, #ffd166 98%, transparent),
+  radial-gradient(circle 2.6px at 27% 50%, #58c896 98%, transparent), radial-gradient(circle 2.6px at 38% 50%, #6fb1ff 98%, transparent),
+  radial-gradient(circle 2.6px at 49% 50%, #ff5a4e 98%, transparent), radial-gradient(circle 2.6px at 60% 50%, #ffd166 98%, transparent),
+  radial-gradient(circle 2.6px at 71% 50%, #58c896 98%, transparent), radial-gradient(circle 2.6px at 82% 50%, #6fb1ff 98%, transparent),
+  radial-gradient(circle 2.6px at 93% 50%, #ff5a4e 98%, transparent); }
+.ny-snow { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+.ny-flake { position: absolute; top: -6vh; width: var(--s); height: var(--s); border-radius: 50%; background: #fff;
+  opacity: 0.75; box-shadow: 0 0 6px rgba(255, 255, 255, 0.65); animation: ny-fall var(--d) linear infinite; animation-delay: var(--t); }
+@keyframes ny-fall { to { transform: translate3d(3vw, 110vh, 0); } }
+@media (prefers-reduced-motion: reduce) { .ny-snow { display: none; } }
+@media print { .ny-garland, .ny-snow { display: none; } }
