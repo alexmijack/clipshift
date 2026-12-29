@@ -29,6 +29,7 @@
   "common": {
     "download_btn": "Скачать для Windows",
     "download_sub": "Бесплатно · {size} МБ · версия {version}",
+    "download_unix_btn": "macOS и Linux",
     "new": "Новое",
     "english_binding": "Полный текст ниже на английском, и действует именно английский текст.",
     "stars": "звёзд на GitHub",

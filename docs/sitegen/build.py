@@ -541,8 +541,12 @@ def idea_url() -> str:
 def download_button(code: str, t: dict, big: bool = True) -> str:
     c = t["common"]
     sub = fill(c["download_sub"], ctx_for(code))
+    # A second button right next to the Windows one: macOS and Linux install through install.sh (one
+    # command), not a Windows installer — without it, users on those systems find no download on the site.
+    unix = (f'<a class="btn{" big" if big else ""}" href="{INSTALL_SH_URL}">{icon("terminal")}'
+            f'<span class="t">{esc(c["download_unix_btn"])}<small>install.sh</small></span></a>')
     return (f'<a class="btn primary{" big" if big else ""}" href="{SETUP_URL}">{icon("windows")}'
-            f'<span class="t">{esc(c["download_btn"])}<small>{esc(sub)}</small></span></a>')
+            f'<span class="t">{esc(c["download_btn"])}<small>{esc(sub)}</small></span></a>' + unix)
 
 
 def webp_size(path: Path) -> tuple[int, int]:

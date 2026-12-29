@@ -29,6 +29,7 @@
   "common": {
     "download_btn": "Windows için indir",
     "download_sub": "Ücretsiz · {size} MB · sürüm {version}",
+    "download_unix_btn": "macOS ve Linux",
     "new": "Yeni",
     "english_binding": "Aşağıdaki tam metin İngilizcedir ve geçerli olan İngilizce metindir.",
     "stars": "GitHub yıldızı",

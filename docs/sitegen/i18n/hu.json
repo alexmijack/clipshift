@@ -29,6 +29,7 @@
   "common": {
     "download_btn": "Letöltés Windowsra",
     "download_sub": "Ingyenes · {size} MB · {version} verzió",
+    "download_unix_btn": "macOS és Linux",
     "new": "Új",
     "english_binding": "Az alábbi teljes szöveg angol nyelvű, és az angol szöveg az irányadó.",
     "stars": "GitHub-csillag",
