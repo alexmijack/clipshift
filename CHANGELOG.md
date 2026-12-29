@@ -209,7 +209,7 @@ ClipShift jest: nowa nazwa, nowe logo CS, plan Free i plan Pro z kluczami licenc
 </details>
 
 ## [1.2.123] - 2026-12-23
-You can now give SharkyClips your own written style guide. With "My style" on, titles, descriptions, hashtags, tags, the hook and the end question follow it, and they still only say what really happened.
+You can now give ClipShift your own written style guide. With "My style" on, titles, descriptions, hashtags, tags, the hook and the end question follow it, and they still only say what really happened.
 
 ### New
 - **My style** in Settings: upload your style guide as a .md or .txt file. You see what was read from it (title rules, game labels, fixed hashtags, your social links, examples) and it is saved only when you agree. One switch turns it on or off.
@@ -227,7 +227,7 @@ You can now give SharkyClips your own written style guide. With "My style" on, t
 <!-- lang:tr -->
 **Türkçe**
 
-Artık SharkyClips'e kendi yazdığınız stil rehberini verebilirsiniz. "Benim tarzım" açıkken başlıklar, açıklamalar, hashtag'ler, etiketler, kanca ve son soru ona göre yazılır ve yine yalnızca gerçekten olanı söyler.
+Artık ClipShift'e kendi yazdığınız stil rehberini verebilirsiniz. "Benim tarzım" açıkken başlıklar, açıklamalar, hashtag'ler, etiketler, kanca ve son soru ona göre yazılır ve yine yalnızca gerçekten olanı söyler.
 
 ### Yeni
 - Ayarlar'da **Benim tarzım**: stil rehberinizi .md veya .txt dosyası olarak yükleyin. Dosyadan ne okunduğunu (başlık kuralları, oyun etiketleri, sabit hashtag'ler, sosyal medya bağlantılarınız, örnekler) görürsünüz; yalnızca siz onaylayınca kaydedilir. Tek bir anahtar açar ya da kapatır.
@@ -245,7 +245,7 @@ Artık SharkyClips'e kendi yazdığınız stil rehberini verebilirsiniz. "Benim 
 <details><summary>Español</summary>
 
 <!-- lang:es -->
-Ahora puedes darle a SharkyClips tu propia guía de estilo escrita. Con "Mi estilo" activado, los títulos, descripciones, hashtags, etiquetas, el gancho y la pregunta final la siguen, y solo dicen lo que de verdad pasó.
+Ahora puedes darle a ClipShift tu propia guía de estilo escrita. Con "Mi estilo" activado, los títulos, descripciones, hashtags, etiquetas, el gancho y la pregunta final la siguen, y solo dicen lo que de verdad pasó.
 
 ### Nuevo
 - **Mi estilo** en Ajustes: sube tu guía de estilo como archivo .md o .txt. Ves lo que se leyó (reglas de títulos, etiquetas del juego, hashtags fijos, tus redes, ejemplos) y solo se guarda cuando tú aceptas. Un solo interruptor lo activa o lo apaga.
@@ -265,7 +265,7 @@ Ahora puedes darle a SharkyClips tu propia guía de estilo escrita. Con "Mi esti
 <details><summary>Português</summary>
 
 <!-- lang:pt -->
-Agora você pode dar ao SharkyClips o seu próprio guia de estilo escrito. Com "Meu estilo" ligado, títulos, descrições, hashtags, tags, o gancho e a pergunta final passam a segui-lo e continuam dizendo só o que realmente aconteceu.
+Agora você pode dar ao ClipShift o seu próprio guia de estilo escrito. Com "Meu estilo" ligado, títulos, descrições, hashtags, tags, o gancho e a pergunta final passam a segui-lo e continuam dizendo só o que realmente aconteceu.
 
 ### Novo
 - **Meu estilo** nas Configurações: envie seu guia de estilo como arquivo .md ou .txt. Você vê o que foi lido (regras de títulos, etiquetas do jogo, hashtags fixas, suas redes, exemplos) e ele só é salvo quando você concorda. Um único botão liga ou desliga.
@@ -285,7 +285,7 @@ Agora você pode dar ao SharkyClips o seu próprio guia de estilo escrito. Com "
 <details><summary>Deutsch</summary>
 
 <!-- lang:de -->
-Du kannst SharkyClips jetzt deinen eigenen schriftlichen Stilleitfaden geben. Mit "Mein Stil" folgen Titel, Beschreibungen, Hashtags, Tags, der Hook und die Schlussfrage ihm und sagen trotzdem nur, was wirklich passiert ist.
+Du kannst ClipShift jetzt deinen eigenen schriftlichen Stilleitfaden geben. Mit "Mein Stil" folgen Titel, Beschreibungen, Hashtags, Tags, der Hook und die Schlussfrage ihm und sagen trotzdem nur, was wirklich passiert ist.
 
 ### Neu
 - **Mein Stil** in den Einstellungen: Lade deinen Stilleitfaden als .md- oder .txt-Datei hoch. Du siehst, was gelesen wurde (Titelregeln, Spiel-Labels, feste Hashtags, deine Social-Links, Beispiele), und gespeichert wird erst, wenn du zustimmst. Ein Schalter macht es an oder aus.
@@ -305,7 +305,7 @@ Du kannst SharkyClips jetzt deinen eigenen schriftlichen Stilleitfaden geben. Mi
 <details><summary>Français</summary>
 
 <!-- lang:fr -->
-Vous pouvez maintenant donner à SharkyClips votre propre guide de style écrit. Avec « Mon style » activé, les titres, descriptions, hashtags, tags, l'accroche et la question finale le suivent, et ils ne disent toujours que ce qui s'est vraiment passé.
+Vous pouvez maintenant donner à ClipShift votre propre guide de style écrit. Avec « Mon style » activé, les titres, descriptions, hashtags, tags, l'accroche et la question finale le suivent, et ils ne disent toujours que ce qui s'est vraiment passé.
 
 ### Nouveau
 - **Mon style** dans les Réglages : importez votre guide de style en fichier .md ou .txt. Vous voyez ce qui a été lu (règles des titres, étiquettes du jeu, hashtags fixes, vos réseaux, exemples) et il n'est enregistré que si vous êtes d'accord. Un seul interrupteur l'active ou le coupe.
@@ -325,7 +325,7 @@ Vous pouvez maintenant donner à SharkyClips votre propre guide de style écrit.
 <details><summary>Magyar</summary>
 
 <!-- lang:hu -->
-Mostantól megadhatod a SharkyClipsnek a saját írott stílusútmutatódat. Ha "A stílusom" be van kapcsolva, a címek, leírások, hashtagek, címkék, a horog és a záró kérdés ezt követik, és továbbra is csak azt mondják, ami tényleg történt.
+Mostantól megadhatod a ClipShiftnek a saját írott stílusútmutatódat. Ha "A stílusom" be van kapcsolva, a címek, leírások, hashtagek, címkék, a horog és a záró kérdés ezt követik, és továbbra is csak azt mondják, ami tényleg történt.
 
 ### Új
 - **A stílusom** a Beállításokban: töltsd fel a stílusútmutatódat .md vagy .txt fájlként. Látod, mit olvastunk ki belőle (címszabályok, játékcímkék, állandó hashtagek, közösségi linkjeid, példák), és csak akkor mentjük, ha jóváhagyod. Egy kapcsoló be- vagy kikapcsolja.
@@ -345,7 +345,7 @@ Mostantól megadhatod a SharkyClipsnek a saját írott stílusútmutatódat. Ha 
 <details><summary>Русский</summary>
 
 <!-- lang:ru -->
-Теперь можно дать SharkyClips своё собственное руководство по стилю. Когда «Мой стиль» включён, названия, описания, хештеги, теги, хук и финальный вопрос пишутся по нему и по-прежнему говорят только о том, что было на самом деле.
+Теперь можно дать ClipShift своё собственное руководство по стилю. Когда «Мой стиль» включён, названия, описания, хештеги, теги, хук и финальный вопрос пишутся по нему и по-прежнему говорят только о том, что было на самом деле.
 
 ### Новое
 - **Мой стиль** в настройках: загрузите своё руководство по стилю файлом .md или .txt. Вы видите, что из него прочитано (правила названий, метки игр, постоянные хештеги, ваши соцсети, примеры), и оно сохраняется, только когда вы согласны. Один переключатель включает или выключает его.
@@ -365,7 +365,7 @@ Mostantól megadhatod a SharkyClipsnek a saját írott stílusútmutatódat. Ha 
 <details><summary>العربية</summary>
 
 <!-- lang:ar -->
-يمكنك الآن أن تعطي SharkyClips دليل الأسلوب الذي كتبته بنفسك. عند تفعيل "أسلوبي" تتبعه العناوين والأوصاف والوسوم والكلمات المفتاحية والجملة الافتتاحية والسؤال الأخير، وتبقى تقول فقط ما حدث فعلًا.
+يمكنك الآن أن تعطي ClipShift دليل الأسلوب الذي كتبته بنفسك. عند تفعيل "أسلوبي" تتبعه العناوين والأوصاف والوسوم والكلمات المفتاحية والجملة الافتتاحية والسؤال الأخير، وتبقى تقول فقط ما حدث فعلًا.
 
 ### جديد
 - **أسلوبي** في الإعدادات: ارفع دليل أسلوبك كملف .md أو .txt. ترى ما قُرئ منه (قواعد العناوين، أسماء الألعاب، الوسوم الثابتة، روابط حساباتك، الأمثلة) ولا يُحفظ إلا عندما توافق. مفتاح واحد يفعّله أو يوقفه.
@@ -385,7 +385,7 @@ Mostantól megadhatod a SharkyClipsnek a saját írott stílusútmutatódat. Ha 
 <details><summary>中文</summary>
 
 <!-- lang:zh -->
-现在你可以把自己写的风格指南交给 SharkyClips。打开"我的风格"后，标题、简介、话题标签、标签、开头钩子和结尾问题都会按它来写，而且仍然只说真正发生的事。
+现在你可以把自己写的风格指南交给 ClipShift。打开"我的风格"后，标题、简介、话题标签、标签、开头钩子和结尾问题都会按它来写，而且仍然只说真正发生的事。
 
 ### 新功能
 - 设置里的**我的风格**：把你的风格指南作为 .md 或 .txt 文件上传。你会看到从中读到了什么（标题规则、游戏标记、固定话题标签、你的社交链接、示例），只有你同意后才会保存。一个开关就能打开或关闭。
@@ -405,7 +405,7 @@ Mostantól megadhatod a SharkyClipsnek a saját írott stílusútmutatódat. Ha 
 <details><summary>日本語</summary>
 
 <!-- lang:ja -->
-自分で書いたスタイルガイドを SharkyClips に渡せるようになりました。「マイスタイル」をオンにすると、タイトル、説明、ハッシュタグ、タグ、冒頭のフック、最後の質問がそれに沿って書かれ、実際に起きたことだけを伝えます。
+自分で書いたスタイルガイドを ClipShift に渡せるようになりました。「マイスタイル」をオンにすると、タイトル、説明、ハッシュタグ、タグ、冒頭のフック、最後の質問がそれに沿って書かれ、実際に起きたことだけを伝えます。
 
 ### 新機能
 - 設定の**マイスタイル**：スタイルガイドを .md または .txt ファイルでアップロードします。読み取った内容（タイトルのルール、ゲーム名ラベル、固定ハッシュタグ、SNS リンク、例）が表示され、あなたが同意したときだけ保存されます。スイッチ 1 つでオン・オフできます。
@@ -425,7 +425,7 @@ Mostantól megadhatod a SharkyClipsnek a saját írott stílusútmutatódat. Ha 
 <details><summary>Polski</summary>
 
 <!-- lang:pl -->
-Możesz teraz dać SharkyClips własny, spisany przewodnik stylu. Gdy „Mój styl” jest włączony, tytuły, opisy, hashtagi, tagi, haczyk i pytanie na końcu trzymają się go i dalej mówią tylko o tym, co naprawdę się stało.
+Możesz teraz dać ClipShift własny, spisany przewodnik stylu. Gdy „Mój styl” jest włączony, tytuły, opisy, hashtagi, tagi, haczyk i pytanie na końcu trzymają się go i dalej mówią tylko o tym, co naprawdę się stało.
 
 ### Nowości
 - **Mój styl** w Ustawieniach: wgraj swój przewodnik stylu jako plik .md lub .txt. Widzisz, co z niego odczytano (zasady tytułów, etykiety gier, stałe hashtagi, Twoje linki do social mediów, przykłady), a zapis następuje dopiero po Twojej zgodzie. Jeden przełącznik go włącza lub wyłącza.
