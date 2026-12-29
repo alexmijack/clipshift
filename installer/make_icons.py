@@ -258,7 +258,7 @@ def site_icons(site: Path) -> None:
     write(site / "img" / "logo-dark.svg", svg("dark"))
     write(site / "img" / "logo-light.svg", svg("light"))
     render(48).save(site / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
-                    append_images=[render(16), render(32)])
+                    append_images=[render(16), render(32)], bitmap_format="bmp")
     render(180).save(site / "apple-touch-icon.png", optimize=True)
     render(512).save(site / "img" / "icon-512.png", optimize=True)
 
@@ -292,7 +292,7 @@ def main() -> None:
     render(256).save(out / "clipshift.ico", sizes=[(s, s) for s in ico_sizes],
                      append_images=[render(s) for s in ico_sizes[:-1]])
     render(48).save(pub / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
-                    append_images=[render(16), render(32)])
+                    append_images=[render(16), render(32)], bitmap_format="bmp")
     render(1024, margin=0.09).save(out / "clipshift.icns")  # macOS: Pillow writes every icns size
     # legacy file names: copies of the same CS mark, so old links and scripts never show a shark
     render(512).save(out / "sharkyclips.png")

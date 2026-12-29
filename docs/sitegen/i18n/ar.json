@@ -29,7 +29,8 @@
   "common": {
     "download_btn": "تنزيل لنظام Windows",
     "download_sub": "مجاني · {size} ميغابايت · الإصدار {version}",
-    "download_unix_btn": "macOS وLinux",
+    "download_mac_btn": "macOS",
+    "download_linux_btn": "Linux",
     "new": "جديد",
     "english_binding": "النص الكامل أدناه بالإنجليزية، والنص الإنجليزي هو المعتمد.",
     "stars": "نجوم GitHub",

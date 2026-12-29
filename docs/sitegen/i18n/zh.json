@@ -29,7 +29,8 @@
   "common": {
     "download_btn": "下载 Windows 版",
     "download_sub": "免费 · {size} MB · 版本 {version}",
-    "download_unix_btn": "macOS 和 Linux",
+    "download_mac_btn": "macOS",
+    "download_linux_btn": "Linux",
     "new": "新",
     "english_binding": "下面的完整文本为英文，以英文文本为准。",
     "stars": "GitHub 星标",

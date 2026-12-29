@@ -206,6 +206,7 @@ ICONS = {
     "shield": '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     "windows": '<path d="M3 5.5 10.5 4.5v7H3zM12 4.3 21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/>',
+    "apple": '<path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>',
     "check": '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     "arrow": '<path d="M4 12h15m0 0-6-6m6 6-6 6"/>',
@@ -216,7 +217,7 @@ ICONS = {
 
 def icon(name: str, cls: str = "") -> str:
     c = f' class="{cls}"' if cls else ""
-    fill = (' fill="currentColor" stroke="none"' if name == "windows"
+    fill = (' fill="currentColor" stroke="none"' if name in ("windows", "apple")
             else ' fill="none" stroke="currentColor"')
     return (f'<svg{c} viewBox="0 0 24 24" aria-hidden="true" focusable="false"{fill} stroke-width="1.9" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
@@ -410,7 +411,7 @@ def head(code: str, page: str, t: dict, title: str, desc: str, extra_ld: list[di
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
-<link rel="icon" href="{root}favicon.ico" sizes="48x48">
+<link rel="icon" href="{root}favicon.ico?v={VERSION}" sizes="16x16 32x32 48x48">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="preload" href="{root}fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -541,11 +542,15 @@ def idea_url() -> str:
 def download_button(code: str, t: dict, big: bool = True) -> str:
     c = t["common"]
     sub = fill(c["download_sub"], ctx_for(code))
-    # A second button right next to the Windows one: macOS and Linux install through install.sh (one
-    # command), not a Windows installer — without it, users on those systems find no download on the site.
-    unix = (f'<a class="btn{" big" if big else ""}" href="{INSTALL_SH_URL}">{icon("terminal")}'
-            f'<span class="t">{esc(c["download_unix_btn"])}<small>install.sh</small></span></a>')
-    return (f'<a class="btn primary{" big" if big else ""}" href="{SETUP_URL}">{icon("windows")}'
+    # Two separate buttons for macOS and Linux next to the Windows one. Both systems install through
+    # the same install.sh (the script detects the OS itself and installs the right things), so both
+    # point at that one asset — but each visitor sees the button for their own system.
+    size = " big" if big else ""
+    unix = (f'<a class="btn{size}" href="{INSTALL_SH_URL}">{icon("apple")}'
+            f'<span class="t">{esc(c["download_mac_btn"])}<small>install.sh</small></span></a>'
+            f'<a class="btn{size}" href="{INSTALL_SH_URL}">{icon("terminal")}'
+            f'<span class="t">{esc(c["download_linux_btn"])}<small>install.sh</small></span></a>')
+    return (f'<a class="btn primary{size}" href="{SETUP_URL}">{icon("windows")}'
             f'<span class="t">{esc(c["download_btn"])}<small>{esc(sub)}</small></span></a>' + unix)
 
 

@@ -29,7 +29,8 @@
   "common": {
     "download_btn": "Windows 版をダウンロード",
     "download_sub": "無料 · {size} MB · バージョン {version}",
-    "download_unix_btn": "macOS と Linux",
+    "download_mac_btn": "macOS",
+    "download_linux_btn": "Linux",
     "new": "新機能",
     "english_binding": "以下の全文は英語で、英語の文章が正式なものです。",
     "stars": "GitHub スター",

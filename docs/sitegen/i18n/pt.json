@@ -29,7 +29,8 @@
   "common": {
     "download_btn": "Baixar para Windows",
     "download_sub": "Grátis · {size} MB · versão {version}",
-    "download_unix_btn": "macOS e Linux",
+    "download_mac_btn": "macOS",
+    "download_linux_btn": "Linux",
     "new": "Novo",
     "english_binding": "O texto completo abaixo está em inglês, e o texto em inglês é o que vale.",
     "stars": "estrelas no GitHub",
