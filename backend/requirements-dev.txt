@@ -1,12 +1,12 @@
 # Development / CI only (not needed to use SharkyClips).
 pytest>=9.2.0
-pytest-xdist>=3.8.0     # 1.2.75: parallel tests (pytest -n auto), docs/test-speed.md
-ruff>=0.17.6
+pytest-xdist>=3.9.0     # 1.2.75: parallel tests (pytest -n auto), docs/test-speed.md
+ruff>=0.17.8
 httpx>=0.29.0          # FastAPI TestClient
 lxml>=6.2.1             # tests: DTD validation of the editor timelines (FCPXML)
 pillow>=13.0.0         # installer/make_icons.py
-shellcheck-py>=0.11.0.1   # lint the macOS scripts
+shellcheck-py>=0.12.0.1   # lint the macOS scripts
 # Security floors for indirect dependencies of httpx (same as backend/requirements.txt, OSV-Scanner)
 anyio>=4.16.0
 certifi>=2026.11.20
-idna>=3.20
+idna>=3.22
