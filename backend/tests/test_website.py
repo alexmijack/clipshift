@@ -192,6 +192,23 @@ def test_comparison_table_is_dated_and_sourced(site):
                              "https://streamladder.com/", "https://www.streamladder.com/")) and f'href="{u}"' in table
 
 
+def test_russian_cloud_competitors_table_is_dated_and_sourced(site):
+    mod, out = site
+    home = (out / "index.html").read_text(encoding="utf-8")
+    table = home[home.index('id="compare-ru"'):home.index("</section>", home.index('id="compare-ru"'))]
+    for name in ("ClipShift", "Klipni", "EZcut", "MnogoReels", "Shortsmaker"):
+        assert f'<th scope="col">{name}</th>' in table
+    assert "30 December 2026" in table and table.count("<tr>") == 1 + 7
+    for row in ("Price and payment from Russia", "Watermark", "Limits", "Where the video is processed",
+                "Platforms and sources", "Autopilot and publishing", "Who it is for"):
+        assert f'<th scope="row">{row}</th>' in table
+    for u in mod.COMPARE_RU_SOURCES:
+        assert u.startswith(("https://clipni.ru/", "https://ezcut.ai/", "https://mnogo-reels.ru/",
+                             "https://shortsmaker.ru/")) and f'href="{u}"' in table
+    ru = (out / "ru" / "index.html").read_text(encoding="utf-8")
+    assert '<th scope="col">Клипни</th>' in ru
+
+
 def test_youtube_section_stays_on_the_home_page_collapsed(site):
     mod, out = site
     home = (out / "index.html").read_text(encoding="utf-8")

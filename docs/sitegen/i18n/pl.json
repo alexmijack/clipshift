@@ -281,6 +281,71 @@
     "note": "„Nie podano” oznacza, że nie znaleźliśmy tego na ich oficjalnych stronach. Coś jest błędne lub nieaktualne? Napisz do nas na stronie kontaktowej, a poprawimy to.",
     "sources": "Źródła ({n} oficjalnych stron)"
   },
+  "compare_ru": {
+    "h": "ClipShift a rosyjskie usługi w chmurze",
+    "lead": "Rosyjskojęzyczne usługi w chmurze z płatnością z Rosji; dane z ich oficjalnych stron, sprawdzone {date}. Ceny w rublach lub dolarach, jak na ich stronach; plany się zmieniają, więc zajrzyj na nie przed decyzją.",
+    "corner": "Cecha",
+    "rows": [
+      [
+        "Cena i płatność z Rosji",
+        "Bezpłatnie (open source, MIT); Pro — 499 ₽/mies. w promocji, zwykle 1 200 ₽, bez automatycznego odnowienia; Robokassa (Rosja), Paddle (świat)",
+        "990 ₽/30 dni — 60 godz. wideo; 2 490 ₽ — 250 godz.; 5 600 ₽ — 700 godz.; +10 godz. — 390 ₽; karta lub SBP przez YooKassa, jednorazowo, bez automatycznego odnowienia",
+        "Bezpłatnie 60 min/mies.; 15 $/mies. — 700 min, 25 $/mies. — 900 min, 70 $/mies. — 1 800 min; płatność rosyjską kartą nie podano",
+        "Bezpłatnie 30 kredytów; 1 490 ₽/mies. — 100 kredytów; 4 900 ₽/mies. — 500; 29 400 ₽/rok — 5 000 kredytów/mies.; Mir, Visa i Mastercard rosyjskich banków, automatyczne odnowienie",
+        "10 ₽ za klip + ~23 ₽ za godzinę analizy; bez subskrypcji; 100 ₽ dla nowych; Robokassa"
+      ],
+      [
+        "Znak wodny",
+        "Nigdy — ani w wersji darmowej, ani w Pro",
+        "Nie podano na stronie",
+        "W planie darmowym (720p)",
+        "W planie darmowym; w płatnych można wyłączyć",
+        "Nie"
+      ],
+      [
+        "Limity",
+        "Darmowo: 1 render dziennie, 1080p, 1 marka. Pro: nielimitowane rendery, GPU, wiele marek, XML Premiere/DaVinci, CLI",
+        "Godziny wideo źródłowego: 60 / 250 / 700 na 30 dni; poprawki bezpłatne; niewykorzystane godziny przechodzą przy odnowieniu",
+        "60 minut wideo źródłowego miesięcznie bezpłatnie; 1 zadanie naraz; klipy przechowywane 3 dni",
+        "1 kredyt = 1 minuta wybranego fragmentu (zaokrąglane w górę); plan darmowy: wysyłka do 500 MB, przechowywanie 30 dni",
+        "Tylko mowa rosyjska; wideo 5 min–3 godz., plik do 5 GB; klipy 25–60 s; saldo nie wygasa"
+      ],
+      [
+        "Gdzie przetwarzane jest wideo",
+        "Na Twoim PC: wideo nie trafia do chmury",
+        "W chmurze",
+        "W chmurze",
+        "W chmurze",
+        "W chmurze"
+      ],
+      [
+        "Platformy i źródła",
+        "Twitch, YouTube, Kick i dowolny plik wideo",
+        "Twitch, Kick, VK Video Live, Rutube, YouTube; wysyłanie pliku",
+        "YouTube, Twitch, Kick, Google Drive, Dropbox; plik do 1 godz.",
+        "Plik lub link (YouTube i inne), podcasty, wideo z telefonu",
+        "YouTube, publiczne nagrania Twitch, MP4/MOV"
+      ],
+      [
+        "Autopilot i publikacja",
+        "Cięcie uruchamiasz ręcznie na swoim PC; udostępnianie w sieciach jest w aplikacji",
+        "Autopilot dla 1–3 kanałów: klipy po transmisji, tytuły, opisy, publikacja w Shorts, TikTok i Telegramie",
+        "Cięcie na żywo z transmisji Kick/Twitch przez rozszerzenie Chrome; klipy trafiają do konta",
+        "Automatyczny import i publikacja, harmonogram, publikacja w YouTube, TikTok, Instagram i Pinterest",
+        "Nie podano: najlepsze momenty wybierasz ręcznie"
+      ],
+      [
+        "Dla kogo",
+        "Streamerzy i klipowicze, którym zależy na prywatności, nielimitowanych renderach i pracy offline",
+        "Streamerzy Twitch, Kick, VK Video Live, Rutube i YouTube",
+        "Streamerzy Kick/Twitch i twórcy YouTube",
+        "Podcasty, blogerzy, media i zespoły",
+        "Rosyjskojęzyczne podcasty, transmisje i wideo"
+      ]
+    ],
+    "note": "„Nie podano” oznacza, że nie znaleźliśmy tego na ich oficjalnych stronach. Coś błędnego lub nieaktualnego? Napisz przez stronę kontaktu, poprawimy.",
+    "sources": "Źródła ({n} oficjalnych stron)"
+  },
   "features": {
     "title": "Funkcje: ClipShift, darmowe narzędzie do klipów z transmisji",
     "desc": "Wszystko, co robi ClipShift: znajdowanie najlepszych momentów, dane meczu z League of Legends, Szybki wybór, oś czasu meczu, wypikowane przekleństwa, napisy, jedno Udostępnij dla YouTube, TikToka i Reels, naturalne tytuły i 12 języków.",

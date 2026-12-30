@@ -281,6 +281,71 @@
     "note": "«No indicado» significa que no lo encontramos en sus páginas oficiales. ¿Algo está mal o desactualizado? Escríbenos desde la página de contacto y lo corregimos.",
     "sources": "Fuentes ({n} páginas oficiales)"
   },
+  "compare_ru": {
+    "h": "ClipShift frente a los servicios en la nube rusos",
+    "lead": "Servicios rusohablantes en la nube con pago desde Rusia; datos de sus webs oficiales, comprobados el {date}. Precios en rublos o dólares, tal como figuran en sus webs; los planes cambian, así que revisa sus páginas antes de decidir.",
+    "corner": "Característica",
+    "rows": [
+      [
+        "Precio y pago desde Rusia",
+        "Gratis (código abierto, MIT); Pro — 499 ₽/mes en promoción, normalmente 1 200 ₽, sin renovación automática; Robokassa (Rusia), Paddle (mundo)",
+        "990 ₽/30 días — 60 h de vídeo; 2 490 ₽ — 250 h; 5 600 ₽ — 700 h; 10 h extra — 390 ₽; tarjeta o SBP vía YooKassa, pago único, sin renovación automática",
+        "Gratis 60 min/mes; $15/mes — 700 min, $25/mes — 900 min, $70/mes — 1 800 min; pago con tarjeta rusa no indicado",
+        "Gratis 30 créditos; 1 490 ₽/mes — 100 créditos; 4 900 ₽/mes — 500; 29 400 ₽/año — 5 000 créditos/mes; Mir, Visa y Mastercard de bancos rusos, renovación automática",
+        "10 ₽ por clip + ~23 ₽ por hora de análisis; sin suscripción; 100 ₽ para nuevos usuarios; Robokassa"
+      ],
+      [
+        "Marca de agua",
+        "Nunca — ni en la versión gratuita ni en Pro",
+        "No indicado en la web",
+        "En el plan gratuito (720p)",
+        "En el plan gratuito; se puede quitar en los planes de pago",
+        "No"
+      ],
+      [
+        "Límites",
+        "Gratis: 1 render al día, 1080p, 1 marca. Pro: renders ilimitados, GPU, varias marcas, XML para Premiere/DaVinci, CLI",
+        "Horas de vídeo original: 60 / 250 / 700 cada 30 días; ediciones gratis; las horas no usadas se acumulan al renovar",
+        "60 minutos de vídeo original al mes gratis; 1 tarea a la vez; los clips se guardan 3 días",
+        "1 crédito = 1 minuto del fragmento elegido (redondeado hacia arriba); plan gratis: subida hasta 500 MB, almacenamiento 30 días",
+        "Solo habla rusa; vídeo de 5 min a 3 h, archivo hasta 5 GB; clips de 25–60 s; el saldo no caduca"
+      ],
+      [
+        "Dónde se procesa el vídeo",
+        "En tu PC: el vídeo no se sube a la nube",
+        "En la nube",
+        "En la nube",
+        "En la nube",
+        "En la nube"
+      ],
+      [
+        "Plataformas y fuentes",
+        "Twitch, YouTube, Kick y cualquier archivo de vídeo",
+        "Twitch, Kick, VK Vídeo Live, Rutube, YouTube; subir archivo",
+        "YouTube, Twitch, Kick, Google Drive, Dropbox; archivo de hasta 1 h",
+        "Archivo o enlace (YouTube y otros), pódcasts, vídeos del móvil",
+        "YouTube, grabaciones públicas de Twitch, MP4/MOV"
+      ],
+      [
+        "Piloto automático y publicación",
+        "El corte se inicia a mano en tu PC; la publicación en redes está integrada en la app",
+        "Piloto automático para 1–3 canales: clips tras el directo, títulos, descripciones, publicación en Shorts, TikTok y Telegram",
+        "Corte en directo de streams de Kick/Twitch con extensión de Chrome; los clips llegan a tu cuenta",
+        "Importación y publicación automáticas, programador, publicación en YouTube, TikTok, Instagram y Pinterest",
+        "No indicado: los momentos destacados se eligen a mano"
+      ],
+      [
+        "Para quién es",
+        "Streamers y clippers que valoran la privacidad, los renders ilimitados y trabajar sin conexión",
+        "Streamers de Twitch, Kick, VK Vídeo Live, Rutube y YouTube",
+        "Streamers de Kick/Twitch y creadores de YouTube",
+        "Pódcasts, blogueros, medios y equipos",
+        "Pódcasts, streams y vídeos en ruso"
+      ]
+    ],
+    "note": "«No indicado» significa que no lo encontramos en sus páginas oficiales. ¿Algo incorrecto o desactualizado? Escríbenos desde la página de contacto y lo corregiremos.",
+    "sources": "Fuentes ({n} páginas oficiales)"
+  },
   "features": {
     "title": "Funciones: ClipShift, el editor gratuito de clips de directos",
     "desc": "Todo lo que hace ClipShift: encuentra los mejores momentos, datos de partida de League of Legends, Selección rápida, una línea de tiempo de la partida, pitidos sobre groserías, subtítulos, un solo Compartir para YouTube, TikTok y Reels, títulos naturales y 12 idiomas.",

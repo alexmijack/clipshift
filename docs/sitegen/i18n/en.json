@@ -281,6 +281,71 @@
     "note": "\"Not stated\" means we did not find it on their official pages. Is something wrong or out of date? Tell us on the contact page and we will fix it.",
     "sources": "Sources ({n} official pages)"
   },
+  "compare_ru": {
+    "h": "ClipShift vs Russian cloud services",
+    "lead": "Russian-language cloud clippers with Russian payment methods, checked on {date}. Prices are in rubles or US dollars as shown on their websites; plans change, so check their pages before you decide.",
+    "corner": "Feature",
+    "rows": [
+      [
+        "Price and payment from Russia",
+        "Free (open source, MIT); Pro — 499 ₽/month promo, usually 1,200 ₽, no auto-renewal; Robokassa (Russia), Paddle (world)",
+        "990 ₽/30 days — 60 h of video; 2,490 ₽ — 250 h; 5,600 ₽ — 700 h; extra 10 h — 390 ₽; card or SBP via YooKassa, one-time, no auto-renewal",
+        "Free 60 min/month; $15/month — 700 min, $25/month — 900 min, $70/month — 1,800 min; Russian card payment not stated",
+        "Free 30 credits; 1,490 ₽/month — 100 credits; 4,900 ₽/month — 500; 29,400 ₽/year — 5,000 credits/month; Mir, Visa, Mastercard of Russian banks, auto-renewal",
+        "10 ₽ per clip + ~23 ₽ per hour of analysis; no subscription; 100 ₽ for new users; Robokassa"
+      ],
+      [
+        "Watermark",
+        "Never — neither in the free version nor in Pro",
+        "Not stated on the website",
+        "On the free plan (720p)",
+        "On the free plan; can be turned off on paid plans",
+        "No"
+      ],
+      [
+        "Limits",
+        "Free: 1 render a day, 1080p, 1 brand. Pro: unlimited renders, GPU, multiple brands, Premiere/DaVinci XML, CLI",
+        "Source-video hours: 60 / 250 / 700 per 30 days; edits are free; unused hours roll over on renewal",
+        "60 source minutes a month free; 1 task at a time; clips are kept for 3 days",
+        "1 credit = 1 minute of the selected segment (rounded up); free plan: uploads up to 500 MB, 30-day storage",
+        "Russian speech only; video 5 min–3 h, file up to 5 GB; clips 25–60 s; balance does not expire"
+      ],
+      [
+        "Where the video is processed",
+        "On your PC: the video is not uploaded to the cloud",
+        "In the cloud",
+        "In the cloud",
+        "In the cloud",
+        "In the cloud"
+      ],
+      [
+        "Platforms and sources",
+        "Twitch, YouTube, Kick and any video file",
+        "Twitch, Kick, VK Video Live, Rutube, YouTube; file upload",
+        "YouTube, Twitch, Kick, Google Drive, Dropbox; file up to 1 h",
+        "File or link (YouTube and others), podcasts, phone videos",
+        "YouTube, public Twitch recordings, MP4/MOV"
+      ],
+      [
+        "Autopilot and publishing",
+        "Clipping is started on your PC by hand; sharing to social networks is built into the app",
+        "Autopilot for 1–3 channels: clips after a stream, titles, descriptions, posting to Shorts, TikTok and Telegram",
+        "Live clipping from Kick/Twitch streams via a Chrome extension; clips arrive in your account",
+        "Auto-import and auto-posting, scheduler, posting to YouTube, TikTok, Instagram and Pinterest",
+        "Not stated: highlights are picked by hand"
+      ],
+      [
+        "Who it is for",
+        "Streamers and clippers who value privacy, unlimited renders and offline work",
+        "Streamers on Twitch, Kick, VK Video Live, Rutube and YouTube",
+        "Kick/Twitch streamers and YouTube creators",
+        "Podcasts, bloggers, media and teams",
+        "Russian-language podcasts, streams and videos"
+      ]
+    ],
+    "note": "“Not stated” means we did not find it on their official pages. Something wrong or outdated? Tell us via the contact page and we will fix it.",
+    "sources": "Sources ({n} official pages)"
+  },
   "features": {
     "title": "Features: ClipShift, the free stream clipper",
     "desc": "Everything ClipShift does: finds highlights, League of Legends match data, Quick pick, a match timeline, swear bleeps, subtitles, one Share for YouTube, TikTok and Reels, natural titles and 12 languages.",

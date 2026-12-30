@@ -76,6 +76,17 @@ COMPARE_SOURCES = [
     "https://www.streamladder.com/clip-editor/word-censoring",
     "https://www.streamladder.com/clip-editor/captions",
 ]
+# Russian-market cloud clippers (home page, second comparison table): official pages, read on this date
+COMPARE_RU_CHECKED = "2026-12-30"
+COMPARE_RU_SOURCES = [
+    "https://clipni.ru/",
+    "https://clipni.ru/tarify/",
+    "https://ezcut.ai/free",
+    "https://ezcut.ai/extension",
+    "https://mnogo-reels.ru/pricing",
+    "https://shortsmaker.ru/about",
+    "https://shortsmaker.ru/ceny",
+]
 
 
 def load_json(p: Path) -> dict:
@@ -686,6 +697,24 @@ def compare(code: str, t: dict) -> str:
 </section>"""
 
 
+def compare_ru(code: str, t: dict) -> str:
+    k = t["compare_ru"]
+    cols = ["ClipShift", "Клипни" if code == "ru" else "Klipni", "EZcut", "MnogoReels", "Shortsmaker"]
+    head_ = "".join(f'<th scope="col">{esc(x)}</th>' for x in cols)
+    rows = "".join(
+        f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(f"<td>{esc(x)}</td>" for x in r[1:]) + "</tr>"
+        for r in k["rows"])
+    src = "".join(f'<li><a href="{u}">{esc(short_url(u))}</a></li>' for u in COMPARE_RU_SOURCES)
+    return f"""<section id="compare-ru" aria-labelledby="cmp-ru-h">
+  <h2 id="cmp-ru-h">{esc(k['h'])}</h2>
+  <p class="lead">{esc(fill(k['lead'], {'date': fmt_date(COMPARE_RU_CHECKED, t)}))}</p>
+  <div class="tablewrap compare" tabindex="0" role="region" aria-label="{esc(k['h'] + ': ' + ', '.join(cols))}"><table>
+    <thead><tr><th scope="col"><span class="vh">{esc(k['corner'])}</span></th>{head_}</tr></thead><tbody>{rows}</tbody></table></div>
+  <p class="muted small">{esc(k['note'])}</p>
+  <details class="more small"><summary>{esc(fill(k['sources'], {'n': len(COMPARE_RU_SOURCES)}))}</summary><ul class="sources">{src}</ul></details>
+</section>"""
+
+
 def checkout_deco() -> str:
     """The checkout page is built once for every language (its texts are swapped by script), so the decorations
     cannot go through document(): a light garland over the cards and snow where the offer is. aria-hidden: the
@@ -759,6 +788,7 @@ def page_index(code: str, texts: dict) -> str:
   <p><a class="btn" href="{c['features']}">{esc(h['all_features'])}</a></p>
 </section>
 {compare(code, t)}
+{compare_ru(code, t)}
 <section id="youtube" aria-labelledby="yt-h">
   <h2 id="yt-h">{esc(h['yt_h'])}</h2>
   <p>{fill(h['yt_short'], c)}</p>

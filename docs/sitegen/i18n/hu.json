@@ -281,6 +281,71 @@
     "note": "A „Nincs feltüntetve” azt jelenti, hogy nem találtuk a hivatalos oldalaikon. Valami hibás vagy elavult? Írj nekünk a kapcsolat oldalon, és javítjuk.",
     "sources": "Források ({n} hivatalos oldal)"
   },
+  "compare_ru": {
+    "h": "A ClipShift és az orosz felhős szolgáltatások",
+    "lead": "Orosz nyelvű felhős szolgáltatások orosz fizetési lehetőséggel; adatok a hivatalos oldalaikról, ellenőrizve: {date}. Az árak rubelben vagy dollárban, ahogy az oldalaikon szerepelnek; a csomagok változnak, döntés előtt nézd meg az oldalaikat.",
+    "corner": "Szempont",
+    "rows": [
+      [
+        "Ár és fizetés Oroszországból",
+        "Ingyenes (nyílt forráskód, MIT); Pro — akciósan 499 ₽/hó, általában 1 200 ₽, automatikus hosszabbítás nélkül; Robokassa (Oroszország), Paddle (világ)",
+        "990 ₽/30 nap — 60 óra videó; 2 490 ₽ — 250 óra; 5 600 ₽ — 700 óra; +10 óra — 390 ₽; kártya vagy SBP a YooKassán át, egyszeri fizetés, automatikus hosszabbítás nélkül",
+        "Ingyenes 60 perc/hó; 15 $/hó — 700 perc, 25 $/hó — 900 perc, 70 $/hó — 1 800 perc; orosz kártyás fizetés nincs megadva",
+        "Ingyenes 30 kredit; 1 490 ₽/hó — 100 kredit; 4 900 ₽/hó — 500; 29 400 ₽/év — 5 000 kredit/hó; orosz bankok Mir, Visa és Mastercard kártyái, automatikus hosszabbítás",
+        "10 ₽ klipenként + ~23 ₽ elemzési óránként; nincs előfizetés; 100 ₽ új felhasználóknak; Robokassa"
+      ],
+      [
+        "Vízjel",
+        "Soha — sem az ingyenes verzióban, sem a Pro-ban",
+        "Az oldalon nincs megadva",
+        "Az ingyenes csomagban (720p)",
+        "Az ingyenes csomagban; fizetős csomagokban kikapcsolható",
+        "Nincs"
+      ],
+      [
+        "Korlátok",
+        "Ingyenes: napi 1 render, 1080p, 1 márka. Pro: korlátlan render, GPU, több márka, Premiere/DaVinci XML, CLI",
+        "Forrásvideó-órák: 60 / 250 / 700 30 naponta; a szerkesztés ingyenes; a fel nem használt órák hosszabbításkor átvihetők",
+        "Havonta 60 perc forrásvideó ingyen; egyszerre 1 feladat; a klipek 3 napig maradnak meg",
+        "1 kredit = a kiválasztott rész 1 perce (felfelé kerekítve); ingyenes csomag: feltöltés 500 MB-ig, 30 napos tárolás",
+        "Csak orosz beszéd; videó 5 perc–3 óra, fájl 5 GB-ig; klipek 25–60 mp; az egyenleg nem jár le"
+      ],
+      [
+        "Hol dolgozzák fel a videót",
+        "A számítógépeden: a videó nem kerül fel a felhőbe",
+        "A felhőben",
+        "A felhőben",
+        "A felhőben",
+        "A felhőben"
+      ],
+      [
+        "Platformok és források",
+        "Twitch, YouTube, Kick és bármilyen videófájl",
+        "Twitch, Kick, VK Video Live, Rutube, YouTube; fájlfeltöltés",
+        "YouTube, Twitch, Kick, Google Drive, Dropbox; fájl legfeljebb 1 óra",
+        "Fájl vagy link (YouTube és mások), podcastok, telefonos videók",
+        "YouTube, nyilvános Twitch-felvételek, MP4/MOV"
+      ],
+      [
+        "Autopilóta és közzététel",
+        "A vágást a számítógépeden kézzel indítod; a közösségi megosztás az alkalmazásban van",
+        "Autopilóta 1–3 csatornához: klipek stream után, címek, leírások, közzététel Shorts, TikTok és Telegram felületére",
+        "Élő vágás Kick/Twitch streamekből Chrome-bővítménnyel; a klipek a fiókodba érkeznek",
+        "Automatikus import és közzététel, ütemező, közzététel YouTube, TikTok, Instagram és Pinterest felületére",
+        "Nincs megadva: a legjobb pillanatokat kézzel választod ki"
+      ],
+      [
+        "Kinek való",
+        "Streamerek és klipperek, akiknek fontos az adatvédelem, a korlátlan render és az offline munka",
+        "Twitch, Kick, VK Video Live, Rutube és YouTube streamerek",
+        "Kick/Twitch streamerek és YouTube-készítők",
+        "Podcastok, bloggerek, médiumok és csapatok",
+        "Orosz nyelvű podcastok, streamek és videók"
+      ]
+    ],
+    "note": "A „Nincs megadva” azt jelenti, hogy nem találtuk meg a hivatalos oldalaikon. Valami hibás vagy elavult? Írj nekünk a kapcsolat oldalon, és kijavítjuk.",
+    "sources": "Források ({n} hivatalos oldal)"
+  },
   "features": {
     "title": "Funkciók: ClipShift, az ingyenes stream-klipkészítő",
     "desc": "Minden, amit a ClipShift tud: a legjobb pillanatok megtalálása, League of Legends meccsadatok, Gyors válogatás, meccs-idővonal, kisípolt káromkodás, feliratok, egy Megosztás a YouTube-ra, TikTokra és Reelsre, természetes címek és 12 nyelv.",

@@ -281,6 +281,71 @@
     "note": "\"Belirtilmemiş\", resmi sayfalarında bulamadığımız anlamına gelir. Yanlış veya eski bir bilgi mi var? İletişim sayfasından bize yazın, düzeltelim.",
     "sources": "Kaynaklar ({n} resmi sayfa)"
   },
+  "compare_ru": {
+    "h": "ClipShift ve Rus bulut hizmetleri",
+    "lead": "Rusya'dan ödeme alan Rusça bulut klip hizmetleri; bilgiler resmi sitelerinden {date} tarihinde kontrol edildi. Fiyatlar sitelerinde gösterildiği gibi ruble veya dolar cinsindendir; planlar değişir, karar vermeden önce sayfalarına bakın.",
+    "corner": "Özellik",
+    "rows": [
+      [
+        "Fiyat ve Rusya'dan ödeme",
+        "Ücretsiz (açık kaynak, MIT); Pro — kampanyalı 499 ₽/ay, normalde 1.200 ₽, otomatik yenileme yok; Robokassa (Rusya), Paddle (dünya)",
+        "990 ₽/30 gün — 60 saat video; 2.490 ₽ — 250 saat; 5.600 ₽ — 700 saat; ek 10 saat — 390 ₽; YooKassa ile kart veya SBP, tek seferlik, otomatik yenileme yok",
+        "Ücretsiz 60 dk/ay; $15/ay — 700 dk, $25/ay — 900 dk, $70/ay — 1.800 dk; Rus kartıyla ödeme belirtilmemiş",
+        "Ücretsiz 30 kredi; 1.490 ₽/ay — 100 kredi; 4.900 ₽/ay — 500; 29.400 ₽/yıl — ayda 5.000 kredi; Rus bankalarının Mir, Visa, Mastercard kartları, otomatik yenileme",
+        "Klip başına 10 ₽ + analiz saati başına ~23 ₽; abonelik yok; yeni kullanıcılara 100 ₽; Robokassa"
+      ],
+      [
+        "Filigran",
+        "Asla — ne ücretsiz sürümde ne Pro'da",
+        "Sitede belirtilmemiş",
+        "Ücretsiz planda (720p)",
+        "Ücretsiz planda; ücretli planlarda kapatılabilir",
+        "Yok"
+      ],
+      [
+        "Sınırlar",
+        "Ücretsiz: günde 1 render, 1080p, 1 marka. Pro: sınırsız render, GPU, birden fazla marka, Premiere/DaVinci XML, CLI",
+        "Kaynak video saatleri: 30 günde 60 / 250 / 700; düzenlemeler ücretsiz; kullanılmayan saatler yenilemede devreder",
+        "Ayda 60 kaynak dakikası ücretsiz; aynı anda 1 görev; klipler 3 gün saklanır",
+        "1 kredi = seçilen bölümün 1 dakikası (yukarı yuvarlanır); ücretsiz plan: 500 MB'a kadar yükleme, 30 gün saklama",
+        "Yalnızca Rusça konuşma; video 5 dk–3 saat, dosya 5 GB'a kadar; klipler 25–60 sn; bakiye süresi dolmaz"
+      ],
+      [
+        "Video nerede işlenir",
+        "Bilgisayarınızda: video buluta yüklenmez",
+        "Bulutta",
+        "Bulutta",
+        "Bulutta",
+        "Bulutta"
+      ],
+      [
+        "Platformlar ve kaynaklar",
+        "Twitch, YouTube, Kick ve herhangi bir video dosyası",
+        "Twitch, Kick, VK Video Live, Rutube, YouTube; dosya yükleme",
+        "YouTube, Twitch, Kick, Google Drive, Dropbox; 1 saate kadar dosya",
+        "Dosya veya bağlantı (YouTube ve diğerleri), podcast'ler, telefon videoları",
+        "YouTube, herkese açık Twitch kayıtları, MP4/MOV"
+      ],
+      [
+        "Otomatik pilot ve yayınlama",
+        "Kesme bilgisayarınızda elle başlatılır; sosyal ağlara paylaşım uygulamada var",
+        "1–3 kanal için otomatik pilot: yayından sonra klipler, başlıklar, açıklamalar, Shorts, TikTok ve Telegram'a paylaşım",
+        "Chrome uzantısıyla Kick/Twitch yayınından canlı kesme; klipler hesabınıza gelir",
+        "Otomatik içe aktarma ve paylaşım, zamanlayıcı, YouTube, TikTok, Instagram ve Pinterest'e paylaşım",
+        "Belirtilmemiş: öne çıkanlar elle seçilir"
+      ],
+      [
+        "Kimler için",
+        "Gizliliğe, sınırsız render'a ve çevrimdışı çalışmaya önem veren yayıncılar ve klipçiler",
+        "Twitch, Kick, VK Video Live, Rutube ve YouTube yayıncıları",
+        "Kick/Twitch yayıncıları ve YouTube içerik üreticileri",
+        "Podcast'ler, blogcular, medya ve ekipler",
+        "Rusça podcast'ler, yayınlar ve videolar"
+      ]
+    ],
+    "note": "«Belirtilmemiş» ifadesi, bunu resmi sayfalarında bulamadığımız anlamına gelir. Bir şey yanlış veya güncel değil mi? İletişim sayfasından yazın, düzeltelim.",
+    "sources": "Kaynaklar ({n} resmi sayfa)"
+  },
   "features": {
     "title": "Özellikler: ClipShift, ücretsiz yayın klipleyici",
     "desc": "ClipShift'in yaptığı her şey: öne çıkan anları bulma, League of Legends maç verisi, Hızlı seç, maç zaman çizelgesi, küfür bip'leme, altyazılar, YouTube, TikTok ve Reels için tek Paylaş, doğal başlıklar ve 12 dil.",
