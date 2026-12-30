@@ -411,8 +411,9 @@ def head(code: str, page: str, t: dict, title: str, desc: str, extra_ld: list[di
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
-<link rel="icon" href="{root}favicon.ico?v={VERSION}" sizes="16x16 32x32 48x48">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{root}favicon-120.png" type="image/png" sizes="120x120">
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="preload" href="{root}fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}site.css?v={VERSION}">

@@ -11,7 +11,7 @@ Writes assets/icon/clipshift{,-light}.{svg,png}, clipshift-dark-1024.png, clipsh
 clipshift.icns, clipshift-mark.svg (no tile, currentColor), the Windows installer's wizard images
 (installer/windows/wizard*.bmp), frontend/public/{favicon.svg,favicon.ico,apple-touch-icon.png,
 logo-light.svg,logo-dark.svg,icon-192/512.png,icon-maskable-512.png} and the website's
-docs/site/{favicon.svg,favicon.ico,apple-touch-icon.png,img/mark.svg,img/logo-*.svg,img/icon-512.png}.
+docs/site/{favicon.svg,favicon.ico,favicon-120.png,apple-touch-icon.png,img/mark.svg,img/logo-*.svg,img/icon-512.png}.
 The old sharkyclips.* file names are kept as copies of the same CS mark for old links, never a shark.
 The shapes live here once, so all formats match. `--google` also redraws docs/logo-120.png (the
 Google OAuth consent screen logo: changing it there asks Google for a new brand review, so it is
@@ -259,6 +259,8 @@ def site_icons(site: Path) -> None:
     write(site / "img" / "logo-light.svg", svg("light"))
     render(48).save(site / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
                     append_images=[render(16), render(32)], bitmap_format="bmp")
+    # Yandex recommends 120 x 120 px; a plain PNG next to the ICO is what its favicon robot accepts best.
+    render(120).save(site / "favicon-120.png", optimize=True)
     render(180).save(site / "apple-touch-icon.png", optimize=True)
     render(512).save(site / "img" / "icon-512.png", optimize=True)
 
