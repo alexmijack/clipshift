@@ -25,14 +25,14 @@
 <p align="center"><b>Solte um vídeo e receba Shorts prontos para postar. Grátis, no seu PC, sem assinatura.</b></p>
 
 <p align="center">
-  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-1.2.124-0E1A33" alt="Versão 1.2.124"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-1.2.125-0E1A33" alt="Versão 1.2.125"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E1A33" alt="Licença MIT"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0E1A33" alt="Windows 10 e 11">
   <img src="https://img.shields.io/badge/idiomas-12-D9B56A" alt="12 idiomas">
 </p>
 
 <p align="center">
-  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/Baixar%20para%20Windows-gr%C3%A1tis-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar para Windows" height="44"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.125/ClipShift-Setup-1.2.125.exe"><img src="https://img.shields.io/badge/Baixar%20para%20Windows-gr%C3%A1tis-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar para Windows" height="44"></a>
 </p>
 <p align="center"><sub>Windows 10 / 11, 64 bits · cerca de 390 MB · <a href="#instalação">macOS e outras formas de instalar</a> · <a href="https://github.com/alexmijack/clipshift/releases/latest">todos os downloads</a></sub></p>
 
@@ -138,7 +138,7 @@ Seus projetos e configurações são mantidos.
 
 ### Windows 10 / 11
 
-1. Baixe **ClipShift-Setup-1.2.124.exe** com o botão acima (cerca de 390 MB).
+1. Baixe **ClipShift-Setup-1.2.125.exe** com o botão acima (cerca de 390 MB).
 2. Abra e clique em **Avançar** e depois em **Instalar**. Não precisa de permissão de administrador.
 3. O ClipShift abre na sua própria janela. Ele pergunta o idioma, confere o seu PC e baixa uma vez
    as partes de IA que combinam com ele. Depois funciona offline.
@@ -146,7 +146,7 @@ Seus projetos e configurações são mantidos.
 **"O Windows protegeu o computador"?** O ClipShift ainda não é assinado com um certificado pago de
 assinatura de código, então o Microsoft SmartScreen pode avisar sobre um download novo. Clique em
 **Mais informações** e depois em **Executar assim mesmo**. Para conferir o arquivo, rode
-`Get-FileHash ClipShift-Setup-1.2.124.exe` no PowerShell e compare com o arquivo `.sha256` da
+`Get-FileHash ClipShift-Setup-1.2.125.exe` no PowerShell e compare com o arquivo `.sha256` da
 [página da versão](https://github.com/alexmijack/clipshift/releases/latest).
 
 <p align="center"><img src="docs/screenshots/smartscreen.png" width="560" alt="SmartScreen: clique em Mais informações e depois em Executar assim mesmo"></p>

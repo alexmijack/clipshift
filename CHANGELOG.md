@@ -9,6 +9,187 @@ New / Improved / Fixed. Turkish follows, then the other UI languages in `<!-- la
 (translated from the English). The app's "What's new" window and Updates page show the block of
 the UI language, English where a translation is missing.
 
+## [1.2.125] - 2026-12-31
+Pro is now linked to your email: sign in with a 6-digit code from your email instead of copying a long license key. Old keys still work.
+
+### New
+- **Sign in with your email:** in Settings, enter your email and press Send code. Type the 6-digit code from the email and you are signed in. No password to remember.
+- **Pro on any computer:** Pro works on as many computers as you like. Free works on one computer; sign out there to use another one.
+- **Works offline:** after signing in, Pro keeps working without internet for up to 30 days and renews itself quietly while the subscription is active.
+- **Old keys still work:** keys you already have can still be entered under "I have a license key".
+
+### Improved
+- The license card shows the end date of your subscription, even when the subscription is longer than 30 days.
+- Buying Pro sends a short email about signing in; the key in the purchase email remains as a backup.
+
+<!-- lang:tr -->
+**Türkçe**
+
+Pro artık e-postanıza bağlı: uzun lisans anahtarını kopyalamak yerine e-postanıza gelen 6 haneli kodla giriş yapın. Eski anahtarlar çalışmaya devam eder.
+
+### Yeni
+- **E-posta ile giriş:** Ayarlar'da e-postanızı yazıp Kod gönder'e basın. E-postadaki 6 haneli kodu girin, giriş yapmış olursunuz. Hatırlanacak şifre yok.
+- **Her bilgisayarda Pro:** Pro istediğiniz kadar bilgisayarda çalışır. Free tek bilgisayarda çalışır; diğerine geçmek için oradan çıkış yapın.
+- **İnternetsiz çalışır:** Giriş yaptıktan sonra Pro, abonelik açık olduğu sürece en fazla 30 gün internet olmadan çalışır ve kendini sessizce yeniler.
+- **Eski anahtarlar çalışır:** Elinizdeki anahtarları "Lisans anahtarım var" bölümünden girmeye devam edebilirsiniz.
+
+### İyileştirmeler
+- Lisans kartı, abonelik 30 günden uzun olsa bile aboneliğinizin bitiş tarihini gösterir.
+- Pro satın alınca girişi anlatan kısa bir e-posta gelir; satın alma e-postasındaki anahtar yedek olarak kalır.
+
+<details><summary>Русский</summary>
+
+<!-- lang:ru -->
+
+Pro теперь привязан к вашему email: вместо копирования длинного ключа достаточно войти по 6-значному коду из письма. Старые ключи продолжают работать.
+
+### Новое
+- **Вход по email:** в Настройках укажите email и нажмите «Получить код». Введите 6-значный код из письма — вы вошли. Пароль запоминать не нужно.
+- **Pro на любом компьютере:** Pro работает на любом числе компьютеров. Free — на одном; чтобы перенести его на другой, выйдите из аккаунта на прежнем.
+- **Работает без интернета:** после входа Pro работает офлайн до 30 дней и сам продлевается, пока подписка активна.
+- **Старые ключи работают:** уже купленный ключ можно по-прежнему ввести в разделе «У меня есть ключ лицензии».
+
+### Улучшения
+- Карточка лицензии показывает дату окончания подписки, даже если она длиннее 30 дней.
+- После покупки Pro приходит короткое письмо о входе; ключ в письме об оплате остаётся запасным вариантом.
+
+</details>
+
+<details><summary>Español</summary>
+
+<!-- lang:es -->
+Pro ahora está vinculado a tu email: inicia sesión con un código de 6 dígitos que llega a tu correo en lugar de copiar una clave larga. Las claves antiguas siguen funcionando.
+
+### Nuevo
+- **Inicio de sesión con email:** en Ajustes escribe tu email y pulsa Enviar código. Escribe el código de 6 dígitos del correo y ya estás dentro. Sin contraseña.
+- **Pro en cualquier PC:** Pro funciona en todos los PC que quieras. Free funciona en uno; cierra sesión allí para usar otro.
+- **Funciona sin internet:** tras iniciar sesión, Pro sigue funcionando sin conexión hasta 30 días y se renueva solo mientras la suscripción está activa.
+
+### Mejoras
+- La tarjeta de licencia muestra la fecha de fin de tu suscripción, aunque dure más de 30 días.
+
+</details>
+
+<details><summary>Português</summary>
+
+<!-- lang:pt -->
+O Pro agora está vinculado ao seu email: entre com um código de 6 dígitos enviado por email em vez de copiar uma chave longa. As chaves antigas continuam funcionando.
+
+### Novo
+- **Entrar com email:** em Configurações, digite seu email e pressione Enviar código. Digite o código de 6 dígitos do email e pronto. Sem senha.
+- **Pro em qualquer PC:** o Pro funciona em quantos PCs você quiser. O Free funciona em um; saia dele para usar outro.
+- **Funciona sem internet:** após entrar, o Pro funciona offline por até 30 dias e se renova sozinho enquanto a assinatura estiver ativa.
+
+### Melhorias
+- O cartão de licença mostra a data de término da assinatura, mesmo quando ela passa de 30 dias.
+
+</details>
+
+<details><summary>Deutsch</summary>
+
+<!-- lang:de -->
+Pro hängt jetzt an Ihrer E-Mail: Melden Sie sich mit einem 6-stelligen Code aus Ihrer E-Mail an, statt einen langen Lizenzschlüssel zu kopieren. Alte Schlüssel funktionieren weiter.
+
+### Neu
+- **Mit E-Mail anmelden:** Geben Sie in den Einstellungen Ihre E-Mail ein und drücken Sie Code senden. Tippen Sie den 6-stelligen Code aus der E-Mail ein — fertig. Kein Passwort nötig.
+- **Pro auf jedem PC:** Pro läuft auf beliebig vielen Computern. Free läuft auf einem; melden Sie sich dort ab, um einen anderen zu nutzen.
+- **Funktioniert offline:** Nach der Anmeldung läuft Pro bis zu 30 Tage ohne Internet und verlängert sich still, solange das Abo aktiv ist.
+
+### Verbessert
+- Die Lizenzkarte zeigt das Ende Ihres Abos, auch wenn es länger als 30 Tage läuft.
+
+</details>
+
+<details><summary>Français</summary>
+
+<!-- lang:fr -->
+Pro est désormais lié à votre email : connectez-vous avec un code à 6 chiffres reçu par email au lieu de copier une longue clé. Les anciennes clés fonctionnent toujours.
+
+### Nouveau
+- **Connexion par email :** dans Paramètres, saisissez votre email et appuyez sur Envoyer le code. Saisissez le code à 6 chiffres reçu par email, c'est fait. Sans mot de passe.
+- **Pro sur n'importe quel PC :** Pro fonctionne sur autant de PC que vous voulez. Free fonctionne sur un seul ; déconnectez-vous-y pour en utiliser un autre.
+- **Fonctionne hors ligne :** après connexion, Pro fonctionne sans internet jusqu'à 30 jours et se renouvelle discrètement tant que l'abonnement est actif.
+
+### Améliorations
+- La carte de licence affiche la date de fin de votre abonnement, même s'il dure plus de 30 jours.
+
+</details>
+
+<details><summary>Magyar</summary>
+
+<!-- lang:hu -->
+A Pro mostantól az e-mail-címéhez kötött: hosszú licenckulcs másolása helyett jelentkezzen be az e-mailben kapott 6 jegyű kóddal. A régi kulcsok továbbra is működnek.
+
+### Új
+- **Bejelentkezés e-maillel:** a Beállításokban írja be az e-mail-címét, és nyomja meg a Kód küldése gombot. Írja be az e-mailben kapott 6 jegyű kódot, és kész. Jelszó nem kell.
+- **Pro bármelyik számítógépen:** a Pro annyi gépen működik, amennyin csak szeretné. A Free egy gépen működik; másikhoz jelentkezzen ki onnan.
+- **Internet nélkül is működik:** bejelentkezés után a Pro legfeljebb 30 napig internet nélkül működik, és csendben megújul, amíg előfizetése aktív.
+
+### Fejlesztések
+- A licenckártya az előfizetés záró dátumát mutatja, akkor is, ha az 30 napnál hosszabb.
+
+</details>
+
+<details><summary>العربية</summary>
+
+<!-- lang:ar -->
+أصبح Pro مرتبطًا ببريدك الإلكتروني: سجّل الدخول برمز من 6 أرقام يصل إلى بريدك بدل نسخ مفتاح طويل. المفاتيح القديمة ما زالت تعمل.
+
+### جديد
+- **تسجيل الدخول بالبريد الإلكتروني:** في الإعدادات أدخل بريدك واضغط إرسال الرمز. اكتب الرمز المكوّن من 6 أرقام من الرسالة وتم تسجيل دخولك. بلا كلمة مرور.
+- **Pro على أي كمبيوتر:** يعمل Pro على أي عدد من أجهزة الكمبيوتر. يعمل Free على جهاز واحد؛ سجّل الخروج عليه لاستخدام جهاز آخر.
+- **يعمل بدون إنترنت:** بعد تسجيل الدخول يعمل Pro دون اتصال حتى 30 يومًا ويجدّد نفسه بهدوء ما دام الاشتراك نشطًا.
+
+### تحسينات
+- تعرض بطاقة الترخيص تاريخ انتهاء اشتراكك حتى لو تجاوز 30 يومًا.
+
+</details>
+
+<details><summary>中文</summary>
+
+<!-- lang:zh -->
+Pro 现在与你的邮箱绑定：输入邮件中的 6 位验证码即可登录，无需复制长密钥。旧密钥仍然可用。
+
+### 新功能
+- **邮箱登录：**在设置中输入邮箱并点击“发送验证码”，再输入邮件中的 6 位验证码即可登录，无需密码。
+- **Pro 可用于任意电脑：**Pro 可在任意多台电脑上使用；Free 只能用于一台，换电脑前请在原电脑上退出登录。
+- **离线可用：**登录后，Pro 在订阅有效期内可离线使用最长 30 天，并会自动静默续期。
+
+### 改进
+- 许可证卡片显示订阅的结束日期，即使订阅超过 30 天。
+
+</details>
+
+<details><summary>日本語</summary>
+
+<!-- lang:ja -->
+Pro がメールアドレスに紐づきました。長いライセンスキーをコピーする代わりに、メールに届く 6 桁のコードでログインします。以前のキーも引き続き使えます。
+
+### 新機能
+- **メールでログイン：**設定でメールアドレスを入力して「コードを送る」を押します。メールの 6 桁のコードを入力すればログイン完了。パスワードは不要です。
+- **どの PC でも Pro：**Pro は何台の PC でも使えます。Free は 1 台のみです。別の PC に移すには前の PC でログアウトしてください。
+- **オフラインでも動作：**ログイン後、Pro はサブスクリプションが有効な間、最大 30 日間オフラインで動作し、自動的に静かに更新されます。
+
+### 改善
+- サブスクリプションが 30 日を超えても、ライセンスカードに終了日が表示されます。
+
+</details>
+
+<details><summary>Polski</summary>
+
+<!-- lang:pl -->
+Pro jest teraz powiązane z Twoim e-mailem: zaloguj się 6-cyfrowym kodem z maila zamiast kopiować długi klucz licencji. Stare klucze nadal działają.
+
+### Nowości
+- **Logowanie e-mailem:** w Ustawieniach wpisz e-mail i naciśnij Wyślij kod. Wpisz 6-cyfrowy kod z maila i gotowe. Bez hasła.
+- **Pro na każdym komputerze:** Pro działa na dowolnej liczbie komputerów. Free działa na jednym; wyloguj się tam, aby użyć innego.
+- **Działa offline:** po zalogowaniu Pro działa bez internetu do 30 dni i po cichu się odnawia, dopóki subskrypcja jest aktywna.
+
+### Ulepszenia
+- Karta licencji pokazuje datę końca subskrypcji, nawet gdy trwa dłużej niż 30 dni.
+
+</details>
+
 ## [1.2.124] - 2026-12-23
 ClipShift is here: a new name, a new CS logo, a Free plan and a Pro plan with license keys you enter in Settings. Pro costs 499 rubles a month in Russia and 11 dollars a month worldwide.
 

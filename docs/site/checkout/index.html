@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8N0znw1uKo1TKxYmmo/4B04zH7TBDxSJ2TZtKp8MGbk=' 'sha256-CCnBxe++116whwfFRQvCVNgJy8Wi6vVwjQ8u3M0vrrM=' 'sha256-ZTVMmm6930qJOgbtALaB17VaBRUWsh12fXgEG36A8ZA=' https://mc.yandex.ru; img-src https://mc.yandex.ru; connect-src https://mc.yandex.ru; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8N0znw1uKo1TKxYmmo/4B04zH7TBDxSJ2TZtKp8MGbk=' 'sha256-eNZ+hJvPPxFP7Mxlu9rbLzTFfXtXmJ4cD4ftPQVLJv0=' 'sha256-ZTVMmm6930qJOgbtALaB17VaBRUWsh12fXgEG36A8ZA=' https://mc.yandex.ru; img-src https://mc.yandex.ru; connect-src https://mc.yandex.ru; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>ClipShift Pro — checkout</title>
 <meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
       <div class="price"><s class="old" data-i18n="rf_old">1 200 ₽</s><span data-i18n="rf_price">499 ₽</span><small data-i18n="rf_per">/ month</small></div>
       <p class="ways" data-i18n="rf_sale_note">New Year price until 15 January. Regular price 1 200 ₽ per month.</p>
       <p class="ways" data-i18n="rf_ways">SBP · card · QR · SberPay</p>
-      <label for="email" data-i18n="email_label">Email for your license key</label>
+      <label for="email" data-i18n="email_label">Email for your account</label>
       <input id="email" type="email" autocomplete="email" inputmode="email" data-i18n-ph="email_ph" placeholder="you@example.com">
       <button id="pay-rf" type="button" class="btn primary" data-i18n="pay">Pay</button>
     </section>
@@ -101,7 +101,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
     <span><span data-i18n="agree_pre">I accept the</span> <a id="lk-offer" href="../offer.html" data-i18n="offer">offer</a>, <a id="lk-privacy" href="../privacy.html" data-i18n="privacy">privacy policy</a> <span data-i18n="agree_and">and</span> <a id="lk-terms" href="../terms.html" data-i18n="terms">terms</a></span>
   </label>
   <p id="msg" class="msg" role="status" aria-live="polite" hidden></p>
-  <p class="note" data-i18n="note">The key arrives by email right after payment. Activate: ClipShift → Settings → License.</p>
+  <p class="note" data-i18n="note">After payment, Pro is linked to this email. In the app: Settings → License → sign in with the code from the email. The key in the email stays as a backup.</p>
 </main>
 <footer>
   <button id="lang-toggle" type="button" class="lang">English</button>
@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
       rf_per: "/ месяц",
       rf_sale_note: "Новогодняя цена до 15 января. Обычная цена — 1 200 ₽ в месяц.",
       rf_ways: "СБП · карта · QR · SberPay",
-      email_label: "Email для ключа лицензии",
+      email_label: "Email для аккаунта",
       email_ph: "you@example.com",
       pay: "Оплатить",
       world_head: "Остальной мир",
@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
       world_per: "/ месяц",
       world_ways: "Карты всего мира · Paddle",
       buy: "Купить через Paddle",
-      note: "Ключ приходит на email сразу после оплаты. Активация: ClipShift → Настройки → Лицензия.",
+      note: "После оплаты Pro привяжется к этому email. В приложении: Настройки → Лицензия → войти по коду из письма. Ключ в письме остаётся запасным вариантом.",
       agree_pre: "Я принимаю условия",
       offer: "оферты",
       privacy: "политики конфиденциальности",
@@ -146,9 +146,9 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
       terms: "пользовательского соглашения",
       need_agree: "Подтвердите согласие с условиями оферты и политикой конфиденциальности.",
       seller: "Продавец: Яковлев Алексей Михайлович, самозанятый (НПД), ИНН 781102320354, alexmijack@gmail.com",
-      need_email: "Укажите email — на него придёт ключ лицензии.",
-      not_open: "Приём платежей скоро откроется. Напишите нам — выдадим ключ вручную.",
-      not_open_en: "Payments are opening soon. Message us — we will issue a key by hand.",
+      need_email: "Укажите email — к нему привяжется Pro.",
+      not_open: "Приём платежей скоро откроется. Напишите нам — включим Pro вручную.",
+      not_open_en: "Payments are opening soon. Message us — we will turn on Pro by hand.",
       lang: "Русский",
       back: "← На сайт",
       foot: "ClipShift — бесплатный клиппер с платным Pro. Оплата: Robokassa (РФ) / Paddle (мир).",
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
       rf_per: "/ month",
       rf_sale_note: "New Year price until 15 January. Regular price 1 200 ₽ per month.",
       rf_ways: "SBP · card · QR · SberPay",
-      email_label: "Email for your license key",
+      email_label: "Email for your account",
       email_ph: "you@example.com",
       pay: "Pay",
       world_head: "Rest of the world",
@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
       world_per: "/ month",
       world_ways: "Worldwide cards · Paddle",
       buy: "Buy with Paddle",
-      note: "The key arrives by email right after payment. Activate: ClipShift → Settings → License.",
+      note: "After payment, Pro is linked to this email. In the app: Settings → License → sign in with the code from the email. The key in the email stays as a backup.",
       agree_pre: "I accept the",
       offer: "offer",
       privacy: "privacy policy",
@@ -179,9 +179,9 @@ footer{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:
       terms: "terms of use",
       need_agree: "Please accept the offer and the privacy policy to continue.",
       seller: "Seller: Yakovlev Aleksey Mikhailovich, self-employed (NPD), INN 781102320354, alexmijack@gmail.com",
-      need_email: "Enter your email — the license key is sent to it.",
-      not_open: "Payments are opening soon. Message us — we will issue a key by hand.",
-      not_open_en: "Payments are opening soon. Message us — we will issue a key by hand.",
+      need_email: "Enter your email — Pro will be linked to it.",
+      not_open: "Payments are opening soon. Message us — we will turn on Pro by hand.",
+      not_open_en: "Payments are opening soon. Message us — we will turn on Pro by hand.",
       lang: "English",
       back: "← Back to site",
       foot: "ClipShift is a free clipper with a paid Pro. Payments: Robokassa (RU) / Paddle (world).",

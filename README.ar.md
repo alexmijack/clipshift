@@ -27,14 +27,14 @@
 <p align="center"><b>أفلِت فيديو واحصل على مقاطع Shorts جاهزة للنشر. مجاني، على جهازك، بلا اشتراكات.</b></p>
 
 <p align="center">
-  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/version-1.2.124-0E1A33" alt="الإصدار 1.2.124"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/latest"><img src="https://img.shields.io/badge/version-1.2.125-0E1A33" alt="الإصدار 1.2.125"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0E1A33" alt="رخصة MIT"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0E1A33" alt="Windows 10 و 11">
   <img src="https://img.shields.io/badge/languages-12-D9B56A" alt="12 لغة">
 </p>
 
 <p align="center">
-  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe"><img src="https://img.shields.io/badge/%D9%86%D8%B2%D9%91%D9%84%20%D9%84%D9%80%20Windows-%D9%85%D8%AC%D8%A7%D9%86%D9%8A-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="نزّل لـ Windows" height="44"></a>
+  <a href="https://github.com/alexmijack/clipshift/releases/download/v1.2.125/ClipShift-Setup-1.2.125.exe"><img src="https://img.shields.io/badge/%D9%86%D8%B2%D9%91%D9%84%20%D9%84%D9%80%20Windows-%D9%85%D8%AC%D8%A7%D9%86%D9%8A-1F6FE5?style=for-the-badge&logo=windows&logoColor=white" alt="نزّل لـ Windows" height="44"></a>
 </p>
 <p align="center"><sub>Windows 10 / 11 بنظام 64 بت · نحو 390 ميغابايت · <a href="#التثبيت">macOS وطرق تثبيت أخرى</a> · <a href="https://github.com/alexmijack/clipshift/releases/latest">كل التنزيلات</a></sub></p>
 
@@ -134,14 +134,14 @@ Português (Brasil) و Deutsch و Français و Magyar و Polski و Русски�
 
 ### Windows 10 / 11
 
-1. نزّل **ClipShift-Setup-1.2.124.exe** بالزر أعلاه (نحو 390 ميغابايت).
+1. نزّل **ClipShift-Setup-1.2.125.exe** بالزر أعلاه (نحو 390 ميغابايت).
 2. افتحه واضغط **التالي** ثم **تثبيت**. لا حاجة إلى صلاحيات المسؤول.
 3. يفتح ClipShift في نافذته الخاصة. يسألك عن لغتك، ويفحص جهازك، وينزّل مرة واحدة أجزاء الذكاء
    الاصطناعي المناسبة له. بعد ذلك يعمل دون إنترنت.
 
 **"قام Windows بحماية جهاز الكمبيوتر"؟** ClipShift غير موقّع بعد بشهادة توقيع شيفرة مدفوعة، لذا قد
 يحذّر Microsoft SmartScreen من تنزيل جديد. اضغط **مزيد من المعلومات** ثم **تشغيل على أي حال**. وللتحقق
-من الملف، شغّل `Get-FileHash ClipShift-Setup-1.2.124.exe` في PowerShell وقارن النتيجة بملف `.sha256`
+من الملف، شغّل `Get-FileHash ClipShift-Setup-1.2.125.exe` في PowerShell وقارن النتيجة بملف `.sha256`
 في [صفحة الإصدار](https://github.com/alexmijack/clipshift/releases/latest).
 
 <p align="center"><img src="docs/screenshots/smartscreen.png" width="560" alt="SmartScreen: اضغط مزيد من المعلومات ثم تشغيل على أي حال"></p>

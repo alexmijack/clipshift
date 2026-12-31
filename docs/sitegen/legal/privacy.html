@@ -1,9 +1,10 @@
 <h1>Privacy policy</h1>
-  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 20 December 2026</p>
+  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 31 December 2026</p>
 
-  <p class="callout"><b>Short version:</b> ClipShift runs on your computer. It has no server, no
-    account and no telemetry. Your videos, transcripts, clips and YouTube data stay on your
-    computer; a clip only leaves it when you share it. The people who make ClipShift never receive any of it.</p>
+  <p class="callout"><b>Short version:</b> ClipShift runs on your computer. It has no telemetry and no
+    server for your videos: your videos, transcripts, clips and YouTube data stay on your computer; a clip
+    only leaves it when you share it. Only the optional Pro account (email, sign-in and payment records) is
+    kept on the seller's server. The people who make ClipShift never receive any of your videos.</p>
 
   <h2>1. Who this applies to</h2>
   <p>This policy covers the ClipShift desktop app (the "app") and this website. ClipShift is a
@@ -283,12 +284,35 @@
       <a href="https://www.upload-post.com/data-and-privacy-policy/">Upload-Post Privacy Policy</a>.</li>
   </ul>
 
-  <h2>8. LAN mode</h2>
+  <h2>8. Pro account and payments (optional)</h2>
+  <p>Pro is an optional paid plan. To sign in to it, the app talks to the seller's server at
+    <code>clipshift.ru</code>. Free needs no account.</p>
+  <ul>
+    <li><b>What is kept on the seller's server:</b> the email address you enter for Pro, a sign-in code
+      (stored only as a hash, removed after use or expiry), the names and ids of the computers you sign in
+      from, a hash of the sign-in session, your plan and its end date, and payment records (date, amount,
+      payment id, plan period). Payment card data never reaches the seller; it is handled by Robokassa or
+      Paddle under their own policies.</li>
+    <li><b>What is kept on your computer:</b> on sign-in the server returns a signed Pro token tied to this
+      computer; the app stores it and your email in your settings folder (<code>~/.sharkyclips</code>),
+      encrypted. The app contacts the server only to request a code, to sign in or out, and to renew the
+      token while Pro is active (at most about once every 6 hours). Without internet Pro keeps working for up
+      to 30 days. Old license keys keep working and are checked on your computer.</li>
+    <li><b>How long it is kept:</b> the account, device and session records are kept while you use Pro and
+      afterwards; payment records are kept as long as accounting rules require. Signing out ends the session
+      and, on Free, removes the computer from the account.</li>
+    <li><b>How to delete it:</b> sign out in Settings → License, or write to
+      <a href="mailto:{seller_email}">{seller_email}</a> to delete your account, devices and sessions.</li>
+    <li><b>No tracking:</b> the server never receives your videos, transcripts, clips or YouTube data. It sees
+      only the requests above, your email, the computer name and your IP address in its technical log.</li>
+  </ul>
+
+  <h2>9. LAN mode</h2>
   <p>If you start the app in LAN mode, devices on your local network can open its interface. Set an
     access PIN or password in Settings so only you can. The PIN is stored only as a salted hash on
     your computer.</p>
 
-  <h2>9. This website</h2>
+  <h2>10. This website</h2>
   <p>This site is static and hosted on GitHub Pages. It sets no cookies and has no analytics.
     It remembers your theme and language choice in your browser's local storage; that never leaves
     your browser.
@@ -298,15 +322,15 @@
     other servers. The page <code>/connect/instagram.html</code> only forwards an Instagram sign-in
     code to the app on your own computer, as described above.</p>
 
-  <h2>10. Children</h2>
+  <h2>11. Children</h2>
   <p>ClipShift is not directed at children under 13. Uploading to YouTube, TikTok or Instagram
     requires an account there, which has its own age requirements.</p>
 
-  <h2>11. Changes</h2>
+  <h2>12. Changes</h2>
   <p>If this policy changes, the new version is published on this page with a new effective date,
     and the change is listed in the app's changelog.</p>
 
-  <h2>12. Contact</h2>
+  <h2>13. Contact</h2>
   <p>Questions about this policy: open an issue on
     <a href="https://github.com/alexmijack/clipshift/issues">GitHub</a>. For anything private,
     use the <a href="https://github.com/alexmijack/clipshift/security/advisories/new">private

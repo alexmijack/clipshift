@@ -10,15 +10,22 @@ license signing key; the shipped app only ever sees the public key. Endpoints:
     POST /webhook/robokassa      Robokassa ResultURL (server-to-server, signed with Password#2)
     POST /issue                  manual issuance (Bearer ADMIN_TOKEN) — day-zero SBP transfers
     GET  /list                   issuance list (Bearer ADMIN_TOKEN)
+    POST /account/request-code  {email} -> email a 6-digit sign-in code
+    POST /account/verify        {email, code, device_id, device_name} -> session + signed token
+    POST /account/refresh       {session_token, device_id} -> fresh signed token (30 days offline)
+    POST /account/signout       {session_token, device_id} -> end this PC's session
+    POST /account/plan          admin: {email, tier: "pro"|"free", days?} manual grant / revoke
+    GET  /account/users         admin: list accounts (Bearer ADMIN_TOKEN)
 
 Environment (see merchant/README.md for the full list):
     CLIPSHIFT_LICENSE_PRIVATE_KEY   required — private key JSON or a path to the key file
     ROBOKASSA_MERCHANT_LOGIN / ROBOKASSA_PASSWORD1 / ROBOKASSA_PASSWORD2
     ROBOKASSA_PRICE (default 499.00)  ROBOKASSA_HASH (default md5)
     PADDLE_WEBHOOK_SECRET
-    ADMIN_TOKEN                     required for /issue and /list
+    ADMIN_TOKEN                     required for /issue, /list and /account/plan
     SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASSWORD / SMTP_FROM / SMTP_SECURITY
     MERCHANT_STORE (default merchant/merchant_data.json)
+    ACCOUNTS_DB (default merchant/accounts.db)  ACCOUNT_SECRET
     MERCHANT_HOST (default 127.0.0.1)  MERCHANT_PORT (default 8091)  PUBLIC_BASE_URL
 
 Run:  .venv/Scripts/python merchant/relay.py
@@ -41,9 +48,26 @@ sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "merchant"))
 
 import merchant_core as mc  # noqa: E402
+import accounts as acc  # noqa: E402
 from sharkyclips import license as lic  # noqa: E402
+from sharkyclips.errors import ClipShiftError  # noqa: E402
 
 ROBOKASSA_PAY_URL = "https://auth.robokassa.ru/Merchant/Index.aspx"
+
+_accounts: acc.AccountStore | None = None
+_accounts_lock = __import__("threading").Lock()
+_ERROR_STATUS = {"code_rate": 429, "code_invalid": 400, "code_expired": 400, "account_email": 400,
+                 "account_device": 400, "device_limit": 409, "session_invalid": 401}
+
+
+def get_accounts() -> acc.AccountStore:
+    """One AccountStore per relay process (re-created in tests after ACCOUNTS_DB changes)."""
+    global _accounts
+    path = os.environ.get("ACCOUNTS_DB") or ""
+    with _accounts_lock:
+        if _accounts is None or (path and str(_accounts.path) != str(Path(path))):
+            _accounts = acc.AccountStore(path or None)
+        return _accounts
 
 
 def _env(name: str, default: str = "") -> str:
@@ -115,6 +139,11 @@ class RelayHandler(BaseHTTPRequestHandler):
                 return
             store = mc.IssuanceStore()
             self._json(200, {"records": store.all()})
+        elif url.path == "/account/users":
+            if not _admin_ok(self.headers):
+                self._json(401, {"error": "admin token required"})
+                return
+            self._json(200, {"users": get_accounts().list_users()})
         else:
             self._json(404, {"error": "not found"})
 
@@ -163,8 +192,102 @@ class RelayHandler(BaseHTTPRequestHandler):
             self._robokassa_webhook()
         elif url.path == "/issue":
             self._manual_issue()
+        elif url.path == "/account/request-code":
+            self._account_request_code()
+        elif url.path == "/account/verify":
+            self._account_verify()
+        elif url.path == "/account/refresh":
+            self._account_refresh()
+        elif url.path == "/account/signout":
+            self._account_signout()
+        elif url.path == "/account/plan":
+            self._account_plan()
         else:
             self._json(404, {"error": "not found"})
+
+    # ── accounts (1.2.125): email-code sign-in + signed entitlement tokens ─────
+
+    def _account_error(self, exc: ClipShiftError) -> None:
+        code = getattr(exc, "code", None) or "account_error"
+        self._json(_ERROR_STATUS.get(code, 400),
+                   {"ok": False, "error": exc.message, "hint": exc.hint, "code": code})
+
+    def _account_request_code(self) -> None:
+        body = self._bearer_body() or {}
+        try:
+            store = get_accounts()
+            mail = acc.normalize_email(str(body.get("email") or ""))
+            code = store.request_code(mail)
+        except ClipShiftError as exc:
+            self._account_error(exc)
+            return
+        sent = acc.send_login_code_email(mail, code)
+        if not sent.get("sent"):
+            # No SMTP (local dev relay): keep the code in the server log so sign-in still works.
+            self._server_log(f"accounts: SMTP unavailable ({sent.get('error')}); code for {mail}: {code}")
+        else:
+            self._server_log(f"accounts: sign-in code sent to {mail}")
+        self._json(200, {"ok": True, "sent": bool(sent.get("sent"))})
+
+    def _account_verify(self) -> None:
+        body = self._bearer_body() or {}
+        try:
+            result = get_accounts().verify_code(
+                str(body.get("email") or ""), str(body.get("code") or ""),
+                str(body.get("device_id") or ""), str(body.get("device_name") or ""),
+                private_key=_private_key(),
+            )
+        except ClipShiftError as exc:
+            self._account_error(exc)
+            return
+        self._server_log(f"accounts: sign-in {result.get('email')} tier={result.get('tier')}")
+        self._json(200, result)
+
+    def _account_refresh(self) -> None:
+        body = self._bearer_body() or {}
+        try:
+            result = get_accounts().refresh(
+                str(body.get("session_token") or ""), str(body.get("device_id") or ""),
+                private_key=_private_key(),
+            )
+        except ClipShiftError as exc:
+            self._account_error(exc)
+            return
+        self._json(200, result)
+
+    def _account_signout(self) -> None:
+        body = self._bearer_body() or {}
+        try:
+            result = get_accounts().signout(str(body.get("session_token") or ""),
+                                            str(body.get("device_id") or ""))
+        except ClipShiftError as exc:
+            self._account_error(exc)
+            return
+        self._json(200, result)
+
+    def _account_plan(self) -> None:
+        if not _admin_ok(self.headers):
+            self._json(401, {"error": "admin token required"})
+            return
+        body = self._bearer_body() or {}
+        try:
+            days = body.get("days")
+            result = get_accounts().set_plan(str(body.get("email") or ""),
+                                             str(body.get("tier") or "pro"),
+                                             float(days) if days is not None else None)
+        except (ClipShiftError, ValueError) as exc:
+            self._json(400, {"error": str(exc)})
+            return
+        self._json(200, result)
+
+    def _sync_subscription(self, email: str, source: str, payment_id: str, *, extend_days: float | None = None,
+                           expires_at: float | None = None) -> None:
+        """Mirror a paid order into the accounts DB (best effort: the key flow already succeeded)."""
+        try:
+            get_accounts().activate_subscription(email, source, payment_id, expires_at=expires_at,
+                                                 extend_days=extend_days)
+        except Exception as exc:  # noqa: BLE001 - never fail a paid webhook because of the account mirror
+            self._server_log(f"accounts: subscription sync failed for {email} ({source} {payment_id}): {exc}")
 
     def _paddle_webhook(self) -> None:
         length = int(self.headers.get("Content-Length") or 0)
@@ -182,9 +305,18 @@ class RelayHandler(BaseHTTPRequestHandler):
         action = result.get("action")
         if action == "issued":
             rec = result.get("record") or {}
+            period = rec.get("expires_at")
+            self._sync_subscription(str(rec.get("email") or ""), "paddle",
+                                    f"{rec.get('license_id') or ''}:{period}", expires_at=period)
             self._json(200, {"ok": True, "action": "issued", "email": rec.get("email"),
                              "emailed": rec.get("emailed"), "email_error": rec.get("email_error")})
         elif action in ("already_issued", "deactivate", "ignored"):
+            if action == "deactivate":
+                try:
+                    get_accounts().deactivate_subscription(email=str(result.get("email") or ""),
+                                                           subscription_id=str(result.get("subscription_id") or ""))
+                except Exception as exc:  # noqa: BLE001
+                    self._server_log(f"accounts: paddle deactivate sync failed: {exc}")
             self._json(200, {"ok": True, "action": action})
         else:
             self._json(200, {"ok": True, "action": action})
@@ -229,6 +361,7 @@ class RelayHandler(BaseHTTPRequestHandler):
             self._server_log(f"robokassa: issuance failed InvId={inv_id}: {exc}")
             self._send(500, "ERROR\n")
             return
+        self._sync_subscription(email, "robokassa", inv_id, extend_days=30)
         self._server_log(f"robokassa: issued for {email} InvId={inv_id} emailed={record.get('emailed')}")
         self._send(200, f"OK{inv_id}\n")
 
@@ -252,6 +385,9 @@ class RelayHandler(BaseHTTPRequestHandler):
                 email, source="manual", days=days, plan="monthly",
                 private_key=_private_key(), send_email=bool(body.get("email_key", True)),
             )
+            if body.get("account", True):
+                get_accounts().activate_subscription(email, "manual", f"manual:{record.get('id')}",
+                                                     extend_days=days)
         except Exception as exc:
             self._json(500, {"error": str(exc)})
             return
@@ -273,9 +409,9 @@ align-items:center;justify-content:center;min-height:100vh;margin:0}
 .card{max-width:520px;padding:32px;background:#141a24;border-radius:16px;text-align:center}
 h1{font-size:22px;margin:0 0 12px}p{color:#aab4c4;line-height:1.5}</style></head>
 <body><div class="card"><h1>Оплата получена 🎉</h1>
-<p>Ключ лицензии уже летит на указанный email (проверьте «Спам», если нет).</p>
-<p>Активация: ClipShift → Настройки → Лицензия → вставьте ключ и email.</p>
-<p>Не пришло за 10 минут? Напишите нам — выдадим ключ вручную.</p></div></body></html>
+<p>Pro привязан к email, указанному при оплате. На него же пришло письмо с запасным ключом лицензии (проверьте «Спам», если нет).</p>
+<p>Вход: ClipShift → Настройки → Лицензия → укажите email → «Получить код» → введите 6-значный код из письма.</p>
+<p>Ничего не пришло за 10 минут? Напишите нам — включим Pro вручную.</p></div></body></html>
 """
 
 

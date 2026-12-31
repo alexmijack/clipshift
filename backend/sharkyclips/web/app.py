@@ -3413,6 +3413,12 @@ def _restore_queue() -> None:
     from .history_api import startup as _history_startup
 
     _history_startup()  # 1.2.68: upload history of older projects, TikTok by hand by default
+    try:  # 1.2.125: renew an email-account token close to its end (at start, then every 6 hours)
+        from .. import license as _license_mod
+
+        _license_mod.start_account_refresh_loop()
+    except Exception:  # noqa: BLE001
+        pass
     if n:
         from ..ui import console
 

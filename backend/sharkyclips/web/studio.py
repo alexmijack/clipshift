@@ -673,15 +673,20 @@ def api_brand_retention_file(pid: str):
 
 @router.get("/api/license")
 def api_license() -> dict:
-    """Current license tier and features. Owner always gets Pro."""
+    """Current license tier and features. Owner always gets Pro. An account token close to its
+    end is renewed in the background; the answer always comes from the local sealed record."""
     from .. import license as license_mod
 
+    try:
+        license_mod.refresh_account_if_due()
+    except Exception:  # noqa: BLE001 - a renewal problem never breaks the license card
+        pass
     return license_mod.get_license()
 
 
 @router.post("/api/license/activate")
 def api_license_activate(body: dict) -> dict:
-    """Activate a Pro license key (from Paddle or manual entry)."""
+    """Activate a Pro license key (old keys from Paddle, Robokassa or manual issuance)."""
     from .. import license as license_mod
 
     key = body.get("license_key")
@@ -691,12 +696,31 @@ def api_license_activate(body: dict) -> dict:
     return license_mod.activate_license(key, email, "pro", None, "manual")
 
 
-@router.post("/api/license/deactivate")
-def api_license_deactivate() -> dict:
-    """Revert to Free tier."""
+@router.post("/api/license/request-code")
+def api_license_request_code(body: dict) -> dict:
+    """Email a 6-digit sign-in code (1.2.125 account sign-in)."""
     from .. import license as license_mod
 
-    return license_mod.deactivate_license()
+    return license_mod.request_login_code(str(body.get("email") or ""))
+
+
+@router.post("/api/license/verify")
+def api_license_verify(body: dict) -> dict:
+    """Sign in with the emailed code; stores a PC-bound signed token (valid offline up to 30 days)."""
+    from .. import license as license_mod
+
+    return license_mod.verify_login_code(
+        str(body.get("email") or ""), str(body.get("code") or ""),
+        str(body.get("device_name") or "") or None,
+    )
+
+
+@router.post("/api/license/deactivate")
+def api_license_deactivate() -> dict:
+    """Sign out on this PC and go back to Free."""
+    from .. import license as license_mod
+
+    return license_mod.account_signout()
 
 
 # ------------------------------------------------------------------ word lists

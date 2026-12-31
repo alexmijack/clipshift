@@ -1,17 +1,17 @@
 {
- "version": "1.2.124",
+ "version": "1.2.125",
  "files": {
   "setup": {
-   "name": "ClipShift-Setup-1.2.124.exe",
-   "url": "https://github.com/alexmijack/clipshift/releases/download/v1.2.124/ClipShift-Setup-1.2.124.exe",
-   "sha256": "cde4d46a8fbb5d847ee37ce0773b3079a9815bc56cf07afcaa029cf04930c618",
-   "bytes": 398477486
+   "name": "ClipShift-Setup-1.2.125.exe",
+   "url": "https://github.com/alexmijack/clipshift/releases/download/v1.2.125/ClipShift-Setup-1.2.125.exe",
+   "sha256": null,
+   "bytes": null
   },
   "install_sh": {
    "name": "install.sh",
-   "url": "https://github.com/alexmijack/clipshift/releases/download/v1.2.124/install.sh",
-   "sha256": "9fa1d2f042183049cda288c5bb7a2a372837025ac55751ebc15ecc0e34f091e7",
-   "bytes": 31496
+   "url": "https://github.com/alexmijack/clipshift/releases/download/v1.2.125/install.sh",
+   "sha256": null,
+   "bytes": null
   }
  }
 }

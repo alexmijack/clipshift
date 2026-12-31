@@ -1,6 +1,8 @@
-// Pro license: what this PC runs on (Free / Pro) and the key activation form.
-// Settings -> License, and Easy Settings -> License. The key itself is signed: the backend
-// only accepts a valid key for the email entered below (POST /api/license/activate).
+// Pro license: what this PC runs on (Free / Pro) and how to sign in.
+// 1.2.125: sign in with an email code (POST /api/license/request-code -> email code ->
+// POST /api/license/verify). The backend stores a PC-bound signed token that works offline for up
+// to 30 days. Old license keys still work: the key form is one click away under "I have a key".
+// Settings -> License, and Easy Settings -> License.
 import { useEffect, useState } from "react";
 import { req } from "../api";
 import { useI18n } from "../i18n";
@@ -34,8 +36,11 @@ export function LicenseCard({ easy }: { easy?: boolean }) {
   const { t, lang } = useI18n();
   const toast = useToast();
   const [lic, setLic] = useState<LicenseView | null>(null);
-  const [key, setKey] = useState("");
   const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [codeSent, setCodeSent] = useState(false);
+  const [showKey, setShowKey] = useState(false);
+  const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -44,7 +49,47 @@ export function LicenseCard({ easy }: { easy?: boolean }) {
       .catch(() => {});
   }, []);
 
-  const activate = async () => {
+  const sendCode = async () => {
+    if (!email.trim()) {
+      toast({ kind: "err", text: t("license.need_email") });
+      return;
+    }
+    setBusy(true);
+    try {
+      await req("POST", "/api/license/request-code", { email: email.trim() });
+      setCodeSent(true);
+      setCode("");
+      toast({ kind: "ok", text: t("license.code_sent") });
+    } catch (e: any) {
+      toast({ kind: "err", text: e.message, hint: e.hint });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const signIn = async () => {
+    if (!email.trim() || !/^\d{6}$/.test(code.trim())) {
+      toast({ kind: "err", text: t("license.code_needed") });
+      return;
+    }
+    setBusy(true);
+    try {
+      const next = await req<LicenseView>("POST", "/api/license/verify", {
+        email: email.trim(),
+        code: code.trim(),
+      });
+      setLic(next);
+      setCode("");
+      setCodeSent(false);
+      toast({ kind: "ok", text: t("license.activated") });
+    } catch (e: any) {
+      toast({ kind: "err", text: e.message, hint: e.hint });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const activateKey = async () => {
     if (!key.trim() || !email.trim()) {
       toast({ kind: "err", text: t("license.need_both") });
       return;
@@ -71,6 +116,8 @@ export function LicenseCard({ easy }: { easy?: boolean }) {
     try {
       const next = await req<LicenseView>("POST", "/api/license/deactivate", {});
       setLic(next);
+      setCodeSent(false);
+      setCode("");
       toast({ kind: "ok", text: t("license.deactivated") });
     } catch (e: any) {
       toast({ kind: "err", text: e.message, hint: e.hint });
@@ -128,22 +175,7 @@ export function LicenseCard({ easy }: { easy?: boolean }) {
           </>
         ) : (
           <>
-            <div>
-              <label className="field-label" htmlFor="license-key">
-                {t("license.key")}
-              </label>
-              <textarea
-                id="license-key"
-                className="input mono"
-                dir="ltr"
-                rows={2}
-                placeholder="CS1..."
-                value={key}
-                onChange={(e) => setKey(e.target.value)}
-                disabled={busy}
-                data-testid="license-key"
-              />
-            </div>
+            <div className="field-hint">{t("license.signin_hint")}</div>
             <div>
               <label className="field-label" htmlFor="license-email">
                 {t("license.email_label")}
@@ -153,6 +185,7 @@ export function LicenseCard({ easy }: { easy?: boolean }) {
                 className="input"
                 type="email"
                 dir="ltr"
+                autoComplete="email"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -160,16 +193,48 @@ export function LicenseCard({ easy }: { easy?: boolean }) {
                 data-testid="license-email"
               />
             </div>
+            {codeSent && (
+              <div>
+                <label className="field-label" htmlFor="license-code">
+                  {t("license.code_label")}
+                </label>
+                <input
+                  id="license-code"
+                  className="input mono"
+                  dir="ltr"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  placeholder="123456"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  disabled={busy}
+                  data-testid="license-code"
+                />
+              </div>
+            )}
             <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-              <button
-                type="button"
-                className="btn btn-sm primary"
-                data-testid="license-on"
-                disabled={busy}
-                onClick={activate}
-              >
-                <Icon name="check" size={14} /> {t("license.activate")}
-              </button>
+              {codeSent ? (
+                <button
+                  type="button"
+                  className="btn btn-sm primary"
+                  data-testid="license-on"
+                  disabled={busy}
+                  onClick={signIn}
+                >
+                  <Icon name="check" size={14} /> {t("license.signin_btn")}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-sm primary"
+                  data-testid="license-send-code"
+                  disabled={busy}
+                  onClick={sendCode}
+                >
+                  {t("license.send_code")}
+                </button>
+              )}
               <a
                 className="btn btn-sm"
                 href={BUY_URL}
@@ -181,6 +246,46 @@ export function LicenseCard({ easy }: { easy?: boolean }) {
               </a>
             </div>
             <div className="field-hint">{t("license.buy_hint")}</div>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ justifySelf: "start" }}
+              onClick={() => setShowKey((v) => !v)}
+              data-testid="license-key-toggle"
+            >
+              {showKey ? t("license.hide_key") : t("license.have_key")}
+            </button>
+            {showKey && (
+              <>
+                <div>
+                  <label className="field-label" htmlFor="license-key">
+                    {t("license.key")}
+                  </label>
+                  <textarea
+                    id="license-key"
+                    className="input mono"
+                    dir="ltr"
+                    rows={2}
+                    placeholder="CS1..."
+                    value={key}
+                    onChange={(e) => setKey(e.target.value)}
+                    disabled={busy}
+                    data-testid="license-key"
+                  />
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    data-testid="license-activate-key"
+                    disabled={busy}
+                    onClick={activateKey}
+                  >
+                    {t("license.activate")}
+                  </button>
+                </div>
+              </>
+            )}
           </>
         )}
       </div>

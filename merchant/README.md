@@ -1,8 +1,11 @@
-# ClipShift merchant relay — payments → license keys
+# ClipShift merchant relay — payments → Pro accounts + license keys
 
-The server that turns payments into signed Pro license keys. It holds the **private** signing key
+The server that turns payments into Pro access. Since 1.2.125 it keeps a small SQLite account DB
+(`accounts.py`): the app signs in with a 6-digit email code, the relay stores the subscription and
+devices, and returns a signed Pro token (the same `CS1` key format, bound to the PC, valid offline
+for up to 30 days). Old license keys keep working. The relay holds the **private** signing key
 (the app only ever ships the public one, `backend/sharkyclips/license.py`), verifies provider
-webhooks, mints keys and emails them to buyers.
+webhooks, mints keys, and emails buyers.
 
 ```
 buyer pays (Robokassa / Paddle)
@@ -18,9 +21,11 @@ merchant/relay.py  ──verify──► merchant_core.issue_key() ──► sig
 | File | What it is |
 |---|---|
 | `merchant_core.py` | issuance store (JSON, dedupe + audit), Robokassa signatures, SMTP delivery, Paddle wrapper |
-| `relay.py` | HTTP server: `/pay/rf`, `/thanks`, `/webhook/paddle`, `/webhook/robokassa`, `/issue`, `/list`, `/health` |
+| `accounts.py` | SQLite account store: email sign-in codes, subscriptions, devices (Free = 1, Pro = unlimited), sessions, payment dedupe, entitlement tokens, code email |
+| `relay.py` | HTTP server: `/pay/rf`, `/thanks`, `/webhook/paddle`, `/webhook/robokassa`, `/issue`, `/list`, `/health`, `/account/*` |
 | `issue_key.py` | offline CLI for manual issuance (day-zero SBP transfers) |
 | `merchant_data.json` | created at runtime: every issued key (audit trail). **Never commit it.** |
+| `accounts.db` | created at runtime (or `ACCOUNTS_DB`): accounts, devices, sessions, payments. **Never commit it; back it up.** |
 
 Key signing itself lives in `backend/sharkyclips/license.py` (single source of truth).
 Offline helpers: `scripts/clipshift_license_tool.py` (`keygen` / `sign` / `check` / `webhook`).
@@ -80,10 +85,28 @@ Listens on `127.0.0.1:8091` by default (`MERCHANT_HOST` / `MERCHANT_PORT`). Put 
 | `ROBOKASSA_PRICE` | RF | default `499.00` |
 | `ROBOKASSA_HASH` | RF | default `md5` (match the shop's technical settings) |
 | `PADDLE_WEBHOOK_SECRET` | global | from the Paddle cabinet (Notifications) |
-| `ADMIN_TOKEN` | `/issue`, `/list` | long random string; `Authorization: Bearer <token>` |
-| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` `SMTP_FROM` `SMTP_SECURITY` | key delivery | e.g. Resend/Postmark SMTP or your own; `SMTP_SECURITY` = `ssl` (default) / `starttls` / `none` |
+| `ADMIN_TOKEN` | `/issue`, `/list`, `/account/plan`, `/account/users` | long random string; `Authorization: Bearer <token>` |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` `SMTP_FROM` `SMTP_SECURITY` | key + sign-in code delivery | e.g. Resend/Postmark SMTP or your own; `SMTP_SECURITY` = `ssl` (default) / `starttls` / `none`. Without SMTP the relay logs the sign-in code to its log |
+| `ACCOUNTS_DB` | accounts | SQLite path, default `merchant/accounts.db`; on the VPS `/opt/clipshift/data/accounts.db` |
+| `ACCOUNT_SECRET` | accounts | HMAC secret for sign-in codes (falls back to the license private key). Set a long random value |
+| `ACCOUNT_FREE_DEVICES` | accounts | Free device limit, default `1` |
 | `MERCHANT_STORE` | — | default `merchant/merchant_data.json` |
 | `MERCHANT_HOST` `MERCHANT_PORT` `PUBLIC_BASE_URL` | — | server binding / public URL |
+
+Account endpoints (all JSON; Caddy must route `/account/*` to the relay):
+
+| Endpoint | Who | What |
+|---|---|---|
+| `POST /account/request-code` | app | `{email}` → emails a 6-digit code (10 min, 5 tries, 60 s resend) |
+| `POST /account/verify` | app | `{email, code, device_id, device_name}` → session + signed token (Free: 1 device; Pro: unlimited) |
+| `POST /account/refresh` | app | `{session_token, device_id}` → fresh token when under 15 days remain |
+| `POST /account/signout` | app | `{session_token, device_id}` → ends the session (Free also frees the device slot) |
+| `POST /account/plan` | admin | `{email, tier: "pro"\|"free", days?}` → manual Pro grant / revoke |
+| `GET /account/users` | admin | list accounts, devices and subscriptions |
+
+Robokassa `/webhook/robokassa` and Paddle webhooks write the payment into `accounts.db` too
+(30 days from the current end, or the Paddle period end; deduped by payment id). Paddle
+deactivate/cancel clamps the subscription to now. Back up `accounts.db` (sqlite3 `.backup`) daily.
 
 ## Robokassa (РФ, 499 ₽, card / СБП / QR)
 

@@ -411,18 +411,27 @@ def _signing_key(private_key: dict[str, Any] | str | None = None) -> dict[str, A
     return data
 
 
+_UNSET = object()
+
+
 def make_license_key(
     email: str,
     tier: str = TIER_PRO,
     *,
     expires_at: float | None = None,
+    sub_expires_at: Any = _UNSET,
     license_id: str = "",
     plan: str = "monthly",
     machine_id: str | None = None,
     now: float | None = None,
     private_key: dict[str, Any] | str | None = None,
 ) -> str:
-    """Create a signed license key (merchant relay / support tooling / tests — needs the private key)."""
+    """Create a signed license key (merchant relay / support tooling / tests — needs the private key).
+
+    1.2.125: ``sub_expires_at`` optionally records when the subscription itself ends, separately
+    from ``expires_at`` (the key's own validity). Account tokens expire after at most 30 days so
+    the app re-checks the subscription, while the card shows the subscription end the relay put
+    here (``None`` = forever). Old keys don't have the field and use ``expires_at`` for both."""
     mail = str(email or "").strip().lower()
     if "@" not in mail:
         raise ClipShiftError("A license key needs the buyer's email.")
@@ -437,6 +446,8 @@ def make_license_key(
         "issued_at": int(now if now is not None else time.time()),
         "expires_at": int(expires_at) if expires_at is not None else None,
     }
+    if sub_expires_at is not _UNSET:
+        payload["sub_expires_at"] = int(sub_expires_at) if sub_expires_at is not None else None
     if machine_id:
         payload["machine_id"] = str(machine_id).strip().upper()
     body = _b64e(json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8"))
@@ -616,12 +627,15 @@ def get_license() -> dict[str, Any]:
     except ClipShiftError:
         return _free_license()
     tier = payload["tier"]
+    # Subscriptions end at sub_expires_at when the key carries it (account tokens: the key itself
+    # ends earlier, at most 30 days, and is renewed); old keys only have expires_at.
+    sub_end = payload.get("sub_expires_at") if "sub_expires_at" in payload else payload.get("expires_at")
     return {
         "tier": tier,
         "features": dict(PRO_FEATURES if tier == TIER_PRO else FREE_FEATURES),
         "owner": False,
         "email": payload.get("email"),
-        "expires_at": payload.get("expires_at"),
+        "expires_at": sub_end,
         "source": record.get("source") or "paddle",
         "license_id": payload.get("license_id"),
         "plan": payload.get("plan"),
@@ -696,7 +710,296 @@ def deactivate_license() -> dict[str, Any]:
     """Forget this PC's activation (back to Free; the key itself stays valid)."""
     with _license_lock:
         _license_path().unlink(missing_ok=True)
+        _account_path().unlink(missing_ok=True)
     return get_license()
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Email accounts (1.2.125): sign in with a 6-digit code, receive a signed token
+# ──────────────────────────────────────────────────────────────────────────────
+#
+# The app never stores a password and never talks to a database directly. It asks the ClipShift
+# relay (https://clipshift.ru/account/*) for a sign-in code, then for an entitlement token. The
+# token is the same signed CS1 key as before, bound to this PC, so every check stays offline.
+# A token is valid for up to 30 days (less when the subscription ends sooner) and the app renews
+# it in the background once less than 15 days are left. Old license keys keep working as before.
+
+ACCOUNT_URL = "https://clipshift.ru"
+ACCOUNT_FILE = "account.json"
+ACCOUNT_TOKEN_DAYS = 30
+ACCOUNT_REFRESH_BEFORE_DAYS = 15
+_account_lock = threading.RLock()
+_account_refreshing = False
+
+
+def _account_api_base() -> str:
+    if _testing():
+        env = (os.environ.get("CLIPSHIFT_ACCOUNT_URL") or "").strip()
+        if env:
+            return env.rstrip("/")
+    return ACCOUNT_URL
+
+
+def _account_path() -> Path:
+    return config.config_dir() / ACCOUNT_FILE
+
+
+def _clean_email(email: Any) -> str:
+    mail = str(email or "").strip().lower()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", mail):
+        raise ClipShiftError("Enter a valid email address.", "Example: name@example.com", code="account_email")
+    return mail
+
+
+def _account_post(path: str, payload: dict[str, Any], timeout: float = 20.0) -> dict[str, Any]:
+    """POST JSON to the account relay; errors become ClipShiftError with the relay's code."""
+    import urllib.error
+    import urllib.request
+
+    url = _account_api_base() + path
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": f"ClipShift/{__version__}"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8") or "{}")
+    except urllib.error.HTTPError as exc:
+        try:
+            data = json.loads(exc.read().decode("utf-8") or "{}")
+        except (ValueError, OSError, UnicodeDecodeError):
+            data = {}
+        code = str(data.get("code") or "account_error")
+        message = str(data.get("error") or "The ClipShift sign-in server refused the request.")
+        hint = data.get("hint")
+        raise ClipShiftError(message, str(hint) if hint else None, code=code)
+    except (urllib.error.URLError, OSError, ValueError, TimeoutError):
+        raise ClipShiftError(
+            "Could not reach the ClipShift sign-in server.",
+            "Check your internet connection and try again. Pro keeps working offline until the token ends.",
+            code="account_offline",
+        )
+    if not isinstance(data, dict):
+        raise ClipShiftError("Unexpected answer from the ClipShift sign-in server.", code="account_error")
+    return data
+
+
+def _account_body(record: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "session_token": record.get("session_token"),
+        "email": record.get("email"),
+        "device_id": record.get("device_id"),
+        "saved_at": record.get("saved_at"),
+    }
+
+
+def _save_account(session_token: str, email: str, device_id: str) -> None:
+    with _account_lock:
+        machine = _get_machine_id().upper()
+        record = {
+            "session_token": session_token,
+            "email": email,
+            "device_id": device_id,
+            "saved_at": int(time.time()),
+            "v": 1,
+            "machine_id": machine,
+        }
+        record["sig"] = _state_sig(_account_body(record), "account", machine)
+        _write_json_atomic(_account_path(), record)
+
+
+def _load_account() -> dict[str, Any] | None:
+    """The account session record if its seal matches this PC; None otherwise."""
+    path = _account_path()
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or data.get("v") != 1:
+        return None
+    machine = _get_machine_id().upper()
+    if str(data.get("machine_id") or "").upper() != machine:
+        return None
+    expected = _state_sig(_account_body(data), "account", machine)
+    sig = data.get("sig")
+    if not isinstance(sig, str) or not hmac.compare_digest(sig.encode("ascii"), expected.encode("ascii")):
+        return None
+    if not data.get("session_token") or not data.get("email"):
+        return None
+    return data
+
+
+def _key_payload(key: str) -> dict[str, Any] | None:
+    """Decode a key's payload without checking its signature (for local expiry bookkeeping only)."""
+    m = _KEY_RE.match(str(key or "").strip())
+    if not m:
+        return None
+    try:
+        payload = json.loads(_b64d(m.group(1)).decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def request_login_code(email: str) -> dict[str, Any]:
+    """Ask the relay to email a 6-digit sign-in code to ``email``."""
+    mail = _clean_email(email)
+    result = _account_post("/account/request-code", {"email": mail})
+    return {"ok": True, "sent": bool(result.get("sent", True)), "email": mail}
+
+
+def verify_login_code(email: str, code: str, device_name: str | None = None) -> dict[str, Any]:
+    """Sign in with the emailed code: store the PC-bound entitlement token and return the license."""
+    mail = _clean_email(email)
+    entered = str(code or "").strip()
+    if not re.fullmatch(r"\d{6}", entered):
+        raise ClipShiftError("Enter the 6-digit code from the email.", code="code_invalid")
+    device_id = _get_machine_id().upper()
+    name = str(device_name or "").strip()
+    if not name:
+        import socket
+
+        try:
+            name = socket.gethostname()[:120]
+        except OSError:
+            name = ""
+    result = _account_post("/account/verify", {
+        "email": mail, "code": entered, "device_id": device_id, "device_name": name,
+    })
+    token = str(result.get("license_key") or "")
+    session_token = str(result.get("session_token") or "")
+    if not token or not session_token:
+        raise ClipShiftError("The ClipShift sign-in server sent an incomplete answer.", code="account_error")
+    payload = verify_license_key(token, email=mail, machine_id=device_id)
+    _save_license({
+        "license_key": token,
+        "email": payload["email"],
+        "source": "account",
+        "activated_at": int(time.time()),
+        "machine_id": device_id,
+    })
+    _save_account(session_token, mail, device_id)
+    return get_license()
+
+
+def _account_needs_refresh() -> bool:
+    if not _load_account():
+        return False
+    record = _load_license()
+    if not record or record.get("source") != "account":
+        return False
+    payload = _key_payload(str(record.get("license_key") or ""))
+    if not payload:
+        return False
+    expires_at = payload.get("expires_at")
+    if expires_at is None:
+        return False
+    try:
+        remaining = float(expires_at) - time.time()
+    except (TypeError, ValueError):
+        return False
+    return remaining < ACCOUNT_REFRESH_BEFORE_DAYS * 86400
+
+
+def refresh_account(force: bool = False, *, timeout: float = 20.0) -> dict[str, Any] | None:
+    """Renew this PC's signed token from the relay. Returns the license on success, None when
+    skipped or offline. A rejected session is forgotten (the current token keeps working until
+    its own expiry); Pro ends on the relay's schedule."""
+    with _account_lock:
+        if not force and not _account_needs_refresh():
+            return None
+        session = _load_account()
+        if not session:
+            return None
+        record = _load_license()
+        if not record or record.get("source") != "account":
+            return None
+        device_id = _get_machine_id().upper()
+        try:
+            result = _account_post("/account/refresh", {
+                "session_token": session.get("session_token"),
+                "device_id": device_id,
+            }, timeout=timeout)
+        except ClipShiftError as exc:
+            if getattr(exc, "code", "") in ("session_invalid", "session_expired", "device_limit"):
+                _account_path().unlink(missing_ok=True)
+            return None
+        token = str(result.get("license_key") or "")
+        if not token:
+            return None
+        try:
+            payload = verify_license_key(token, email=session.get("email"), machine_id=device_id)
+        except ClipShiftError:
+            return None
+        _save_license({
+            "license_key": token,
+            "email": payload["email"],
+            "source": "account",
+            "activated_at": int(record.get("activated_at") or time.time()),
+            "machine_id": device_id,
+        })
+        if result.get("session_token"):
+            _save_account(str(result["session_token"]), payload["email"], device_id)
+        return get_license()
+
+
+def refresh_account_if_due(block: bool = False) -> dict[str, Any] | None:
+    """Renew the token when it is close to its end. Non-blocking by default (a daemon thread)."""
+    global _account_refreshing
+    try:
+        if not _account_needs_refresh():
+            return None
+    except Exception:  # noqa: BLE001 - license checks must never break the app
+        return None
+    if block:
+        return refresh_account(force=False)
+    with _account_lock:
+        if _account_refreshing:
+            return None
+        _account_refreshing = True
+
+    def _run() -> None:
+        global _account_refreshing
+        try:
+            refresh_account(force=False)
+        finally:
+            with _account_lock:
+                _account_refreshing = False
+
+    threading.Thread(target=_run, name="clipshift-account-refresh", daemon=True).start()
+    return None
+
+
+def start_account_refresh_loop(interval: float = 6 * 3600) -> None:
+    """Background loop: renew the account token at start and every few hours while the app runs."""
+    def _loop() -> None:
+        while True:
+            try:
+                refresh_account_if_due(block=True)
+            except Exception:  # noqa: BLE001 - keep the loop alive on any network / disk error
+                pass
+            time.sleep(max(60.0, float(interval)))
+
+    threading.Thread(target=_loop, name="clipshift-account-loop", daemon=True).start()
+
+
+def account_signout() -> dict[str, Any]:
+    """Sign out on this PC: end the session on the relay (best effort) and go back to Free.
+    On Free the relay frees the device slot, so another PC can sign in."""
+    session = _load_account()
+    if session:
+        try:
+            _account_post("/account/signout", {
+                "session_token": session.get("session_token"),
+                "device_id": session.get("device_id"),
+            }, timeout=8.0)
+        except ClipShiftError:
+            pass
+    return deactivate_license()
 
 
 # ──────────────────────────────────────────────────────────────────────────────
